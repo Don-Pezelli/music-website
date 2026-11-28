@@ -1,3 +1,25 @@
+## 2026-11-28
+- Gesang: Übung 4 mit Glückwunschkarte, zwei Kopien des Vokaltrakt-Schemas mit getrennten Druckmarkierungen für PTK/FSSCH und subglottalen Druck. Die obere Ansicht zeigt einen geschlossenen Mund und eine durchgehend markierte Mundhöhle in einem breiten Panel mit Drucklegende oben links und lesbaren anatomischen Beschriftungen mit Linien und Punkten am Rand der Mundhöhle und unter den Stimmlippen. Unten sind die geschlossenen Stimmlippen beschriftet und der Atemweg darunter bündig bis zu den anatomischen Konturen markiert. Die Grafik steht neben dem erklärenden Absatz sowie kombiniertem Diagramm für Atmen und Halten mit 0–100-%-Achse und blau-violetter Nulllinie mit Beschriftungen im Diagramm für Luftstrom und Lautstärke beim Halten ergänzt. Doppelte Bildunterschrift und das Mischpult unter der Vertiefung entfernt.
+- Gesang: Info-Knopf und Hilfepunkte in allen Mischpulten eingebaut. Erklärungen öffnen sich auch beim Überfahren der Punkte.
+- Gesang: Hauptschalter der Mischpulte als großen ON-Druckknopf gestaltet, der ausgeschaltet golden pulsiert und eingeschaltet dauerhaft grün leuchtet.
+- Gesang: Startanimation auf alle drei Mischpulte mit bedienbarem Hauptschalter übertragen.
+- Gesang: Mischpult fürs freie Atmen startet mit ausgeschaltetem Display. Beim Einschalten wächst der grüne Displayrahmen von einem Punkt an der oberen Kante in beide Richtungen, danach erscheint die Anleitung und der linke Rand wird langsam grün. Für beide Reihenfolgen gibt es eine passende Zwischenmeldung.
+- Gesang: Mischpult nach der Stimmlippenübung mit Einstellaufgabe zu 100 % Luftdruck samt Zwischenmeldung versehen.
+- Gesang: Abschlussknopf mit Glückwunschkarte samt Häkchensiegel unter der Stimmlippenübung ergänzt. Beim Einblenden scrollt der Abschlussknopf an den oberen Bildschirmrand.
+- Gesang: Beschriftungen für Kehldeckel und Stellknorpel aus der animierten Stimmlippengrafik entfernt.
+- Gesang: Vier Alltagsbeispiele mit mehr Abstand zur Stimmlippengrafik über der praktischen Anleitung platziert.
+- Gesang: Die gesamte grüne Fläche „Erklärung lesen!“ in der Luftstromübung klickbar gemacht.
+- Gesang: PTK-Abschluss schaltet FSSCH frei und springt zum golden pulsierenden FSSCH-Phasenpanel. Der größere, mittige FSSCH-Abschlussknopf führt zur pulsierenden Abschlusskarte der Pumpe. Den Weiter-Link auf der Karte entfernt.
+- Gesang: Kurventasten nach Muskelaktivität, Druck und Luftstrom angeordnet und passend eingefärbt. Kurvenbegriffe in die farblich passende Diagrammhilfe verschoben und Zusammenspiel der Abteilungen im Übergang zur Stimmbox zusammengefasst.
+- Gesang: Violette PTK- und goldene FSSCH-Phasenbeschreibungen mit passender Schalterfarbe und passenden Diagrammhintergründen und horizontalen Stichpunkten über das Impulsdiagramm und die praktischen Anleitungen für PTK und FSSCH in passenden Farbfeldern darunter gesetzt.
+- Gesang: Statische PTK- und FSSCH-Diagramme aus der aufklappbaren Erklärung entfernt.
+- Gesang: Druck, Luftstrom und Muskelaktivität lassen sich im Impulsdiagramm überlagern. Farbig nummerierte Hinweise stehen beim Vergleich nach Kurve gruppiert, mit einer dunklen Trennlinie und etwas Abstand vor den Hinweisen zu Punkt 2. Der zweite Druckpunkt ist besser sichtbar und die Beschriftungen der Y-Achse sind versetzt und farblich den Kurven zugeordnet. Die Detaildiagramme sind mit „Intensität“ beschriftet.
+- Gesang: PTK/FSSCH-Kippschalter mit plastischer Tastenoptik zum Vergleich von Verschluss- und Reibelauten ergänzt.
+- Gesang: Impulsdiagramm um umschaltbare Kurven für Druck, Luftstrom und Muskelaktivität mit kleineren Punktbeschriftungen ergänzt und den Beginn der Muskelaktivität früher markiert.
+- Gesang: Zweck, Wiederholungsziele und Wahrnehmungsschritt mit gefüllten Stichpunkten vor und nach dem Laut präzisiert und die Bildunterschrift gekürzt.
+- Gesang: Impulsgrafik durch eine statische Druckkurve mit Stichpunkten und gut sichtbaren Markierungen am Anstieg und Abfall sowie gedrehter Druckbeschriftung mit Richtungspfeil über die volle Panelbreite ersetzt.
+- Philosophie: Zeitstrahl zur Musikgeschichte wieder vertikal angeordnet.
+
 ## 2026-11-26
 - Philosophie: Neun Musikepochen als horizontalen, bebilderten Zeitstrahl mit Kapitelverweisen ergänzt.
 - Philosophie: Musikgeschichte mit durchscrollbaren Kapiteln und dem Inhaltsverzeichnis aus Rhythmus 1 ausgestattet.

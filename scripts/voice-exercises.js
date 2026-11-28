@@ -219,3 +219,50 @@ document.querySelectorAll('[data-warmup-seconds]').forEach(timer => {
     tick();
   });
 });
+
+document.querySelectorAll('[data-voice-impulse-practice]').forEach(exercise => {
+  const done = exercise.querySelector('[data-voice-ptk-done]');
+  const selector = exercise.querySelector('.voice-impulse-mode');
+  const fssch = selector.querySelector('input[value="fssch"]');
+  const panels = exercise.querySelectorAll('[data-voice-fssch-panel]');
+  const fsschPractice = exercise.querySelector('[data-voice-fssch-next]');
+  const start = exercise.querySelector('[data-voice-fssch-start]');
+  let ptkDone = false;
+
+  selector.querySelector('input[value="ptk"]').checked = true;
+  selector.disabled = true;
+  panels.forEach(panel => { panel.hidden = true; });
+  done.hidden = false;
+
+  done.addEventListener('click', () => {
+    if (ptkDone) {
+      const next = document.getElementById(exercise.dataset.voiceImpulsePractice);
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: 'center' });
+      next.classList.add('is-highlighted');
+      return;
+    }
+    ptkDone = true;
+    panels.forEach(panel => { panel.hidden = false; });
+    selector.disabled = false;
+    fssch.checked = true;
+    fsschPractice.append(done);
+    start.focus({ preventScroll: true });
+    start.scrollIntoView({ block: 'center' });
+    start.classList.add('is-highlighted');
+  });
+});
+
+document.querySelectorAll('[data-voice-exercise-success]').forEach(button => {
+  const card = document.getElementById(button.getAttribute('aria-controls'));
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    card.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    card.focus({ preventScroll: true });
+    button.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  });
+});

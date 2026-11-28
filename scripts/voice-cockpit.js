@@ -85,14 +85,12 @@ document.querySelectorAll('[data-cockpit-pitch]').forEach(pitch => {
 document.querySelectorAll('[data-cockpit-power]').forEach(power => {
   const cockpit = power.closest('.voice-cockpit');
   const inputs = cockpit.querySelectorAll('.cockpit-controls input:not(:disabled)');
-  const label = power.querySelector('[data-cockpit-power-label]');
   const breathPower = cockpit.querySelector('[data-cockpit-breath-power]');
   const mode = cockpit.querySelector('[data-cockpit-mode]');
 
   function setPowered(on) {
     cockpit.classList.toggle('is-powered', on);
     power.setAttribute('aria-checked', String(on));
-    label.textContent = on ? 'An' : 'Aus';
     inputs.forEach(input => { input.disabled = !on; });
     if (breathPower) breathPower.disabled = !on;
     if (mode) mode.disabled = !on;
@@ -104,7 +102,11 @@ document.querySelectorAll('[data-cockpit-power]').forEach(power => {
   });
 
   setPowered(power.getAttribute('aria-checked') === 'true');
-  power.addEventListener('click', () => setPowered(power.getAttribute('aria-checked') !== 'true'));
+  power.addEventListener('click', () => {
+    const on = power.getAttribute('aria-checked') !== 'true';
+    cockpit.classList.toggle('is-starting-screen', on);
+    setPowered(on);
+  });
 });
 
 document.querySelectorAll('[data-cockpit-breath-power]').forEach(power => {
@@ -146,23 +148,46 @@ document.querySelectorAll('[data-cockpit-breath-power]').forEach(power => {
   });
 });
 
-document.querySelectorAll('[data-cockpit-airflow-task]').forEach(cockpit => {
+document.querySelectorAll('[data-cockpit-airflow-task], [data-cockpit-pressure-task]').forEach(cockpit => {
+  const pressureTask = cockpit.hasAttribute('data-cockpit-pressure-task');
   const volume = cockpit.querySelector('[data-airflow-answer="volume"]');
   const flow = cockpit.querySelector('[data-airflow-answer="flow"]');
   const feedback = cockpit.querySelector('[data-cockpit-feedback]');
   const help = cockpit.querySelector('[data-cockpit-help]');
-  const hint = document.getElementById(help.getAttribute('aria-controls'));
+  const hint = help && document.getElementById(help.getAttribute('aria-controls'));
+  let adjusted = false;
 
   function checkSettings() {
-    const correct = volume.valueAsNumber === 0 && flow.valueAsNumber === 0;
+    const powered = cockpit.classList.contains('is-powered');
+    const correct = powered && adjusted && volume.valueAsNumber === 0
+      && flow.valueAsNumber === (pressureTask ? 100 : 0);
     cockpit.classList.toggle('is-correct', correct);
-    const message = correct ? 'Wir atmen!' : 'Noch nicht richtig. Was hast du beim Ausatmen gespürt und gehört?';
+    if (!powered || !adjusted) return;
+    let message;
+    if (pressureTask && correct) {
+      message = 'Korrekt!';
+    } else if (pressureTask && flow.valueAsNumber === 100) {
+      message = 'Guter Anfang. Jetzt Lautstärke einstellen';
+    } else if (pressureTask) {
+      message = 'Noch nicht richtig. Stell die Regler für 100 % Luftdruck ein.';
+    } else if (correct) {
+      message = 'Wir atmen!';
+    } else if (volume.valueAsNumber === 0) {
+      message = 'Guter Anfang. Jetzt Luftstrom / Luftdruck';
+    } else if (flow.valueAsNumber === 0) {
+      message = 'Guter Anfang. Jetzt Lautstärke';
+    } else {
+      message = 'Noch nicht richtig. Was hast du beim Ausatmen gespürt und gehört?';
+    }
     if (feedback.textContent !== message) feedback.textContent = message;
   }
 
-  volume.addEventListener('input', checkSettings);
-  flow.addEventListener('input', checkSettings);
-  help.addEventListener('click', () => {
+  [volume, flow].forEach(input => input.addEventListener('input', () => {
+    adjusted = true;
+    checkSettings();
+  }));
+  cockpit.querySelector('[data-cockpit-power]').addEventListener('click', checkSettings);
+  help?.addEventListener('click', () => {
     hint.hidden = !hint.hidden;
     help.setAttribute('aria-expanded', String(!hint.hidden));
   });
@@ -202,17 +227,79 @@ document.querySelectorAll('[data-cockpit-live-display]').forEach(screen => {
   });
 });
 
+const cockpitInfoSource = document.querySelector('.voice-cockpit:has([data-cockpit-info-toggle])');
+
+if (cockpitInfoSource) {
+  const markers = new Map([...cockpitInfoSource.querySelectorAll('.cockpit-info-point')].map(marker => [
+    marker.querySelector('template').content.querySelector('strong').textContent, marker
+  ]));
+
+  document.querySelectorAll('.voice-cockpit:not(:has([data-cockpit-info-toggle]))').forEach(cockpit => {
+    const header = cockpit.querySelector('.cockpit-header');
+    const title = header.querySelector('h5');
+    const infoId = title.id + '-info';
+    const heading = document.createElement('div');
+    heading.className = 'cockpit-heading';
+    title.before(heading);
+    heading.append(cockpitInfoSource.querySelector('[data-cockpit-info-toggle]').cloneNode(true), title);
+
+    const card = cockpitInfoSource.querySelector('.cockpit-info-card').cloneNode(false);
+    card.id = infoId;
+    cockpit.append(cockpitInfoSource.querySelector('.cockpit-info-sweep').cloneNode(false), card);
+
+    function addMarker(anchor, name, description) {
+      const marker = markers.get(name).cloneNode(true);
+      marker.querySelector('button').setAttribute('aria-controls', infoId);
+      if (description) marker.querySelector('template').content.querySelector('p').textContent = description;
+      anchor.append(marker);
+    }
+
+    function wrapControl(control, className) {
+      const wrapper = document.createElement('div');
+      wrapper.className = className;
+      control.before(wrapper);
+      wrapper.append(control);
+      return wrapper;
+    }
+
+    const power = cockpit.querySelector('[data-cockpit-power]');
+    addMarker(wrapControl(power, 'cockpit-info-anchor'), 'Hauptschalter',
+      power.disabled ? 'Diese Übung zeigt eine vorbereitete Einstellung. Das Mischpult ist dafür bereits eingeschaltet.' : null);
+    addMarker(cockpit.querySelector('.cockpit-screen'), 'Display');
+    addMarker(cockpit.querySelector('.cockpit-breath'), 'Atemzyklus', 'Die Anzeige begleitet Ein- und Ausatmen.');
+
+    cockpit.querySelectorAll('.cockpit-switch, .cockpit-dial, .cockpit-pitch').forEach(control => {
+      const isPitch = control.classList.contains('cockpit-pitch');
+      const name = control.classList.contains('cockpit-switch') ? control.lastElementChild.textContent.trim()
+        : control.firstElementChild.textContent.trim().replace('Luftstrom / Luftdruck', 'Luftstrom und Luftdruck');
+      const wrapper = wrapControl(control, isPitch ? 'cockpit-info-slot cockpit-info-slot--pitch' : 'cockpit-info-slot');
+      addMarker(wrapper, name, name === 'Luftstrom und Luftdruck'
+        ? 'Der Regler reicht von freiem Luftstrom bis zu stärkerem Luftdruck.' : null);
+    });
+  });
+}
+
 document.querySelectorAll('[data-cockpit-info-toggle]').forEach(button => {
   const cockpit = button.closest('.voice-cockpit');
   const points = cockpit.querySelectorAll('[data-cockpit-info-point]');
   const card = cockpit.querySelector('.cockpit-info-card');
   const sweep = cockpit.querySelector('.cockpit-info-sweep');
   let activePoint = null;
+  let pinned = false;
+  let hoverTimer;
 
   function closeCard() {
+    window.clearTimeout(hoverTimer);
     activePoint?.setAttribute('aria-expanded', 'false');
     activePoint = null;
+    pinned = false;
     card.hidden = true;
+  }
+
+  function scheduleClose() {
+    if (pinned || card.contains(document.activeElement)) return;
+    window.clearTimeout(hoverTimer);
+    hoverTimer = window.setTimeout(closeCard, 220);
   }
 
   button.addEventListener('click', () => {
@@ -247,10 +334,8 @@ document.querySelectorAll('[data-cockpit-info-toggle]').forEach(button => {
     });
   });
 
-  points.forEach(point => point.addEventListener('click', () => {
-    const show = activePoint !== point;
+  function openCard(point) {
     closeCard();
-    if (!show) return;
     activePoint = point;
     point.setAttribute('aria-expanded', 'true');
     card.replaceChildren(point.nextElementSibling.content.cloneNode(true));
@@ -268,8 +353,30 @@ document.querySelectorAll('[data-cockpit-info-toggle]').forEach(button => {
     const cardTop = beside ? y - 12 : y + gap;
     card.style.setProperty('--cockpit-info-left', `${cardLeft}px`);
     card.style.setProperty('--cockpit-info-top', `${cardTop}px`);
-    card.focus({ preventScroll: true });
-  }));
+  }
+
+  points.forEach(point => {
+    point.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch' || pinned) return;
+      window.clearTimeout(hoverTimer);
+      if (activePoint !== point) openCard(point);
+    });
+    point.addEventListener('pointerleave', () => {
+      if (activePoint === point) scheduleClose();
+    });
+    point.addEventListener('click', () => {
+      if (activePoint === point && pinned) {
+        closeCard();
+        return;
+      }
+      window.clearTimeout(hoverTimer);
+      if (activePoint !== point) openCard(point);
+      pinned = true;
+      card.focus({ preventScroll: true });
+    });
+  });
+  card.addEventListener('pointerenter', () => window.clearTimeout(hoverTimer));
+  card.addEventListener('pointerleave', scheduleClose);
 
   cockpit.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !activePoint) return;
