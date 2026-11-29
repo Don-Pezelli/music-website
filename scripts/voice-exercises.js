@@ -23,6 +23,18 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
     { key: 'exhale', label: nextLabel ? '5s ausatmen S' : 'Auf S oder F ausatmen', beats: 5 },
     { key: 'recover', label: nextLabel ? '10s erholen' : 'Erholen · frei atmen', beats: 10 }
   ];
+  const sounds = exercise.dataset.airflowSounds?.split(' ');
+  const sequence = sounds && [
+    { ...phases[0], sound: sounds[0], register: registers[0] },
+    ...sounds.flatMap(sound => registers.flatMap((register, round) =>
+      phases.slice(1, round === registers.length - 1 ? -1 : undefined).map(phase => ({
+        ...phase,
+        sound,
+        register: phase.key === 'recover' ? registers[round + 1] : register,
+        label: phase.key === 'exhale' ? `5s ausatmen ${sound}` : phase.label
+      }))
+    ))
+  ];
   const duration = Number(exercise.dataset.airflowDuration);
   const timer = exercise.querySelector('[data-warmup-time]');
   const countOnce = Boolean(timer) || exercise.dataset.airflowCountOnce !== undefined;
@@ -115,14 +127,19 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
           return;
         }
       }
-      let beat = countOnce && seconds >= countBeats
+      const activePhases = sequence ?? phases;
+      let beat = sequence ? seconds : countOnce && seconds >= countBeats
         ? countBeats + practiceSeconds % breathingBeats
         : seconds % cycleBeats;
-      const phase = phases.find(entry => {
+      const phase = activePhases.find(entry => {
         if (beat < entry.beats) return true;
         beat -= entry.beats;
         return false;
       });
+      if (!phase) {
+        stop('Fertig');
+        return;
+      }
       if (progressBar) {
         const inhaleEnd = phases[1].beats / countBeats;
         const from = phase.key === 'hold' ? inhaleEnd : 0;
@@ -151,8 +168,13 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
         ? `Auf ${Math.floor(practiceSeconds / breathingBeats) % 2 === 0 ? 'S' : 'F'} ausatmen`
         : phase.label;
       if (nextLabel) {
-        const nextIndex = (phases.indexOf(phase) + 1) % phases.length;
-        nextLabel.textContent = phases[countOnce && nextIndex === 0 ? 1 : nextIndex].label;
+        const nextIndex = activePhases.indexOf(phase) + 1;
+        const nextPhase = sequence
+          ? sequence[nextIndex]
+          : phases[nextIndex] ?? phases[countOnce ? 1 : 0];
+        nextLabel.textContent = nextPhase && nextPhase.sound !== phase.sound
+          ? `${nextPhase.label} · ${nextPhase.sound}`
+          : nextPhase?.label ?? 'Fertig';
         if (phaseChanged && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           phaseLabel.animate?.([
             { opacity: .55, transform: 'perspective(240px) rotateX(-35deg)' },
@@ -163,7 +185,9 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
       if (registerLabel) {
         const round = Math.floor(practiceSeconds / breathingBeats);
         const nextRound = round + (phase.key === 'recover' ? 1 : 0);
-        registerLabel.textContent = registers[nextRound % registers.length];
+        registerLabel.textContent = sequence
+          ? `${phase.sound} · ${phase.register}`
+          : registers[nextRound % registers.length];
       }
       const beatInBar = (beat + (phase.key === 'hold' ? phases[1].beats : 0)) % countBeats;
       if (beatSquares.length) {

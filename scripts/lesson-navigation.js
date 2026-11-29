@@ -9,6 +9,28 @@
     let currentGroup = null;
     let currentCourseLink = null;
     const courseGroups = new Map();
+    const mobileToggle = nav.previousElementSibling?.matches('[data-course-nav-mobile-toggle]')
+      ? nav.previousElementSibling : null;
+    if (mobileToggle) {
+      const setMenuOpen = open => {
+        mobileToggle.setAttribute('aria-expanded', String(open));
+        schedule();
+      };
+      mobileToggle.hidden = false;
+      mobileToggle.addEventListener('click', () => setMenuOpen(mobileToggle.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a[href^="#"]') && window.matchMedia('(max-width: 680px)').matches) {
+          setMenuOpen(false);
+        }
+      });
+      nav.parentElement.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || mobileToggle.getAttribute('aria-expanded') !== 'true'
+          || !window.matchMedia('(max-width: 680px)').matches) return;
+        setMenuOpen(false);
+        mobileToggle.focus();
+      });
+    }
+
     nav.querySelectorAll('.course-nav-group').forEach(group => {
       const toggle = group.querySelector('.course-nav-toggle');
       const link = group.querySelector('.course-nav-row > a');

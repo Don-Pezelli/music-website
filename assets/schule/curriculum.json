@@ -309,92 +309,25 @@
     ]
   },
   {
-    "id": "gesang-1",
+    "id": "gesang-fortfuehrung",
     "branch": "gesang",
-    "title": "Gesang 1 · Stütze",
-    "description": "Atmung, Druck und Luftstrom, Haltung und effiziente Stütze. Die Grundlagen einer bewussten stimmlichen Koordination.",
-    "url": "kurs-gesang-1.html",
+    "title": "Gesang: Eine Fortführung",
+    "description": "Klang und Intonation erkunden und die drei Abteilungen der Stimme vertiefen.",
+    "url": "kurs-gesang-fortfuehrung.html",
     "status": "draft",
     "suggested_foundations": [],
     "modules": [
       [
-        "Haltung und Wahrnehmung",
-        "Beobachte, wie du beim Stehen und Singen Körper und Atem koordinierst."
+        "Klang",
+        ""
       ],
       [
-        "Atem und Luftstrom",
-        "Unterscheide Einatmung, Ausatmung und den Luftstrom beim Tönen."
+        "Intonation",
+        ""
       ],
       [
-        "Stütze koordinieren",
-        "Erkunde das Zusammenspiel von Atemdruck, Luftstrom und Tongebung."
-      ],
-      [
-        "In kurzen Phrasen anwenden",
-        "Übertrage die Wahrnehmung auf einfache Töne und gesungene Phrasen."
-      ]
-    ]
-  },
-  {
-    "id": "gesang-2",
-    "branch": "gesang",
-    "title": "Gesang 2 · Intonation",
-    "description": "Hohe und tiefe Töne unterscheiden, Intervalle von groß nach klein hören und Zieltöne nachsingen. Mit interaktivem Hörtraining und lokalem Mikrofon-Stimmtrainer.",
-    "url": "kurs-gesang-2.html",
-    "status": "material",
-    "suggested_foundations": [
-      "gesang-1",
-      "melodie-1"
-    ],
-    "modules": [
-      [
-        "Hoch und tief",
-        "Die Richtung zwischen zwei Tönen erkennen."
-      ],
-      [
-        "Intervalle verstehen",
-        "Tonabstände und Halbtonschritte kennenlernen."
-      ],
-      [
-        "Abstände verkleinern",
-        "Von Oktaven über Terzen zu Ganz- und Halbtönen."
-      ],
-      [
-        "Hörtraining",
-        "Tonpaare vergleichen und direkt kontrollieren."
-      ],
-      [
-        "Stimmtrainer",
-        "Einen Zielton nachsingen und die eigene Tonhöhe korrigieren."
-      ]
-    ]
-  },
-  {
-    "id": "gesang-3",
-    "branch": "gesang",
-    "title": "Gesang 3 · Klang",
-    "description": "Register, Resonanz, Vokale und Dynamik. Klangqualität erkunden, stilistische Entscheidungen treffen und einen vielseitigen eigenen Klang entwickeln.",
-    "url": "kurs-gesang-3.html",
-    "status": "draft",
-    "suggested_foundations": [
-      "gesang-2"
-    ],
-    "modules": [
-      [
-        "Register kennenlernen",
-        "Nimm unterschiedliche stimmliche Einstellungen und ihre Übergänge wahr."
-      ],
-      [
-        "Resonanz und Vokale",
-        "Erkunde, wie Vokalformung den wahrgenommenen Klang verändert."
-      ],
-      [
-        "Klang und Dynamik",
-        "Gestalte Lautstärke, Klangfarbe und Ausdruck in einer Phrase."
-      ],
-      [
-        "Stilistisch entscheiden",
-        "Vergleiche verschiedene Interpretationen und wähle bewusst für deinen Song."
+        "Die drei Abteilungen",
+        ""
       ]
     ]
   },

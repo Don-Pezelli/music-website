@@ -86,7 +86,7 @@
     }
   };
   const focusCourses = {
-    gesang: {title: 'Gesang 1', href: 'kurs-gesang-1.html', description: 'Atem, Stimme und Intonation als Einstieg.', label: 'Gesang'},
+    gesang: {title: 'Gesang: Eine Einführung', href: 'kurs-gesang-einfuehrung.html', description: 'Atem, Stimmgebung und Klangformung als Einstieg.', label: 'Gesang'},
     gitarre: {title: 'Gitarre 1', href: 'kurs-gitarre-1.html', description: 'Instrument, Bewegung und erste musikalische Grundlagen.', label: 'Gitarre'},
     gehoerbildung: {title: 'Gehörbildung 1', href: 'kurs-gehoerbildung-1.html', description: 'Töne hören und die Intonation entwickeln.', label: 'Gehörbildung'},
     rhythmus: {title: 'Rhythmus 1', href: 'grundlagen.html', description: 'Puls, Notenwerte und Pausen kennenlernen.', label: 'Rhythmus'},

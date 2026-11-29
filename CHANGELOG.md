@@ -1,3 +1,23 @@
+## 2026-11-29
+- Gesang: In der ersten Staccato-Phase wird der Ausatemimpuls erst nach dem geschlossenen Stimmlippenschluss freigeschaltet und dieser Regler leuchtet bis dahin.
+- Gesang: Anleitung zum deutlichen Stimmlippenschluss auf einen kurzen, klaren Stimmeinsatz mit schrittweise reduzierter Lautstärke ausgerichtet.
+- Gesang: Die Übung zum deutlichen Stimmlippenschluss enthält ein dreiphasiges Mischpult für Vorbereitung, kurzen Staccato-Ton und Tonbeendigung. Die vorbereitende Druckanzeige pulsiert nach einer korrekten Einstellung.
+- Gesang: Das neue Mischpultdesign auf alle Instanzen übertragen und die Einstellaufgaben auf Ausatemimpuls und Stimmlippenschluss umgestellt.
+- Gesang: Luftdruck und Lautstärke im ersten Mischpult füllen sich stufenlos als Balken und als ansteigende Fläche.
+- Gesang: Die Lautstärkeanzeige im ersten Mischpult verwendet ansteigende LED-Balken.
+- Gesang: Im ersten Mischpult zeigt eine LED-Reihe die modellierte Lautstärke aus Ausatemimpuls und Stimmlippenschluss.
+- Gesang: Das erste Mischpult hat wieder einen Lautstärkeregler und getrennte LED-Reihen für Luftdruck und Luftstrom.
+- Gesang: Im Mischpult der Einführung lassen sich Ausatemimpuls und Stimmlippenschluss getrennt einstellen. Das Display zeigt daraus Luftstrom und Luftdruck im Modell.
+- Gesang: Beim weichen Stimmlippenschluss erklärt ein kompaktes Mischpult mit zwei Einstellaufgaben den Übergang vom Hauch zum leisen Ton.
+- Gesang: Vocal Fry in die Stimmbox der Fortführung und Lip Rolls in die Maske der Einführung verschoben.
+- Gesang: Stütze, Klang und Intonation durch den Kursentwurf „Gesang: Eine Fortführung“ mit drei Kapiteln ersetzt.
+- Gesang: Die PTK-Anleitung zeigt eine kompakte Kopie der Grafik zum Druck im Mundraum und Hals.
+- Gesang: Luftstromanimation führt durch je drei Durchgänge auf S und F und überspringt die Erholung nach dem letzten Durchgang jedes Lauts.
+- Gesang: Stimmsitz und Tonhöhen-Fader aus allen fünf Mischpulten entfernt.
+- Gesang: Stimmlippenanimation am Luftstrom-/Luftdruckregler in allen Mischpulten ergänzt.
+- Gesang: Einklappbares mobiles Inhaltsverzeichnis aus Rhythmus 1 übernommen.
+- Rhythmus 1: Mobiles Inhaltsverzeichnis standardmäßig eingeklappt und über einen Hamburger-Button erreichbar.
+
 ## 2026-11-28
 - Gesang: Übung 4 mit Glückwunschkarte, zwei Kopien des Vokaltrakt-Schemas mit getrennten Druckmarkierungen für PTK/FSSCH und subglottalen Druck. Die obere Ansicht zeigt einen geschlossenen Mund und eine durchgehend markierte Mundhöhle in einem breiten Panel mit Drucklegende oben links und lesbaren anatomischen Beschriftungen mit Linien und Punkten am Rand der Mundhöhle und unter den Stimmlippen. Unten sind die geschlossenen Stimmlippen beschriftet und der Atemweg darunter bündig bis zu den anatomischen Konturen markiert. Die Grafik steht neben dem erklärenden Absatz sowie kombiniertem Diagramm für Atmen und Halten mit 0–100-%-Achse und blau-violetter Nulllinie mit Beschriftungen im Diagramm für Luftstrom und Lautstärke beim Halten ergänzt. Doppelte Bildunterschrift und das Mischpult unter der Vertiefung entfernt.
 - Gesang: Info-Knopf und Hilfepunkte in allen Mischpulten eingebaut. Erklärungen öffnen sich auch beim Überfahren der Punkte.

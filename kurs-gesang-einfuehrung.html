@@ -261,7 +261,10 @@
     </header>
     <div class="mock-layout">
       <aside class="mock-sidebar">
-        <nav class="lesson-nav chapter-nav rhythmus-course-nav has-course-nav-groups"
+        <button class="course-nav-mobile-toggle" type="button" data-course-nav-mobile-toggle aria-controls="gesang-kursmenue" aria-expanded="false" aria-label="Inhaltsverzeichnis" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+        <nav id="gesang-kursmenue" class="lesson-nav chapter-nav rhythmus-course-nav has-course-nav-groups"
           aria-label="Kapitel und Lektionen in Gesang: Eine Einführung">
           <p class="eyebrow">Im Kurs</p>
           <div class="course-nav-group">
@@ -478,36 +481,27 @@
                     </div>
                   </div>
               </fieldset>
-              <div class="cockpit-dials">
+              <div class="cockpit-dials cockpit-dials--onset">
                   <div class="cockpit-info-slot">
                     <label class="cockpit-dial" data-cockpit-dial>
-                      <span>Lautstärke</span>
+                      <span>Ausatemimpuls</span>
                       <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input type="range" min="0" max="100" value="50">
+                      <input type="range" min="0" max="100" value="50" data-display-exhale>
                       <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
-                      <span class="cockpit-scale" aria-hidden="true"><span>Leise</span><span>Laut</span></span>
+                      <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
                     </label>
                     <div class="cockpit-info-point" data-cockpit-info-links hidden>
-                      <button type="button" aria-label="Info: Lautstärke" aria-expanded="false"
+                      <button type="button" aria-label="Info: Ausatemimpuls" aria-expanded="false"
                         aria-controls="voice-cockpit-info" data-cockpit-info-point></button>
-                      <template><strong>Lautstärke</strong><p>Der Regler steht dafür, wie leise oder laut du einen Ton singst.</p><a href="kurs-gesang-3.html#gesang3-lektion-03">Lautstärke behutsam verändern ↗</a></template>
+                      <template data-cockpit-marker="Lautstärke"><strong>Ausatemimpuls</strong><p>Der Regler zeigt, wie stark die Ausatemmuskulatur arbeitet.</p><a href="#pumpe-luftstrom">Ausatemimpuls erkunden ↗</a></template>
                     </div>
                   </div>
                   <div class="cockpit-info-slot">
-                    <label class="cockpit-dial cockpit-dial--pressure-meter" data-cockpit-dial>
-                      <span>Luftstrom / Luftdruck</span>
-                      <span class="cockpit-pressure-controls" aria-hidden="true">
-                        <span class="cockpit-knob"></span>
-                        <span class="cockpit-pressure-meter" data-pressure-meter>
-                          <span></span><span></span><span></span><span></span>
-                          <span></span><span></span><span></span><span></span>
-                        </span>
-                      </span>
-                      <input type="range" min="0" max="100" value="50" data-display-pressure aria-describedby="cockpit-pressure-description">
-                      <span class="sr-only" id="cockpit-pressure-description">
-                        Mehr Luftdruck lässt den Pegel steigen und die dargestellten Stimmlippen schließen.
-                      </span>
-                      <span class="cockpit-scale" aria-hidden="true"><span>Luftstrom</span><span>Luftdruck</span></span>
+                    <label class="cockpit-dial" data-cockpit-dial>
+                      <span>Stimmlippenschluss</span>
+                      <span class="cockpit-knob" aria-hidden="true"></span>
+                      <input type="range" min="0" max="100" value="0" data-display-closure>
+                      <span class="cockpit-scale" aria-hidden="true"><span>Offen</span><span>Geschlossen</span></span>
                       <svg class="cockpit-vocal-folds" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
                         <rect x="1" y="1" width="78" height="48" rx="8" fill="#17211e" stroke="#5a6d64"/>
                         <path d="M40 8C25 7 17 16 18 30Q22 43 40 44Q58 43 62 30C63 16 55 7 40 8Z"
@@ -520,36 +514,16 @@
                       </svg>
                     </label>
                     <div class="cockpit-info-point" data-cockpit-info-links hidden>
-                      <button type="button" aria-label="Info: Luftstrom und Luftdruck" aria-expanded="false"
+                      <button type="button" aria-label="Info: Stimmlippenschluss" aria-expanded="false"
                         aria-controls="voice-cockpit-info" data-cockpit-info-point></button>
-                      <template><strong>Luftstrom und Luftdruck</strong><p>Der Regler zeigt das Modell von freiem Luftstrom bis zu stärkerem Druck. Die Lampen zeigen den Druckpegel und die Grafik zeigt den Stimmlippenschluss.</p><a href="#pumpe-luftstrom">Luftstrom auf S und F üben ↗</a><br><a href="#stimmbox-druck">Druck wahrnehmen und lösen ↗</a><br><a href="#stimmlippen-alltag">Stimmlippenschluss erkennen ↗</a></template>
-                    </div>
-                  </div>
-                  <div class="cockpit-info-slot">
-                    <label class="cockpit-dial" data-cockpit-dial>
-                      <span>Stimmsitz</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input type="range" min="0" max="100" value="50">
-                      <span class="cockpit-scale cockpit-scale--resonance" aria-hidden="true"><span><span class="cockpit-scale-icon">👶</span>Nasal</span><span><span class="cockpit-scale-icon">🦉</span>Oral</span></span>
-                    </label>
-                    <div class="cockpit-info-point" data-cockpit-info-links hidden>
-                      <button type="button" aria-label="Info: Stimmsitz" aria-expanded="false"
-                        aria-controls="voice-cockpit-info" data-cockpit-info-point></button>
-                      <template><strong>Stimmsitz</strong><p>Vergleiche einen eher nasalen mit einem eher oralen Klang.</p><a href="kurs-gesang-3.html#gesang3-lektion-02">Vokale vergleichen ↗</a></template>
+                      <template data-cockpit-marker="Luftstrom und Luftdruck"><strong>Stimmlippenschluss</strong><p>Die Grafik zeigt, wie weit die Stimmlippen geöffnet sind. Die Lampen zeigen den Druck, der im Modell zusammen mit dem Ausatemimpuls entsteht.</p><a href="#stimmlippen-alltag">Stimmlippenschluss erkennen ↗</a></template>
                     </div>
                   </div>
               </div>
-              <div class="cockpit-info-slot cockpit-info-slot--pitch">
-                <label class="cockpit-pitch">
-                  <span>Pitch · Tonhöhe</span>
-                  <input type="range" min="-1" max="1" step="any" value="0" data-cockpit-pitch aria-valuetext="Ausgangston">
-                  <span class="cockpit-scale" aria-hidden="true"><span>Höher</span><span>Ausgangston</span><span>Tiefer</span></span>
-                </label>
-                <div class="cockpit-info-point" data-cockpit-info-links hidden>
-                  <button type="button" aria-label="Info: Pitch · Tonhöhe" aria-expanded="false"
-                    aria-controls="voice-cockpit-info" data-cockpit-info-point></button>
-                  <template><strong>Pitch · Tonhöhe</strong><p>Mit dem Fader stellst du dar, wie du einen Ton anhebst oder absenkst.</p><a href="kurs-gesang-2.html#stimmtrainer">Mit dem Stimmtrainer üben ↗</a></template>
-                </div>
+              <div class="cockpit-output-meters" aria-label="Pegel im Modell">
+                <div><span>Lautstärke</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-volume-output aria-hidden="true"></span></div>
+                <div><span>Luftdruck</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-pressure-output aria-hidden="true"></span></div>
+                <div><span>Luftstrom</span><span class="cockpit-pressure-meter" data-flow-output aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
               </div>
             </div>
             <div class="cockpit-info-sweep" aria-hidden="true" hidden></div>
@@ -765,11 +739,11 @@
                 <dt>Ziel</dt>
                 <dd>Luftstrom gleichmäßig halten, Atemdruck verändern</dd>
               </dl>
-              <div class="voice-diagram voice-airflow voice-airflow--tutorial" id="pumpe-luftstrom-animation" data-airflow-tutorial="pumpe-luftstrom-erklaerung" data-airflow-count-label="Bereit machen" data-airflow-idle-label="" data-airflow-metronome data-airflow-count-once>
+              <div class="voice-diagram voice-airflow voice-airflow--tutorial" id="pumpe-luftstrom-animation" data-airflow-tutorial="pumpe-luftstrom-erklaerung" data-airflow-count-label="Bereit machen" data-airflow-idle-label="" data-airflow-metronome data-airflow-sounds="S F">
                 <details class="voice-airflow-info">
                   <summary aria-label="Informationen zur Atemanimation">i</summary>
                   <dl>
-                    <dt>Tief, Mittel, Hoch</dt><dd>Die Tonlage, die du dir beim Durchgang vorstellst.</dd>
+                    <dt>Tief, Mittel, Hoch</dt><dd>Der Laut und die Tonlage, die du dir beim Durchgang vorstellst.</dd>
                     <dt>Anweisung</dt><dd>Oben steht die aktuelle Phase. Darunter siehst du, was als Nächstes kommt.</dd>
                     <dt>Zählkästchen</dt><dd>Sie zählen 1–2–3–1–2. Das Metronom betont beide Einsen.</dd>
                     <dt>Fortschrittsbalken</dt><dd>Er zeigt, wie weit du in der Phase bist. Einatmen und Halten teilen sich einen Balken.</dd>
@@ -847,7 +821,7 @@
                     </div>
                   </li>
                   <li>
-                    <span>5 s auf <strong>S</strong> ausatmen und dir eine tiefe Note vorstellen</span>
+                    <span>5 s auf <strong>S</strong> oder <strong>F</strong> ausatmen und dir eine Note vorstellen</span>
                     <div class="voice-airflow-example" data-phase="exhale" aria-hidden="true">
                       <div class="voice-airflow-beat-strip">
                         <span class="is-filled">1</span><span class="is-filled">2</span><span class="is-filled is-current">3</span><span>1</span><span>2</span>
@@ -856,7 +830,7 @@
                     </div>
                   </li>
                   <li>
-                    <span>10 s durchatmen</span>
+                    <span>10 s nach dem tiefen und mittleren Durchgang durchatmen</span>
                     <div class="voice-airflow-example" data-phase="recover" aria-hidden="true">
                       <div class="voice-airflow-beat-strip">
                         <span class="is-filled">1</span><span class="is-filled is-current">2</span><span>3</span><span>1</span><span>2</span>
@@ -865,8 +839,8 @@
                     </div>
                   </li>
                 </ul>
-                <p>Mach drei Durchgänge. Stell dir jedes Mal eine etwas höhere Note vor und erhöhe den
-                  Atemdruck leicht.</p>
+                <p>Mach drei Durchgänge auf <strong>S</strong>, dann drei auf <strong>F</strong>. Beginne bei jedem Laut tief.
+                  Stell dir beim nächsten Durchgang eine etwas höhere Note vor und erhöhe den Atemdruck leicht.</p>
                 <p>Halte den Luftstrom so gleichmäßig wie möglich.</p>
                 <div class="airflow-graphs">
                   <figure class="airflow-graph airflow-graph--uneven">
@@ -1132,21 +1106,46 @@
                 <div class="voice-pressure-phase-groups voice-pressure-practice">
                   <div>
                     <h6>P, T und K</h6>
-                    <ol>
-                      <li>Sprich P – T – K kräftig und klar.</li>
-                      <li>
-                        <strong>Achte vor dem Laut auf:</strong>
-                        <ul class="voice-pressure-bullets">
-                          <li>Entwicklung von Druck im Mundraum und Rumpf</li>
-                          <li>Expansion durch den Druck im Beckenboden</li>
-                        </ul>
-                        <strong>Achte nach dem Laut auf:</strong>
-                        <ul class="voice-pressure-bullets">
-                          <li>Druck und Expansion verschwinden</li>
-                        </ul>
-                      </li>
-                      <li>Wiederhole 3x</li>
-                    </ol>
+                    <div class="voice-ptk-practice-layout">
+                      <ol>
+                        <li>Sprich P – T – K kräftig und klar.</li>
+                        <li>
+                          <strong>Achte vor dem Laut auf:</strong>
+                          <ul class="voice-pressure-bullets">
+                            <li>Entwicklung von Druck im Mundraum und Rumpf</li>
+                            <li>Expansion durch den Druck im Beckenboden</li>
+                          </ul>
+                          <strong>Achte nach dem Laut auf:</strong>
+                          <ul class="voice-pressure-bullets">
+                            <li>Druck und Expansion verschwinden</li>
+                          </ul>
+                        </li>
+                        <li>Wiederhole 3x</li>
+                      </ol>
+                      <figure class="anatomy-figure voice-subglottal-anatomy voice-subglottal-anatomy--wide voice-ptk-pressure-figure">
+                        <div class="voice-subglottal-labels">
+                          <div class="voice-subglottal-pressure-key"><span aria-hidden="true"></span><strong>Druck</strong></div>
+                          <span class="voice-subglottal-callout voice-subglottal-callout--mouth">Mundraum</span>
+                          <span class="voice-subglottal-callout voice-subglottal-callout--throat">Unter den Stimmlippen</span>
+                        </div>
+                        <svg viewBox="0 0 378 400" role="img" aria-label="Seitenschnitt des Vokaltrakts mit geschlossenen Lippen und flächig markiertem Mundraum und Atemweg im Hals. Beschriftet sind Mundraum und der Bereich unter den Stimmlippen.">
+                          <image href="assets/gesang/vokaltrakt-tavin.svg" width="378" height="400"/>
+                          <path class="voice-subglottal-mark" d="M48 233Q54 232 58 230Q59 216 63 215Q67 215 66 229Q72 227 73 212Q85 208 92 200Q113 195 154 197Q166 197 174 209Q177 216 178 211Q178 198 171 188Q183 198 188 230Q196 259 197 301L196 389H188Q191 351 186 319Q187 291 182 294Q173 302 178 318Q182 339 184 389H161Q158 376 161 365Q166 355 160 349Q156 342 161 326Q158 318 168 303Q181 287 180 282Q177 282 170 293Q165 299 164 296Q178 278 180 257Q181 234 168 220Q156 204 141 207Q111 209 92 221Q84 226 78 227Q76 230 85 236Q96 244 85 249L79 252Q73 238 70 237L69 252Q63 236 57 237Q51 237 48 240Z"/>
+                          <path class="voice-subglottal-closed-lips" d="M45 228Q51 233 59 228L61 240Q52 237 47 242Q44 239 47 235Q43 232 45 228Z"/>
+                          <path class="voice-subglottal-lip-line" d="M46 235Q51 234 57 235"/>
+                          <g class="voice-subglottal-callouts">
+                            <path class="voice-subglottal-label-line" d="M0 266H78L113.75 229V211.5"/>
+                            <circle cx="113.75" cy="211.5" r="4"/>
+                            <path class="voice-subglottal-label-line" d="M0 349H132L173 355"/>
+                            <circle cx="173" cy="355" r="4"/>
+                          </g>
+                        </svg>
+                        <figcaption><strong>Beispiel PTK · Druck im Mundraum und Hals</strong> Tavin, mit farbiger Druckmarkierung ·
+                          <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> ·
+                          <a href="https://commons.wikimedia.org/wiki/File:VocalTract.svg">Quelle ↗</a>
+                        </figcaption>
+                      </figure>
+                    </div>
                     <button class="voice-impulse-done" type="button" data-voice-ptk-done hidden>Erledigt!</button>
                   </div>
                   <div data-voice-fssch-panel data-voice-fssch-next>
@@ -1294,7 +1293,7 @@
               <div class="cockpit-feedback">
                 <div class="cockpit-screen" role="status">
                   <div class="cockpit-screen-startup-frame" aria-hidden="true"></div>
-                  <span data-cockpit-feedback>Stell <strong>Lautstärke</strong> und <strong>Luftstrom / Luftdruck</strong> so ein, wie sie beim freien Atmen sein müssen.</span>
+                  <span data-cockpit-feedback>Stell Ausatemimpuls und Stimmlippenschluss für freies Ausatmen ein.</span>
                 </div>
                 <button class="cockpit-help" type="button" aria-expanded="false" aria-controls="airflow-cockpit-help"
                   data-cockpit-help>Help!</button>
@@ -1305,7 +1304,7 @@
                 <div class="cockpit-breath-phases"><span>Einatmen</span><span>Ausatmen</span></div>
               </div>
               <p class="cockpit-help-text" id="airflow-cockpit-help" hidden>
-                Dreh beide Regler ganz nach links. Lautstärke auf 0, Luftstrom / Luftdruck auf 100 % Luftstrom.
+                Lass die Stimmlippen ganz offen und gib einen sanften Ausatemimpuls. Dann zeigt das Mischpult Luftstrom an.
               </p>
               <div class="cockpit-controls" id="airflow-cockpit-controls">
                 <fieldset class="cockpit-switches">
@@ -1314,32 +1313,36 @@
                     <label class="cockpit-switch"><input disabled type="checkbox" role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Subglottaler Druck</span></label>
                     <label class="cockpit-switch"><input disabled type="checkbox" role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Weicher Gaumen</span></label>
                 </fieldset>
-                <div class="cockpit-dials">
-                    <label class="cockpit-dial cockpit-dial--attention" data-cockpit-dial>
-                      <span>Lautstärke</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input type="range" min="0" max="100" value="50" data-airflow-answer="volume">
-                      <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
-                      <span class="cockpit-scale" aria-hidden="true"><span>Leise</span><span>Laut</span></span>
-                    </label>
-                    <label class="cockpit-dial cockpit-dial--attention" data-cockpit-dial>
-                      <span>Luftstrom / Luftdruck</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input type="range" min="0" max="100" value="50" data-airflow-answer="flow">
-                      <span class="cockpit-scale" aria-hidden="true"><span>Luftstrom</span><span>Luftdruck</span></span>
-                    </label>
-                    <label class="cockpit-dial" data-cockpit-dial>
-                      <span>Stimmsitz</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input disabled type="range" min="0" max="100" value="50">
-                      <span class="cockpit-scale cockpit-scale--resonance" aria-hidden="true"><span><span class="cockpit-scale-icon">👶</span>Nasal</span><span><span class="cockpit-scale-icon">🦉</span>Oral</span></span>
-                    </label>
+                <div class="cockpit-dials cockpit-dials--onset">
+                  <label class="cockpit-dial" data-cockpit-dial>
+                    <span>Ausatemimpuls</span>
+                    <span class="cockpit-knob" aria-hidden="true"></span>
+                    <input type="range" min="0" max="100" value="50" data-display-exhale>
+                    <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
+                    <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
+                  </label>
+                  <label class="cockpit-dial" data-cockpit-dial>
+                    <span>Stimmlippenschluss</span>
+                    <span class="cockpit-knob" aria-hidden="true"></span>
+                    <input type="range" min="0" max="100" value="50" data-display-closure>
+                    <span class="cockpit-scale" aria-hidden="true"><span>Offen</span><span>Geschlossen</span></span>
+                    <svg class="cockpit-vocal-folds" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
+                      <rect x="1" y="1" width="78" height="48" rx="8" fill="#17211e" stroke="#5a6d64"/>
+                      <path d="M40 8C25 7 17 16 18 30Q22 43 40 44Q58 43 62 30C63 16 55 7 40 8Z"
+                        fill="#9b576e" stroke="#d08398"/>
+                      <path d="M40 9Q34 15 26 36Q40 45 54 36Q46 15 40 9Z" fill="#442738"/>
+                      <path data-pressure-fold="left" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
+                        d="M40 9Q29 13 23 31Q22 38 33.5 39L40 9Z"/>
+                      <path data-pressure-fold="right" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
+                        d="M40 9Q51 13 57 31Q58 38 46.5 39L40 9Z"/>
+                    </svg>
+                  </label>
                 </div>
-                <label class="cockpit-pitch">
-                  <span>Pitch · Tonhöhe</span>
-                  <input disabled type="range" min="-1" max="1" step="any" value="0" data-cockpit-pitch aria-valuetext="Ausgangston">
-                  <span class="cockpit-scale" aria-hidden="true"><span>Höher</span><span>Ausgangston</span><span>Tiefer</span></span>
-                </label>
+                <div class="cockpit-output-meters" aria-label="Pegel im Modell">
+                  <div><span>Lautstärke</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-volume-output aria-hidden="true"></span></div>
+                  <div><span>Luftdruck</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-pressure-output aria-hidden="true"></span></div>
+                  <div><span>Luftstrom</span><span class="cockpit-pressure-meter" data-flow-output aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+                </div>
               </div>
             </div>
 
@@ -1387,7 +1390,7 @@
               <div class="cockpit-feedback">
                 <div class="cockpit-screen" role="status">
                   <div class="cockpit-screen-startup-frame" aria-hidden="true"></div>
-                  <span data-cockpit-feedback>Stell die Regler so ein, wie sie bei 100 % Luftdruck stehen.</span>
+                  <span data-cockpit-feedback>Stell die Regler für einen leichten Druck bei geschlossenen Stimmlippen ein.</span>
                 </div>
               </div>
               <div class="cockpit-breath" id="closure-cockpit-breath">
@@ -1402,32 +1405,36 @@
                     <label class="cockpit-switch"><input type="checkbox" role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Subglottaler Druck</span></label>
                     <label class="cockpit-switch"><input type="checkbox" role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Weicher Gaumen</span></label>
                 </fieldset>
-                <div class="cockpit-dials">
-                    <label class="cockpit-dial cockpit-dial--attention" data-cockpit-dial>
-                      <span>Lautstärke</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input data-airflow-answer="volume" type="range" min="0" max="100" value="50">
-                      <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
-                      <span class="cockpit-scale" aria-hidden="true"><span>Leise</span><span>Laut</span></span>
-                    </label>
-                    <label class="cockpit-dial cockpit-dial--attention" data-cockpit-dial>
-                      <span>Luftstrom / Luftdruck</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input data-airflow-answer="flow" type="range" min="0" max="100" value="50">
-                      <span class="cockpit-scale" aria-hidden="true"><span>Luftstrom</span><span>Luftdruck</span></span>
-                    </label>
-                    <label class="cockpit-dial" data-cockpit-dial>
-                      <span>Stimmsitz</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input type="range" min="0" max="100" value="50">
-                      <span class="cockpit-scale cockpit-scale--resonance" aria-hidden="true"><span><span class="cockpit-scale-icon">👶</span>Nasal</span><span><span class="cockpit-scale-icon">🦉</span>Oral</span></span>
-                    </label>
+                <div class="cockpit-dials cockpit-dials--onset">
+                  <label class="cockpit-dial" data-cockpit-dial>
+                    <span>Ausatemimpuls</span>
+                    <span class="cockpit-knob" aria-hidden="true"></span>
+                    <input type="range" min="0" max="100" value="50" data-display-exhale>
+                    <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
+                    <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
+                  </label>
+                  <label class="cockpit-dial" data-cockpit-dial>
+                    <span>Stimmlippenschluss</span>
+                    <span class="cockpit-knob" aria-hidden="true"></span>
+                    <input type="range" min="0" max="100" value="50" data-display-closure>
+                    <span class="cockpit-scale" aria-hidden="true"><span>Offen</span><span>Geschlossen</span></span>
+                    <svg class="cockpit-vocal-folds" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
+                      <rect x="1" y="1" width="78" height="48" rx="8" fill="#17211e" stroke="#5a6d64"/>
+                      <path d="M40 8C25 7 17 16 18 30Q22 43 40 44Q58 43 62 30C63 16 55 7 40 8Z"
+                        fill="#9b576e" stroke="#d08398"/>
+                      <path d="M40 9Q34 15 26 36Q40 45 54 36Q46 15 40 9Z" fill="#442738"/>
+                      <path data-pressure-fold="left" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
+                        d="M40 9Q29 13 23 31Q22 38 33.5 39L40 9Z"/>
+                      <path data-pressure-fold="right" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
+                        d="M40 9Q51 13 57 31Q58 38 46.5 39L40 9Z"/>
+                    </svg>
+                  </label>
                 </div>
-                <label class="cockpit-pitch">
-                  <span>Pitch · Tonhöhe</span>
-                  <input type="range" min="-1" max="1" step="any" value="0" data-cockpit-pitch aria-valuetext="Ausgangston">
-                  <span class="cockpit-scale" aria-hidden="true"><span>Höher</span><span>Ausgangston</span><span>Tiefer</span></span>
-                </label>
+                <div class="cockpit-output-meters" aria-label="Pegel im Modell">
+                  <div><span>Lautstärke</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-volume-output aria-hidden="true"></span></div>
+                  <div><span>Luftdruck</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-pressure-output aria-hidden="true"></span></div>
+                  <div><span>Luftstrom</span><span class="cockpit-pressure-meter" data-flow-output aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+                </div>
               </div>
             </div>
             <div class="voice-lesson-card">
@@ -1581,63 +1588,57 @@
                 <dt>Ziel</dt>
                 <dd>Einen Ton leise und weich beginnen.</dd>
               </dl>
+              <div class="voice-cockpit" data-cockpit-soft-onset-task role="group" aria-label="Mischpult zum weichen Stimmlippenschluss">
+                <div class="cockpit-header">
+                  <h5 id="soft-onset-cockpit-title">Des Sängers Mischpult</h5>
+                  <button class="cockpit-power" type="button" role="switch" aria-label="Mischpult einschalten"
+                    aria-checked="false" aria-controls="soft-onset-cockpit-controls" data-cockpit-power>
+                    <span aria-hidden="true">ON</span>
+                  </button>
+                </div>
+                <div class="cockpit-screen" role="status" aria-atomic="true">
+                  <div class="cockpit-screen-startup-frame" aria-hidden="true"></div>
+                  <span data-cockpit-feedback>Aufgabe 1 · Nur der Hauch. Stell beide Regler so ein, wie es sich beim Hauchen anfühlt und anhört.</span>
+                </div>
+                <div class="cockpit-controls" id="soft-onset-cockpit-controls">
+                  <div class="cockpit-dials cockpit-dials--onset">
+                    <label class="cockpit-dial" data-cockpit-dial>
+                      <span>Ausatemimpuls</span>
+                      <span class="cockpit-knob" aria-hidden="true"></span>
+                      <input type="range" min="0" max="100" value="50" data-display-exhale>
+                      <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
+                      <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
+                    </label>
+                    <label class="cockpit-dial" data-cockpit-dial>
+                      <span>Stimmlippenschluss</span>
+                      <span class="cockpit-knob" aria-hidden="true"></span>
+                      <input type="range" min="0" max="100" value="50" data-display-closure>
+                      <span class="cockpit-scale" aria-hidden="true"><span>Offen</span><span>Geschlossen</span></span>
+                      <svg class="cockpit-vocal-folds" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
+                        <rect x="1" y="1" width="78" height="48" rx="8" fill="#17211e" stroke="#5a6d64"/>
+                        <path d="M40 8C25 7 17 16 18 30Q22 43 40 44Q58 43 62 30C63 16 55 7 40 8Z"
+                          fill="#9b576e" stroke="#d08398"/>
+                        <path d="M40 9Q34 15 26 36Q40 45 54 36Q46 15 40 9Z" fill="#442738"/>
+                        <path data-pressure-fold="left" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
+                          d="M40 9Q29 13 23 31Q22 38 33.5 39L40 9Z"/>
+                        <path data-pressure-fold="right" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
+                          d="M40 9Q51 13 57 31Q58 38 46.5 39L40 9Z"/>
+                      </svg>
+                    </label>
+                  </div>
+                  <div class="cockpit-output-meters" aria-label="Pegel im Modell">
+                    <div><span>Lautstärke</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-volume-output aria-hidden="true"></span></div>
+                    <div><span>Luftdruck</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-pressure-output aria-hidden="true"></span></div>
+                    <div><span>Luftstrom</span><span class="cockpit-pressure-meter" data-flow-output aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+                  </div>
+                </div>
+              </div>
               <div class="exercise-steps">
                 <strong>So geht’s</strong>
                 <ol>
                   <li>Beginne mit einem leisen Hauch und lass ihn auf einem bequemen Ton zu „haa“ werden. Höre, wie die Stimmlippen zu schwingen beginnen.</li>
                   <li>Wiederhole es mit A, E, I, O und U. Zum Vergleich kannst du jeden Vokal erst flüstern und dann singen.</li>
                 </ol>
-              </div>
-            </div>
-            <div class="voice-cockpit is-powered" aria-labelledby="soft-onset-cockpit-title">
-              <div class="cockpit-header">
-                <h5 id="soft-onset-cockpit-title">Des Sängers Mischpult</h5>
-                <button class="cockpit-power" type="button" role="switch" aria-label="Des Sängers Mischpult"
-                  aria-checked="true" disabled aria-controls="soft-onset-cockpit-controls soft-onset-cockpit-breath" data-cockpit-power>
-                  <span aria-hidden="true">ON</span>
-                </button>
-              </div>
-              <div class="cockpit-feedback">
-                <div class="cockpit-screen"><span>Weicher Stimmlippenschluss</span></div>
-              </div>
-              <div class="cockpit-breath" id="soft-onset-cockpit-breath">
-                <strong>Atemzyklus</strong>
-                <div class="cockpit-breath-track" aria-hidden="true"><span></span></div>
-                <div class="cockpit-breath-phases"><span>Einatmen</span><span>Ausatmen</span></div>
-              </div>
-              <div class="cockpit-controls" id="soft-onset-cockpit-controls">
-                <fieldset class="cockpit-switches">
-                  <legend class="sr-only">Körpergefühl</legend>
-                    <label class="cockpit-switch"><input disabled type="checkbox" role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Stimmlippen</span></label>
-                    <label class="cockpit-switch"><input disabled type="checkbox" role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Subglottaler Druck</span></label>
-                    <label class="cockpit-switch"><input disabled type="checkbox" role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Weicher Gaumen</span></label>
-                </fieldset>
-                <div class="cockpit-dials">
-                    <label class="cockpit-dial cockpit-dial--attention" data-cockpit-dial>
-                      <span>Lautstärke</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input disabled type="range" min="0" max="100" value="15">
-                      <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
-                      <span class="cockpit-scale" aria-hidden="true"><span>Leise</span><span>Laut</span></span>
-                    </label>
-                    <label class="cockpit-dial cockpit-dial--attention" data-cockpit-dial>
-                      <span>Luftstrom / Luftdruck</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input disabled type="range" min="0" max="100" value="20">
-                      <span class="cockpit-scale" aria-hidden="true"><span>Luftstrom</span><span>Luftdruck</span></span>
-                    </label>
-                    <label class="cockpit-dial" data-cockpit-dial>
-                      <span>Stimmsitz</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input disabled type="range" min="0" max="100" value="50">
-                      <span class="cockpit-scale cockpit-scale--resonance" aria-hidden="true"><span><span class="cockpit-scale-icon">👶</span>Nasal</span><span><span class="cockpit-scale-icon">🦉</span>Oral</span></span>
-                    </label>
-                </div>
-                <label class="cockpit-pitch">
-                  <span>Pitch · Tonhöhe</span>
-                  <input disabled type="range" min="-1" max="1" step="any" value="0" data-cockpit-pitch aria-valuetext="Ausgangston">
-                  <span class="cockpit-scale" aria-hidden="true"><span>Höher</span><span>Ausgangston</span><span>Tiefer</span></span>
-                </label>
               </div>
             </div>
             <div class="voice-lesson-card">
@@ -1648,11 +1649,61 @@
                 <dt>Ziel</dt>
                 <dd>Klar einsetzen und Hals und Kiefer locker lassen.</dd>
               </dl>
+              <div class="voice-cockpit cockpit-staccato" data-cockpit-staccato-task role="group"
+                aria-label="Mischpultaufgabe zum deutlichen Stimmlippenschluss">
+                <div class="cockpit-header">
+                  <h5 id="staccato-cockpit-title">Des Sängers Mischpult</h5>
+                  <button class="cockpit-power" type="button" role="switch" aria-label="Mischpult einschalten"
+                    aria-checked="false" aria-controls="staccato-cockpit-controls" data-cockpit-power>
+                    <span aria-hidden="true">ON</span>
+                  </button>
+                </div>
+                <div class="cockpit-screen" role="status" aria-live="polite">
+                  <div class="cockpit-screen-startup-frame" aria-hidden="true"></div>
+                  <span data-staccato-feedback>Phase 1 · Schließe zuerst die Stimmlippen. Gib danach einen moderaten Ausatemimpuls.</span>
+                  <button class="cockpit-staccato-next" type="button" data-staccato-next hidden>Weiter</button>
+                </div>
+                <div class="cockpit-phase-track" aria-label="Die drei Phasen der Aufgabe">
+                  <span class="is-current" data-staccato-phase="prepare">1 Vorbereitung</span>
+                  <span data-staccato-phase="tone">2 Tonerzeugung</span>
+                  <span data-staccato-phase="release">3 Tonbeendigung</span>
+                </div>
+                <div class="cockpit-controls" id="staccato-cockpit-controls">
+                  <div class="cockpit-dials cockpit-dials--onset">
+                    <label class="cockpit-dial" data-cockpit-dial>
+                      <span>Ausatemimpuls</span>
+                      <span class="cockpit-knob" aria-hidden="true"></span>
+                      <input disabled type="range" min="0" max="100" value="0" data-display-exhale>
+                      <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
+                      <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
+                    </label>
+                    <label class="cockpit-dial" data-cockpit-dial>
+                      <span>Stimmlippenschluss</span>
+                      <span class="cockpit-knob" aria-hidden="true"></span>
+                      <input type="range" min="0" max="100" value="0" data-display-closure>
+                      <span class="cockpit-scale" aria-hidden="true"><span>Offen</span><span>Geschlossen</span></span>
+                      <svg class="cockpit-vocal-folds" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
+                        <rect x="1" y="1" width="78" height="48" rx="8" fill="#17211e" stroke="#5a6d64"/>
+                        <path d="M40 8C25 7 17 16 18 30Q22 43 40 44Q58 43 62 30C63 16 55 7 40 8Z" fill="#9b576e" stroke="#d08398"/>
+                        <path d="M40 9Q34 15 26 36Q40 45 54 36Q46 15 40 9Z" fill="#442738"/>
+                        <path data-pressure-fold="left" fill="#f5d9c8" stroke="#98566e" stroke-width=".8" d="M40 9Q29 13 23 31Q22 38 33.5 39L40 9Z"/>
+                        <path data-pressure-fold="right" fill="#f5d9c8" stroke="#98566e" stroke-width=".8" d="M40 9Q51 13 57 31Q58 38 46.5 39L40 9Z"/>
+                      </svg>
+                    </label>
+                  </div>
+                  <div class="cockpit-output-meters" aria-label="Resultierende Anzeigen">
+                    <div><span>Lautstärke</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-volume-output aria-hidden="true"></span></div>
+                    <div><span>Subglottaler Druck</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-pressure-output aria-hidden="true"></span></div>
+                    <div><span>Luftstrom</span><span class="cockpit-pressure-meter" data-flow-output aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+                  </div>
+                </div>
+              </div>
               <div class="exercise-steps">
                 <strong>So geht’s</strong>
                 <ol>
-                  <li>Singe ein leises A auf einem bequemen Ton und beende es sofort. Lass Hals und Kiefer locker und stoß die Luft nicht heraus.</li>
-                  <li>Wenn es leicht gelingt, wiederhole den kurzen Einsatz mit E, I, O und U.</li>
+                  <li>Singe ein kurzes, stoßartiges A auf einem bequemen Ton. Setze klar und sofort ein, dann beende den Ton direkt wieder. Lass Hals und Kiefer locker.</li>
+                  <li>Beginne gern etwas lauter. Wenn der Ansatz klar bleibt, reduziere die Lautstärke schrittweise.</li>
+                  <li>Wiederhole den kurzen Einsatz mit E, I, O und U.</li>
                 </ol>
               </div>
             </div>
@@ -1667,46 +1718,14 @@
               <div class="exercise-steps">
                 <strong>So geht’s</strong>
                 <ol>
-                  <li>Wähle einen bequemen Ton und singe leise.</li>
+                  <li>Wähle einen bequemen Ton und singe mit moderater Lautstärke. Nicht sehr leise und nicht sehr laut.</li>
                   <li>Singe jeden Vokal A, E, I, O und U zuerst mit weichem, dann mit klarem, kurzem Einsatz. Achte auf den Beginn.</li>
                 </ol>
               </div>
             </div>
-            <div class="voice-lesson-card">
-              <h4>5 · Vocal Fry entdecken</h4>
-              <dl class="exercise-guide">
-                <dt>Wofür?</dt>
-                <dd>Einen leisen, knarrenden Stimmklang kennenlernen.</dd>
-                <dt>Ziel</dt>
-                <dd>Ein von selbst auftretendes Knarren erkennen.</dd>
-              </dl>
-              <div class="exercise-steps">
-                <strong>So geht’s</strong>
-                <ol>
-                  <li>Sag einen kurzen Satz und gleite am Ende sanft nach unten.</li>
-                  <li>Wenn du ein leises Knarren hörst, nimm es kurz wahr und kehre in deine normale Sprechlage zurück.</li>
-                </ol>
-              </div>
-            </div>
-            <div class="voice-lesson-card">
-              <h4>6 · Lip Rolls kennenlernen</h4>
-              <dl class="exercise-guide">
-                <dt>Wofür?</dt>
-                <dd>Luftstrom mit lockerer Lippenbewegung verbinden.</dd>
-                <dt>Ziel</dt>
-                <dd>Die Lippen auf einem bequemen Ton vibrieren lassen.</dd>
-              </dl>
-              <div class="exercise-steps">
-                <strong>So geht’s</strong>
-                <ol>
-                  <li>Trillere leise auf „brrr“ und gib einen bequemen Ton dazu.</li>
-                  <li>Gleite etwas höher und tiefer, solange der Triller leicht bleibt. Pausiere, wenn du Kraft brauchst.</li>
-                </ol>
-              </div>
-              <p class="lesson-callout"><strong>Zum Abschluss:</strong> Welche Stimmeinsätze, Vokale und Übungen kannst du
-                schon bequem ausführen? Notiere kurz, was leicht gelingt und was du später noch einmal erkunden möchtest.
-                Diese Bestandsaufnahme ist kein Leistungstest.</p>
-            </div>
+            <p class="lesson-callout"><strong>Zum Abschluss:</strong> Welche Stimmeinsätze, Vokale und Übungen kannst du
+              schon bequem ausführen? Notiere kurz, was leicht gelingt und was du später noch einmal erkunden möchtest.
+              Diese Bestandsaufnahme ist kein Leistungstest.</p>
             <div class="pulse-practice-goals">
               <fieldset class="exercise-goals" data-unlock-goals data-unlock-target="gesangsfirma-abteilung-02-erfolg">
                 <legend>Deine Ziele</legend>
@@ -1789,32 +1808,36 @@
                     <label class="cockpit-switch"><input disabled type="checkbox" checked role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Subglottaler Druck</span></label>
                     <label class="cockpit-switch"><input disabled type="checkbox" checked role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Weicher Gaumen</span></label>
                 </fieldset>
-                <div class="cockpit-dials">
-                    <label class="cockpit-dial" data-cockpit-dial>
-                      <span>Lautstärke</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input disabled type="range" min="0" max="100" value="0">
-                      <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
-                      <span class="cockpit-scale" aria-hidden="true"><span>Leise</span><span>Laut</span></span>
-                    </label>
-                    <label class="cockpit-dial" data-cockpit-dial>
-                      <span>Luftstrom / Luftdruck</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input disabled type="range" min="0" max="100" value="0">
-                      <span class="cockpit-scale" aria-hidden="true"><span>Luftstrom</span><span>Luftdruck</span></span>
-                    </label>
-                    <label class="cockpit-dial" data-cockpit-dial>
-                      <span>Stimmsitz</span>
-                      <span class="cockpit-knob" aria-hidden="true"></span>
-                      <input disabled type="range" min="0" max="100" value="50">
-                      <span class="cockpit-scale cockpit-scale--resonance" aria-hidden="true"><span><span class="cockpit-scale-icon">👶</span>Nasal</span><span><span class="cockpit-scale-icon">🦉</span>Oral</span></span>
-                    </label>
+                <div class="cockpit-dials cockpit-dials--onset">
+                  <label class="cockpit-dial" data-cockpit-dial>
+                    <span>Ausatemimpuls</span>
+                    <span class="cockpit-knob" aria-hidden="true"></span>
+                    <input disabled type="range" min="0" max="100" value="0" data-display-exhale>
+                    <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
+                    <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
+                  </label>
+                  <label class="cockpit-dial" data-cockpit-dial>
+                    <span>Stimmlippenschluss</span>
+                    <span class="cockpit-knob" aria-hidden="true"></span>
+                    <input disabled type="range" min="0" max="100" value="0" data-display-closure>
+                    <span class="cockpit-scale" aria-hidden="true"><span>Offen</span><span>Geschlossen</span></span>
+                    <svg class="cockpit-vocal-folds" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
+                      <rect x="1" y="1" width="78" height="48" rx="8" fill="#17211e" stroke="#5a6d64"/>
+                      <path d="M40 8C25 7 17 16 18 30Q22 43 40 44Q58 43 62 30C63 16 55 7 40 8Z"
+                        fill="#9b576e" stroke="#d08398"/>
+                      <path d="M40 9Q34 15 26 36Q40 45 54 36Q46 15 40 9Z" fill="#442738"/>
+                      <path data-pressure-fold="left" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
+                        d="M40 9Q29 13 23 31Q22 38 33.5 39L40 9Z"/>
+                      <path data-pressure-fold="right" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
+                        d="M40 9Q51 13 57 31Q58 38 46.5 39L40 9Z"/>
+                    </svg>
+                  </label>
                 </div>
-                <label class="cockpit-pitch">
-                  <span>Pitch · Tonhöhe</span>
-                  <input disabled type="range" min="-1" max="1" step="any" value="0" data-cockpit-pitch aria-valuetext="Ausgangston">
-                  <span class="cockpit-scale" aria-hidden="true"><span>Höher</span><span>Ausgangston</span><span>Tiefer</span></span>
-                </label>
+                <div class="cockpit-output-meters" aria-label="Pegel im Modell">
+                  <div><span>Lautstärke</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-volume-output aria-hidden="true"></span></div>
+                  <div><span>Luftdruck</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-pressure-output aria-hidden="true"></span></div>
+                  <div><span>Luftstrom</span><span class="cockpit-pressure-meter" data-flow-output aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+                </div>
               </div>
             </div>
             <h4>Klang mit „ma – mi – mu“ erkunden</h4>
@@ -1927,6 +1950,22 @@
                   </figure>
                 </div>
               </details>
+            </div>
+            <div class="voice-lesson-card">
+              <h4>Lip Rolls kennenlernen</h4>
+              <dl class="exercise-guide">
+                <dt>Wofür?</dt>
+                <dd>Luftstrom mit lockerer Lippenbewegung verbinden.</dd>
+                <dt>Ziel</dt>
+                <dd>Die Lippen auf einem bequemen Ton vibrieren lassen.</dd>
+              </dl>
+              <div class="exercise-steps">
+                <strong>So geht’s</strong>
+                <ol>
+                  <li>Trillere leise auf „brrr“ und gib einen bequemen Ton dazu.</li>
+                  <li>Gleite etwas höher und tiefer, solange der Triller leicht bleibt. Pausiere, wenn du Kraft brauchst.</li>
+                </ol>
+              </div>
             </div>
             <div class="pulse-practice-goals">
               <fieldset class="exercise-goals" data-unlock-goals data-unlock-target="gesangsfirma-abteilung-03-erfolg">

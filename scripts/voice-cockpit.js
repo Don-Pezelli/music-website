@@ -23,7 +23,10 @@ document.querySelectorAll('[data-cockpit-dial]').forEach(dial => {
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
 
-  knob.addEventListener('lostpointercapture', () => { drag = undefined; });
+  knob.addEventListener('lostpointercapture', () => {
+    drag = undefined;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   input.addEventListener('input', update);
   update();
 });
@@ -35,51 +38,48 @@ document.querySelectorAll('[data-volume-ramp]').forEach(ramp => {
   updateVolume();
 });
 
-document.querySelectorAll('.cockpit-scale--resonance').forEach(scale => {
-  const input = scale.closest('[data-cockpit-dial]').querySelector('input');
+function modeledVoiceVolume(impulse, closure) {
+  const closed = closure / 100;
+  return Math.round(impulse * 4 * closed * (1 - closed));
+}
 
-  function updateIcons() {
-    const position = (input.valueAsNumber - 50) / 50;
-    scale.style.setProperty('--nasal-size', 1 + .9 * Math.max(0, -position));
-    scale.style.setProperty('--oral-size', 1 + .9 * Math.max(0, position));
+document.querySelectorAll('.cockpit-vocal-folds').forEach(graphic => {
+  const dial = graphic.closest('[data-cockpit-dial]');
+  const input = dial.querySelector('input');
+  const left = graphic.querySelector('[data-pressure-fold="left"]');
+  const right = graphic.querySelector('[data-pressure-fold="right"]');
+  const lamps = Array.from(dial.querySelector('[data-pressure-meter]')?.children ?? []);
+  const cockpit = input.closest('.voice-cockpit');
+  const exhale = cockpit.querySelector('[data-display-exhale]');
+  const pressureOutput = cockpit.querySelector('[data-pressure-output]');
+  const flowOutput = cockpit.querySelectorAll('[data-flow-output] > span');
+  const volumeOutput = cockpit.querySelector('[data-volume-output]');
+
+  function setLamps(lamps, level) {
+    const litCount = Math.ceil(level / 100 * lamps.length);
+    lamps.forEach((lamp, index) => lamp.classList.toggle('is-lit', index < litCount));
   }
 
-  input.addEventListener('input', updateIcons);
-  updateIcons();
-});
-
-document.querySelectorAll('[data-pressure-meter]').forEach(meter => {
-  const dial = meter.closest('[data-cockpit-dial]');
-  const input = dial.querySelector('input');
-  const left = dial.querySelector('[data-pressure-fold="left"]');
-  const right = dial.querySelector('[data-pressure-fold="right"]');
-  const lamps = Array.from(meter.children);
-
   function updatePressure() {
-    const pressure = input.valueAsNumber;
-    const litCount = Math.ceil(pressure / 100 * lamps.length);
-    lamps.forEach((lamp, index) => lamp.classList.toggle('is-lit', index < litCount));
+    const closure = input.valueAsNumber;
+    const impulse = exhale?.valueAsNumber ?? 100;
+    const pressure = Math.round(impulse * closure / 100);
+    setLamps(lamps, pressure);
+    pressureOutput?.style.setProperty('--meter-level', `${pressure}%`);
+    setLamps(flowOutput, impulse - pressure);
+    volumeOutput?.style.setProperty('--meter-level', `${modeledVoiceVolume(impulse, closure)}%`);
 
-    const opening = 13 * (1 - pressure / 100);
+    const opening = 13 * (1 - closure / 100);
     left.setAttribute('d', `M40 9Q29 13 23 31Q22 38 ${40 - opening} 39L40 9Z`);
     right.setAttribute('d', `M40 9Q51 13 57 31Q58 38 ${40 + opening} 39L40 9Z`);
-    input.setAttribute('aria-valuetext', `${100 - pressure} % Luftstrom, ${pressure} % Luftdruck`);
+    input.setAttribute('aria-valuetext', exhale
+      ? `${closure} % Stimmlippenschluss`
+      : `${100 - pressure} % Luftstrom, ${pressure} % Luftdruck`);
   }
 
   input.addEventListener('input', updatePressure);
+  exhale?.addEventListener('input', updatePressure);
   updatePressure();
-});
-
-document.querySelectorAll('[data-cockpit-pitch]').forEach(pitch => {
-  pitch.addEventListener('input', () => {
-    const value = pitch.valueAsNumber;
-    const amount = Math.round(Math.abs(value) * 100);
-    const direction = value < 0 ? 'tiefer' : 'höher';
-    const label = amount === 0 ? 'Ausgangston'
-      : amount === 100 ? `Ein Ganzton ${direction}`
-      : `${amount} % eines Ganztons ${direction}`;
-    pitch.setAttribute('aria-valuetext', label);
-  });
 });
 
 document.querySelectorAll('[data-cockpit-power]').forEach(power => {
@@ -150,39 +150,29 @@ document.querySelectorAll('[data-cockpit-breath-power]').forEach(power => {
 
 document.querySelectorAll('[data-cockpit-airflow-task], [data-cockpit-pressure-task]').forEach(cockpit => {
   const pressureTask = cockpit.hasAttribute('data-cockpit-pressure-task');
-  const volume = cockpit.querySelector('[data-airflow-answer="volume"]');
-  const flow = cockpit.querySelector('[data-airflow-answer="flow"]');
+  const exhale = cockpit.querySelector('[data-display-exhale]');
+  const closure = cockpit.querySelector('[data-display-closure]');
   const feedback = cockpit.querySelector('[data-cockpit-feedback]');
+  const prompt = feedback.textContent;
   const help = cockpit.querySelector('[data-cockpit-help]');
   const hint = help && document.getElementById(help.getAttribute('aria-controls'));
   let adjusted = false;
 
   function checkSettings() {
     const powered = cockpit.classList.contains('is-powered');
-    const correct = powered && adjusted && volume.valueAsNumber === 0
-      && flow.valueAsNumber === (pressureTask ? 100 : 0);
+    const impulse = exhale.valueAsNumber;
+    const impulseFits = impulse >= 10 && impulse <= 40;
+    const closureFits = closure.valueAsNumber === (pressureTask ? 100 : 0);
+    const correct = powered && adjusted && impulseFits && closureFits;
     cockpit.classList.toggle('is-correct', correct);
     if (!powered || !adjusted) return;
-    let message;
-    if (pressureTask && correct) {
-      message = 'Korrekt!';
-    } else if (pressureTask && flow.valueAsNumber === 100) {
-      message = 'Guter Anfang. Jetzt Lautstärke einstellen';
-    } else if (pressureTask) {
-      message = 'Noch nicht richtig. Stell die Regler für 100 % Luftdruck ein.';
-    } else if (correct) {
-      message = 'Wir atmen!';
-    } else if (volume.valueAsNumber === 0) {
-      message = 'Guter Anfang. Jetzt Luftstrom / Luftdruck';
-    } else if (flow.valueAsNumber === 0) {
-      message = 'Guter Anfang. Jetzt Lautstärke';
-    } else {
-      message = 'Noch nicht richtig. Was hast du beim Ausatmen gespürt und gehört?';
-    }
+    const message = correct ? (pressureTask ? 'Korrekt!' : 'Wir atmen!')
+      : impulseFits || closureFits ? 'Guter Anfang. Jetzt den anderen Regler.'
+      : prompt;
     if (feedback.textContent !== message) feedback.textContent = message;
   }
 
-  [volume, flow].forEach(input => input.addEventListener('input', () => {
+  [exhale, closure].forEach(input => input.addEventListener('input', () => {
     adjusted = true;
     checkSettings();
   }));
@@ -193,9 +183,156 @@ document.querySelectorAll('[data-cockpit-airflow-task], [data-cockpit-pressure-t
   });
 });
 
+document.querySelectorAll('[data-cockpit-soft-onset-task]').forEach(cockpit => {
+  const exhale = cockpit.querySelector('[data-display-exhale]');
+  const closure = cockpit.querySelector('[data-display-closure]');
+  const feedback = cockpit.querySelector('[data-cockpit-feedback]');
+  let prompt = feedback.textContent;
+  let stage = 'breath';
+
+  function checkSettings() {
+    if (stage === 'transition' || stage === 'done') return;
+    const impulseFits = exhale.valueAsNumber >= 10 && exhale.valueAsNumber <= 40;
+    const closed = closure.valueAsNumber;
+    const closureFits = stage === 'breath' ? closed === 0 : closed >= 10 && closed <= 35;
+
+    if (!impulseFits || !closureFits) {
+      const message = impulseFits || closureFits ? 'Guter Anfang. Jetzt den anderen Regler.' : prompt;
+      if (feedback.textContent !== message) feedback.textContent = message;
+      return;
+    }
+
+    cockpit.classList.add('is-correct');
+    if (stage === 'breath') {
+      stage = 'transition';
+      feedback.textContent = 'Glückwunsch! Du hast den Hauch eingestellt.';
+      window.setTimeout(() => {
+        stage = 'tone';
+        cockpit.classList.remove('is-correct');
+        prompt = 'Aufgabe 2 · Jetzt kommt der Ton dazu. Behalte den sanften Ausatemimpuls bei und nähere die Stimmlippen etwas an.';
+        feedback.textContent = prompt;
+      }, 1500);
+    } else {
+      stage = 'done';
+      feedback.textContent = 'Geschafft! Aus dem Hauch wird ein leiser Ton.';
+    }
+  }
+
+  [exhale, closure].forEach(input => input.addEventListener('input', checkSettings));
+});
+
+document.querySelectorAll('[data-cockpit-staccato-task]').forEach(cockpit => {
+  const impulse = cockpit.querySelector('[data-display-exhale]');
+  const closure = cockpit.querySelector('[data-display-closure]');
+  const feedback = cockpit.querySelector('[data-staccato-feedback]');
+  const pressureOutput = cockpit.querySelector('[data-pressure-output]');
+  const next = cockpit.querySelector('[data-staccato-next]');
+  const phases = Object.fromEntries([...cockpit.querySelectorAll('[data-staccato-phase]')]
+    .map(phase => [phase.dataset.staccatoPhase, phase]));
+  const folds = cockpit.querySelector('.cockpit-vocal-folds');
+  let phase = 'prepare';
+  let closureSetFirst = false;
+  let impulseReducedFirst = false;
+
+  cockpit.classList.add('is-awaiting-closure');
+
+  function setPhase(next) {
+    phase = next;
+    Object.entries(phases).forEach(([key, element]) => {
+      const phaseOrder = ['prepare', 'tone', 'release'];
+      element.classList.toggle('is-current', key === phase);
+      element.classList.toggle('is-complete', phase === 'done' || phaseOrder.indexOf(key) < phaseOrder.indexOf(phase));
+    });
+  }
+
+  function isModerate(value) {
+    return value >= 30 && value <= 60;
+  }
+
+  function updateFeedback() {
+    const currentImpulse = impulse.valueAsNumber;
+    const currentClosure = closure.valueAsNumber;
+
+    if (phase === 'prepare') {
+      if (currentClosure >= 90 && closureSetFirst && isModerate(currentImpulse)) {
+        phase = 'prepare-complete';
+        feedback.textContent = 'Korrekt. Druck aufgebaut.';
+        pressureOutput.classList.add('is-pulsing');
+        next.hidden = false;
+      } else if (currentClosure >= 90 && closureSetFirst) {
+        feedback.textContent = 'Guter Anfang. Jetzt einen moderaten Ausatemimpuls.';
+      } else if (isModerate(currentImpulse)) {
+        feedback.textContent = 'Guter Anfang. Schließe jetzt die Stimmlippen und gib den Impuls danach erneut.';
+      }
+      return;
+    }
+
+    if (phase === 'tone') {
+      if (currentClosure >= 20 && currentClosure <= 80) {
+        phase = 'tone-complete';
+        cockpit.classList.add('is-vibrating');
+        folds.setAttribute('aria-label', 'Stimmlippen schwingen');
+        feedback.textContent = 'Korrekt. Der Druck ist aufgebaut. Luft strömt durch die schwingenden Stimmlippen und der Ton entsteht.';
+        next.hidden = false;
+      }
+      return;
+    }
+
+    if (phase === 'release') {
+      if (currentImpulse <= 10 && impulseReducedFirst && currentClosure <= 10) {
+        cockpit.classList.remove('is-vibrating');
+        cockpit.classList.add('is-correct', 'is-staccato-complete');
+        folds.setAttribute('aria-label', 'Stimmlippen in Atemposition');
+        setPhase('done');
+        feedback.textContent = 'Geschafft! Druck, Schwingung und Lautstärke fallen ab. Die Stimmlippen kehren in die Atemposition zurück.';
+      } else if (currentImpulse <= 10 && impulseReducedFirst) {
+        feedback.textContent = 'Jetzt den Stimmlippenschluss lösen.';
+      } else if (currentClosure <= 10) {
+        feedback.textContent = 'Nimm zuerst den Ausatemimpuls zurück. Löse danach den Stimmlippenschluss.';
+      }
+    }
+  }
+
+  next.addEventListener('click', () => {
+    next.hidden = true;
+    if (phase === 'prepare-complete') {
+      pressureOutput.classList.remove('is-pulsing');
+      setPhase('tone');
+      impulse.disabled = true;
+      feedback.textContent = 'Phase 2 · Löse den vollständigen Schluss zu einer schwingungsfähigen Anpressung.';
+      updateFeedback();
+    } else if (phase === 'tone-complete') {
+      setPhase('release');
+      impulse.disabled = false;
+      feedback.textContent = 'Phase 3 · Nimm erst den Ausatemimpuls zurück und löse dann den Schluss.';
+    }
+  });
+
+  closure.addEventListener('change', () => {
+    if (phase === 'prepare' && closure.valueAsNumber >= 90 && impulse.valueAsNumber < 10) {
+      closureSetFirst = true;
+      impulse.disabled = false;
+      cockpit.classList.remove('is-awaiting-closure');
+    }
+    if (phase === 'release' && closure.valueAsNumber <= 10 && impulse.valueAsNumber > 10) impulseReducedFirst = false;
+    updateFeedback();
+  });
+  impulse.addEventListener('change', () => {
+    if (phase === 'release' && impulse.valueAsNumber <= 10) {
+      impulseReducedFirst = true;
+      cockpit.classList.remove('is-vibrating');
+      folds.setAttribute('aria-label', 'Stimmlippen geschlossen, ohne Schwingung');
+    }
+    updateFeedback();
+  });
+
+});
+
 document.querySelectorAll('[data-cockpit-live-display]').forEach(screen => {
   const cockpit = screen.closest('.voice-cockpit');
   const status = screen.querySelector('[role="status"]');
+  const exhale = cockpit.querySelector('[data-display-exhale]');
+  const closure = cockpit.querySelector('[data-display-closure]');
 
   cockpit.querySelector('.cockpit-controls').addEventListener('input', ({ target: input }) => {
     let message;
@@ -203,6 +340,11 @@ document.querySelectorAll('[data-cockpit-live-display]').forEach(screen => {
 
     if (input.hasAttribute('data-display-on')) {
       message = input.checked ? input.dataset.displayOn : input.dataset.displayOff;
+    } else if (input === exhale || input === closure) {
+      const impulse = exhale.valueAsNumber;
+      const closed = closure.valueAsNumber;
+      const pressure = Math.round(impulse * closed / 100);
+      message = `Modell · Luftstrom ${impulse - pressure} % · Luftdruck ${pressure} % · Lautstärke ${modeledVoiceVolume(impulse, closed)} %`;
     } else if (input.hasAttribute('data-display-pressure')) {
       meter = 'pressure';
       const pressure = input.valueAsNumber;
@@ -210,10 +352,6 @@ document.querySelectorAll('[data-cockpit-live-display]').forEach(screen => {
     } else if (input.closest('[data-cockpit-dial]')?.querySelector('[data-volume-ramp]')) {
       meter = 'volume';
       message = `Lautstärke ${input.valueAsNumber} %`;
-    } else if (input.closest('[data-cockpit-dial]')?.querySelector('.cockpit-scale--resonance')) {
-      message = 'Stimme wird platziert.';
-    } else if (input.hasAttribute('data-cockpit-pitch')) {
-      message = 'Tonhöhe wird ausgewählt.';
     }
 
     if (!message) return;
@@ -231,10 +369,11 @@ const cockpitInfoSource = document.querySelector('.voice-cockpit:has([data-cockp
 
 if (cockpitInfoSource) {
   const markers = new Map([...cockpitInfoSource.querySelectorAll('.cockpit-info-point')].map(marker => [
-    marker.querySelector('template').content.querySelector('strong').textContent, marker
+    marker.querySelector('template').dataset.cockpitMarker
+      ?? marker.querySelector('template').content.querySelector('strong').textContent, marker
   ]));
 
-  document.querySelectorAll('.voice-cockpit:not(:has([data-cockpit-info-toggle]))').forEach(cockpit => {
+  document.querySelectorAll('.voice-cockpit:not([data-cockpit-soft-onset-task]):not([data-cockpit-staccato-task]):not(:has([data-cockpit-info-toggle]))').forEach(cockpit => {
     const header = cockpit.querySelector('.cockpit-header');
     const title = header.querySelector('h5');
     const infoId = title.id + '-info';
@@ -248,9 +387,20 @@ if (cockpitInfoSource) {
     cockpit.append(cockpitInfoSource.querySelector('.cockpit-info-sweep').cloneNode(false), card);
 
     function addMarker(anchor, name, description) {
-      const marker = markers.get(name).cloneNode(true);
-      marker.querySelector('button').setAttribute('aria-controls', infoId);
-      if (description) marker.querySelector('template').content.querySelector('p').textContent = description;
+      const marker = markers.get(name === 'Ausatemimpuls' ? 'Lautstärke'
+        : name === 'Stimmlippenschluss' ? 'Luftstrom und Luftdruck' : name).cloneNode(true);
+      const button = marker.querySelector('button');
+      button.setAttribute('aria-controls', infoId);
+      button.setAttribute('aria-label', `Info: ${name}`);
+      const content = marker.querySelector('template').content;
+      content.querySelector('strong').textContent = name;
+      if (description) content.querySelector('p').textContent = description;
+      if (name === 'Lautstärke') {
+        content.querySelector('p').textContent = 'Der Regler steht dafür, wie leise oder laut du einen Ton singst.';
+        const link = content.querySelector('a');
+        link.href = 'kurs-gesang-fortfuehrung.html#klang';
+        link.textContent = 'Zum Kapitel Klang ↗';
+      }
       anchor.append(marker);
     }
 
@@ -268,13 +418,12 @@ if (cockpitInfoSource) {
     addMarker(cockpit.querySelector('.cockpit-screen'), 'Display');
     addMarker(cockpit.querySelector('.cockpit-breath'), 'Atemzyklus', 'Die Anzeige begleitet Ein- und Ausatmen.');
 
-    cockpit.querySelectorAll('.cockpit-switch, .cockpit-dial, .cockpit-pitch').forEach(control => {
-      const isPitch = control.classList.contains('cockpit-pitch');
+    cockpit.querySelectorAll('.cockpit-switch, .cockpit-dial').forEach(control => {
       const name = control.classList.contains('cockpit-switch') ? control.lastElementChild.textContent.trim()
         : control.firstElementChild.textContent.trim().replace('Luftstrom / Luftdruck', 'Luftstrom und Luftdruck');
-      const wrapper = wrapControl(control, isPitch ? 'cockpit-info-slot cockpit-info-slot--pitch' : 'cockpit-info-slot');
+      const wrapper = wrapControl(control, 'cockpit-info-slot');
       addMarker(wrapper, name, name === 'Luftstrom und Luftdruck'
-        ? 'Der Regler reicht von freiem Luftstrom bis zu stärkerem Luftdruck.' : null);
+        ? 'Drehst du Richtung Luftstrom, öffnet sich die dargestellte Stimmritze. Richtung Luftdruck schließen sich die Stimmlippen.' : null);
     });
   });
 }
