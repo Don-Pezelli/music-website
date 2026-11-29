@@ -1,4 +1,8 @@
 ## 2026-11-29
+- Gesang: „ma – mi – mu“ als Übungskarte gestaltet und die Nummerierung der drei folgenden Übungen entfernt.
+- Gesang: Das Inhaltsverzeichnis hebt die aktive Abteilungslektion in ihrer jeweiligen Farbe hervor.
+- Gesang: Die „So geht’s“-Anleitungen im Einführungskurs sind als hellgrüne Panels gestaltet.
+- Gesang: Die Übung zum weichen Gaumen zeigt den Seitenschnitt aus der Anatomie-Galerie mit markiertem hartem und weichem Gaumen.
 - Gesang: In der ersten Staccato-Phase wird der Ausatemimpuls erst nach dem geschlossenen Stimmlippenschluss freigeschaltet und dieser Regler leuchtet bis dahin.
 - Gesang: Anleitung zum deutlichen Stimmlippenschluss auf einen kurzen, klaren Stimmeinsatz mit schrittweise reduzierter Lautstärke ausgerichtet.
 - Gesang: Die Übung zum deutlichen Stimmlippenschluss enthält ein dreiphasiges Mischpult für Vorbereitung, kurzen Staccato-Ton und Tonbeendigung. Die vorbereitende Druckanzeige pulsiert nach einer korrekten Einstellung.

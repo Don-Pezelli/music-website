@@ -309,9 +309,9 @@
               </button>
             </div>
             <div class="lesson-subnav" id="gesang-menue-gesangsfirma" hidden>
-              <a href="#gesangsfirma-abteilung-01"><span>01</span>Rumpf und Beckenboden</a>
-              <a href="#gesangsfirma-abteilung-02"><span>02</span>Hals und Stimmapparat</a>
-              <a href="#gesangsfirma-abteilung-03"><span>03</span>Maske, Gesicht und Mund</a>
+              <a class="anatomy-model--torso" href="#gesangsfirma-abteilung-01"><span>01</span>Rumpf und Beckenboden</a>
+              <a class="anatomy-model--neck" href="#gesangsfirma-abteilung-02"><span>02</span>Hals und Stimmapparat</a>
+              <a class="anatomy-model--face" href="#gesangsfirma-abteilung-03"><span>03</span>Maske, Gesicht und Mund</a>
             </div>
           </div>
           <div class="course-nav-group">
@@ -335,7 +335,7 @@
           <a href="#buch-der-faehigkeiten">Buch der Fähigkeiten</a>
         </nav>
       </aside>
-      <article class="mock-content">
+      <article class="mock-content voice-intro-content">
         <section id="einstieg">
           <p class="eyebrow">Einstieg</p>
           <h2>Was dieser Kurs macht.</h2>
@@ -787,7 +787,8 @@
               </div>
               <div class="voice-airflow-tutorial" id="pumpe-luftstrom-erklaerung">
                 <h5 tabindex="-1">Erklärung</h5>
-                <p><strong>So geht’s.</strong></p>
+                <div class="exercise-steps">
+                <strong>So geht’s</strong>
                 <ul class="voice-airflow-tutorial-steps">
                   <li>
                     <span>Drücke Start.</span>
@@ -842,6 +843,7 @@
                 <p>Mach drei Durchgänge auf <strong>S</strong>, dann drei auf <strong>F</strong>. Beginne bei jedem Laut tief.
                   Stell dir beim nächsten Durchgang eine etwas höhere Note vor und erhöhe den Atemdruck leicht.</p>
                 <p>Halte den Luftstrom so gleichmäßig wie möglich.</p>
+                </div>
                 <div class="airflow-graphs">
                   <figure class="airflow-graph airflow-graph--uneven">
                     <figcaption>Ungleichmäßiger Luftstrom</figcaption>
@@ -1771,87 +1773,37 @@
                 <dt>Ziel</dt>
                 <dd>Harten und weichen Gaumen unterscheiden.</dd>
               </dl>
+              <div class="soft-palate-practice-layout">
+              <figure class="anatomy-figure soft-palate-anatomy">
+                <svg viewBox="20 9 330 316" role="img" aria-label="Seitenschnitt durch Kopf und Mundraum. Der harte und der weiche Gaumen sind mit Punkten, Linien und Beschriftungen markiert.">
+                  <g transform="translate(370 0) scale(-1 1)">
+                  <path fill="#fae8de" d="M58 319Q65 285 60 239Q56 211 45 184Q31 150 40 107Q46 55 81 28Q115 4 160 20 Q204 34 203 77L211 91L232 113Q242 123 232 128L216 132L216 146Q229 146 227 157 L220 164Q232 167 224 177L219 185Q227 199 214 210Q201 224 179 223L168 231Q164 266 174 319Z"/>
+                  <path fill="#c5d8db" d="M119 273Q133 280 146 273L150 319H116Z"/>
+                  <path fill="#a5ccd0" d="M108 129Q111 106 130 96Q155 82 176 90Q197 93 215 109L224 122Q200 124 184 130Q154 124 126 138Z"/>
+                  <path fill="#a5ccd0" d="M102 125L115 130Q105 140 108 154Q102 169 111 187L122 217Q127 235 124 245L103 248Q100 229 93 210Q82 187 83 161Q84 139 102 125Z"/>
+                  <path fill="#a5ccd0" d="M102 151Q119 151 136 146Q167 140 205 146L218 153L219 170Q203 188 181 198Q155 209 127 200Q112 196 103 187L94 176Q89 161 102 151Z"/>
+                  <path class="soft-palate-anatomy-hard" d="M135 139Q165 130 205 137L206 146Q168 141 136 149Z"/>
+                  <path class="soft-palate-anatomy-soft" d="M136 139Q121 137 107 147L101 155Q104 162 109 160Q122 150 136 149Z"/>
+                  <path fill="#cc8397" d="M109 181Q121 164 154 164Q176 166 191 170Q207 174 216 167Q211 184 188 193Q155 208 128 197Q114 191 109 181Z"/>
+                  <path fill="#ba6078" d="M219 150Q226 149 227 155Q226 160 218 162L215 159Z M218 166Q229 164 228 171Q226 176 216 175L212 171Z"/>
+                  <path fill="#a773a5" d="M111 232Q121 234 129 228L137 232Q137 248 154 251L149 279Q129 289 109 278L106 251Z"/>
+                  </g>
+                  <g class="soft-palate-anatomy-callouts">
+                    <path d="M197 141L116 95H28"/><circle cx="197" cy="141" r="3.5"/><text x="28" y="88">Harter Gaumen</text>
+                    <path d="M249 149L278 112H245"/><circle cx="249" cy="149" r="3.5"/><text x="245" y="105">Weicher Gaumen</text>
+                  </g>
+                </svg>
+                <figcaption>Harter und weicher Gaumen im Seitenschnitt.</figcaption>
+              </figure>
               <div class="exercise-steps">
                 <strong>So geht’s</strong>
                 <ol>
-                  <li>Taste mit der Zunge von vorn nach hinten. Der harte Gaumen ist fest, der weiche dahinter beweglich.</li>
-                  <li>Atme mit offenem Mund kurz ein wie bei einem leichten Schreck. Achte hinten am weichen Gaumen auf den kühlen Luftzug.</li>
+                  <li><div><strong>Mit der Zunge tasten</strong>Taste von vorn nach hinten. Der harte Gaumen ist fest, der weiche dahinter beweglich.</div></li>
+                  <li><div><strong>Den Luftzug spüren</strong>Atme mit offenem Mund kurz ein wie bei einem leichten Schreck. Achte hinten am weichen Gaumen auf den kühlen Luftzug.</div></li>
                 </ol>
               </div>
-              <figure class="exercise-illustration">
-                <svg viewBox="0 0 320 72" role="img" aria-label="Der harte Gaumen liegt vorn, der weiche dahinter.">
-                  <path class="exercise-illustration-base" d="M59 44q13 17 39 16h127q21 0 29-21"/><path class="exercise-illustration-line" d="M58 34Q111 14 170 24"/><path class="exercise-illustration-secondary" d="M170 24Q222 26 250 46"/><text x="107" y="13">Harter Gaumen</text><text x="232" y="18">Weicher Gaumen</text>
-                </svg>
-                <figcaption>Schematische Seitenansicht. Vorn ist links.</figcaption>
-              </figure>
-            </div>
-            <div class="voice-cockpit is-powered" aria-labelledby="soft-palate-cockpit-title">
-              <div class="cockpit-header">
-                <h5 id="soft-palate-cockpit-title">Des Sängers Mischpult</h5>
-                <button class="cockpit-power" type="button" role="switch" aria-label="Des Sängers Mischpult"
-                  aria-checked="true" disabled aria-controls="soft-palate-cockpit-controls soft-palate-cockpit-breath" data-cockpit-power>
-                  <span aria-hidden="true">ON</span>
-                </button>
-              </div>
-              <div class="cockpit-feedback">
-                <div class="cockpit-screen"><span>Weicher Gaumen</span></div>
-              </div>
-              <div class="cockpit-breath" id="soft-palate-cockpit-breath">
-                <strong>Atemzyklus</strong>
-                <div class="cockpit-breath-track" aria-hidden="true"><span></span></div>
-                <div class="cockpit-breath-phases"><span>Einatmen</span><span>Ausatmen</span></div>
-              </div>
-              <div class="cockpit-controls" id="soft-palate-cockpit-controls">
-                <fieldset class="cockpit-switches">
-                  <legend class="sr-only">Körpergefühl</legend>
-                    <label class="cockpit-switch"><input disabled type="checkbox" checked role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Stimmlippen</span></label>
-                    <label class="cockpit-switch"><input disabled type="checkbox" checked role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Subglottaler Druck</span></label>
-                    <label class="cockpit-switch"><input disabled type="checkbox" checked role="switch"><span class="cockpit-toggle" aria-hidden="true"></span><span>Weicher Gaumen</span></label>
-                </fieldset>
-                <div class="cockpit-dials cockpit-dials--onset">
-                  <label class="cockpit-dial" data-cockpit-dial>
-                    <span>Ausatemimpuls</span>
-                    <span class="cockpit-knob" aria-hidden="true"></span>
-                    <input disabled type="range" min="0" max="100" value="0" data-display-exhale>
-                    <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
-                    <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
-                  </label>
-                  <label class="cockpit-dial" data-cockpit-dial>
-                    <span>Stimmlippenschluss</span>
-                    <span class="cockpit-knob" aria-hidden="true"></span>
-                    <input disabled type="range" min="0" max="100" value="0" data-display-closure>
-                    <span class="cockpit-scale" aria-hidden="true"><span>Offen</span><span>Geschlossen</span></span>
-                    <svg class="cockpit-vocal-folds" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
-                      <rect x="1" y="1" width="78" height="48" rx="8" fill="#17211e" stroke="#5a6d64"/>
-                      <path d="M40 8C25 7 17 16 18 30Q22 43 40 44Q58 43 62 30C63 16 55 7 40 8Z"
-                        fill="#9b576e" stroke="#d08398"/>
-                      <path d="M40 9Q34 15 26 36Q40 45 54 36Q46 15 40 9Z" fill="#442738"/>
-                      <path data-pressure-fold="left" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
-                        d="M40 9Q29 13 23 31Q22 38 33.5 39L40 9Z"/>
-                      <path data-pressure-fold="right" fill="#f5d9c8" stroke="#98566e" stroke-width=".8"
-                        d="M40 9Q51 13 57 31Q58 38 46.5 39L40 9Z"/>
-                    </svg>
-                  </label>
-                </div>
-                <div class="cockpit-output-meters" aria-label="Pegel im Modell">
-                  <div><span>Lautstärke</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-volume-output aria-hidden="true"></span></div>
-                  <div><span>Luftdruck</span><span class="cockpit-pressure-meter cockpit-solid-meter" data-pressure-output aria-hidden="true"></span></div>
-                  <div><span>Luftstrom</span><span class="cockpit-pressure-meter" data-flow-output aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
-                </div>
               </div>
             </div>
-            <h4>Klang mit „ma – mi – mu“ erkunden</h4>
-            <dl class="exercise-guide">
-              <dt>Wofür?</dt>
-              <dd>Bewegungen beim Vokalwechsel spüren.</dd>
-              <dt>Ziel</dt>
-              <dd>Lippen, Zunge und Kiefer beim Klangformen beobachten.</dd>
-            </dl>
-            <div class="exercise-steps">
-              <strong>So geht’s</strong>
-              <p>Sprich „ma – mi – mu“ langsam und locker. Spüre bei jedem Wechsel, was sich bewegt.</p>
-            </div>
-            <h4>Maske – Warm-up (2–3 Minuten)</h4>
             <div class="voice-lesson-card">
               <h5>1. Vokalwechsel – A E I O U</h5>
               <dl class="exercise-guide">
@@ -1875,7 +1827,7 @@
               </figure>
             </div>
             <div class="voice-lesson-card">
-              <h5>2. Mmm → A (Resonanz)</h5>
+              <h5>Mmm → A (Resonanz)</h5>
               <dl class="exercise-guide">
                 <dt>Wofür?</dt>
                 <dd>Resonanz beim Öffnen des Mundes wahrnehmen.</dd>
@@ -1907,7 +1859,7 @@
               </div>
             </div>
             <div class="voice-lesson-card">
-              <h5>3. NG → A (Zungenposition)</h5>
+              <h5>NG → A (Zungenposition)</h5>
               <dl class="exercise-guide">
                 <dt>Wofür?</dt>
                 <dd>Die Bewegung des Zungenrückens spüren.</dd>
@@ -1950,6 +1902,19 @@
                   </figure>
                 </div>
               </details>
+            </div>
+            <div class="voice-lesson-card">
+              <h4>Klang mit „ma – mi – mu“ erkunden</h4>
+              <dl class="exercise-guide">
+                <dt>Wofür?</dt>
+                <dd>Bewegungen beim Vokalwechsel spüren.</dd>
+                <dt>Ziel</dt>
+                <dd>Lippen, Zunge und Kiefer beim Klangformen beobachten.</dd>
+              </dl>
+              <div class="exercise-steps">
+                <strong>So geht’s</strong>
+                <p>Sprich „ma – mi – mu“ langsam und locker. Spüre bei jedem Wechsel, was sich bewegt.</p>
+              </div>
             </div>
             <div class="voice-lesson-card">
               <h4>Lip Rolls kennenlernen</h4>
@@ -2151,13 +2116,16 @@
               <h4>2 Minuten · Stimme einsetzen und bewegen</h4>
               <dl class="exercise-guide">
                 <dt>Wofür?</dt>
-                <dd>Stimmeinsatz und Tonhöhenwechsel vorbereiten.</dd>
+                <dd>Stimmeinsatz vergleichen und die Stimme durch die Register bewegen.</dd>
                 <dt>Ziel</dt>
-                <dd>Sanft einsetzen und den Ton leicht auf und ab bewegen.</dd>
+                <dd>Weichen und deutlichen Stimmlippenschluss unterscheiden. Lip Rolls locker ausführen.</dd>
               </dl>
               <div class="exercise-steps">
                 <strong>So geht’s</strong>
-                <p>Beginne leise auf „haa“ und wechsle zum Lippen-Triller. Gleite sanft höher und tiefer, solange es leicht bleibt. Übe zwei Minuten.</p>
+                <ol>
+                  <li>Vergleiche einen weichen und einen deutlichen Stimmeinsatz auf einem bequemen A. Starte mit dem deutlichen Ansatz, bis er sich leicht anfühlt.</li>
+                  <li>Mach danach Lip Rolls. Gleite dreimal als Sirene nach oben und dreimal nach unten. Bleib locker und bewege dich durch die Register. Wenn dir die Kopfstimme noch nicht vertraut ist, bleibe zunächst in der Bruststimme.</li>
+                </ol>
               </div>
               <div class="warmup-timer" data-warmup-seconds="120">
                     <button type="button" class="voice-airflow-button" data-warmup-toggle>Start</button>
