@@ -3825,6 +3825,42 @@ html.image-viewer-open{overflow:hidden}
   gap: 10px;
   margin-block: 10px;
 }
+.mock-content .warmup-quality {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .45em;
+  margin: 16px 0;
+  padding: 14px 8px;
+  border: 1px solid #c9dcd0;
+  border-radius: 8px;
+  background: #e8f2eb;
+  color: #40554a;
+  font-size: clamp(1rem, 5vw, 1.8rem);
+}
+.warmup-quality strong { color: #204a36; }
+.warmup-checklist fieldset {
+  min-inline-size: 0;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 1px solid #e3d5d5;
+  border-radius: 8px;
+}
+.warmup-checklist legend { font-weight: 700; }
+.warmup-checklist fieldset > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8rem 9.5rem;
+  gap: 8px 12px;
+  padding: 8px 0;
+}
+.warmup-checklist fieldset > div + div { border-top: 1px solid #ebdfdd; }
+.warmup-checklist label { display: flex; align-items: baseline; gap: 6px; font-size: .85rem; }
+.warmup-checklist a,
+[data-warmup-selection] a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 720px) {
+  .warmup-checklist fieldset > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .warmup-checklist fieldset > div > a { grid-column: 1 / -1; }
+}
 .warmup-timer .voice-airflow-button { margin: 0; }
 .warmup-timer [data-warmup-time],
 .warmup-airflow-time [data-warmup-time] { font-variant-numeric: tabular-nums; font-weight: 700; }

@@ -1,3 +1,12 @@
+## 2026-11-30
+- Gesang: Alle Übungsüberschriften der Masken-Lektion auf dieselbe Ebene gesetzt.
+- Gesang: Die Übungen in Stimmbox und Maske fortlaufend nummeriert.
+- Gesang: „Haltung ausrichten“ als ersten auswählbaren Punkt ins persönliche Mini-Warm-up aufgenommen.
+- Gesang: In Lektion 03 ergänzt ein Lernziel das Abhaken aller korrekt ausgeführten Übungen.
+- Gesang: Wiederholungen für die Maskenübungen und ein klares Ziel für Lip Rolls ergänzt.
+- Gesang: Die Warm-up-Einführung hebt „Quality > Quantity“ grafisch hervor.
+- Gesang: Eine Checkliste für Kapitel 2 ergänzt, aus der sich ein persönliches Mini-Warm-up zusammenstellen lässt.
+
 ## 2026-11-29
 - Gesang: „ma – mi – mu“ als Übungskarte gestaltet und die Nummerierung der drei folgenden Übungen entfernt.
 - Gesang: Das Inhaltsverzeichnis hebt die aktive Abteilungslektion in ihrer jeweiligen Farbe hervor.
