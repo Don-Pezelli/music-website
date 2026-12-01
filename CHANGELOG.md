@@ -1,4 +1,7 @@
 ## 2026-12-01
+- Gitarre: Griffbrett und Tabulatur im Pentatonik-Einstieg von Gitarre 7 lassen sich samt Markierungen in umgekehrter Saitenreihenfolge anzeigen.
+- Gitarre: In der Powerchord-Gesamtansicht D auf der G-Saite im 7. Bund ergänzt.
+- Gitarre: In „Grundton und Quinte“ den höheren C5-Griff in Einzel- und Gesamtansicht ergänzt.
 - Gesang: FSSCH-Graph an PTK angepasst, mit drei Phasen und farbigen Stichpunkten zur jeweiligen Kurve.
 - Gesang: PTK-Kurvenbeschriftungen durch farbige, mit der Kurvenauswahl gekoppelte Stichpunkte in den vier Phasenspalten ersetzt.
 - Gesang: PTK und FSSCH zeigen eigene Druckgrafik-Miniaturen und öffnen die Großansicht mit den jeweils passenden Lauten.
