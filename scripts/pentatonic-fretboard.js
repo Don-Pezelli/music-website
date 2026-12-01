@@ -1,4 +1,40 @@
 (() => {
+  const existingOrientation = '[data-fretboard-flip], [data-fretboard-flip-lesson], [data-fretboard-flip-numbers], [data-scale-flip], [data-scale3-flip]';
+  document.querySelectorAll('.course-content-chapter figure.notation').forEach(figure => {
+    const images = [...figure.querySelectorAll('img')];
+    const source = images[0]?.getAttribute('src');
+    if (!source || source.includes('-notenbild.svg') || figure.closest('section')?.querySelector(existingOrientation)) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button fretboard-orientation';
+    button.textContent = 'Saitenansicht umdrehen';
+    button.setAttribute('aria-pressed', 'false');
+    figure.before(button);
+
+    let flipped = false;
+    function updateOrientation() {
+      images.forEach(image => {
+        const current = image.getAttribute('src');
+        if (!current) return;
+        const original = current.replace('-saiten-gespiegelt.svg', '.svg');
+        const target = flipped ? original.replace('.svg', '-saiten-gespiegelt.svg') : original;
+        if (target === current) return;
+        image.setAttribute('src', target);
+        const link = image.closest('a');
+        if (link?.getAttribute('href') === current) link.setAttribute('href', target);
+      });
+    }
+
+    button.addEventListener('click', () => {
+      flipped = !flipped;
+      button.setAttribute('aria-pressed', String(flipped));
+      updateOrientation();
+    });
+    const observer = new MutationObserver(updateOrientation);
+    images.forEach(image => observer.observe(image, {attributes: true, attributeFilter: ['src']}));
+  });
+
   const flipButton = document.querySelector('[data-fretboard-flip]');
   const rootsButton = document.querySelector('[data-fretboard-roots]');
   const diagram = document.querySelector('.pentatonic-fretboard-img');

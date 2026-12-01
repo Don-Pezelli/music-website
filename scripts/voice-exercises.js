@@ -77,17 +77,18 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
     { key: 'recover', label: nextLabel ? '10s erholen' : 'Erholen · frei atmen', beats: 10 }
   ];
   const sounds = exercise.dataset.airflowSounds?.split(' ');
-  const sequence = sounds && [
-    { ...phases[0], sound: sounds[0], register: registers[0] },
-    ...sounds.flatMap(sound => registers.flatMap((register, round) =>
+  let soundIndex = 0;
+  const sequences = sounds?.map(sound => [
+    { ...phases[0], sound, register: registers[0] },
+    ...registers.flatMap((register, round) =>
       phases.slice(1, round === registers.length - 1 ? -1 : undefined).map(phase => ({
         ...phase,
         sound,
         register: phase.key === 'recover' ? registers[round + 1] : register,
         label: phase.key === 'exhale' ? `5s ausatmen ${sound}` : phase.label
       }))
-    ))
-  ];
+    )
+  ]);
   const duration = Number(exercise.dataset.airflowDuration);
   const timer = exercise.querySelector('[data-warmup-time]');
   const countOnce = Boolean(timer) || exercise.dataset.airflowCountOnce !== undefined;
@@ -156,7 +157,7 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
       return;
     }
     if (pendingBeat !== undefined) {
-      stop(exercise.dataset.airflowIdleLabel ?? 'Bereit');
+      stop(sounds ? `Bereit für ${sounds[soundIndex]}` : exercise.dataset.airflowIdleLabel ?? 'Bereit');
       if (timer) timer.textContent = formatVoiceTime(duration);
       return;
     }
@@ -168,6 +169,7 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
     button.textContent = 'Stopp';
     beatLabel.hidden = false;
     const start = performance.now();
+    const sequence = sequences?.[soundIndex];
 
     function advance() {
       const elapsed = performance.now() - start;
@@ -190,7 +192,9 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
         return false;
       });
       if (!phase) {
-        stop('Fertig');
+        const finishedSound = sounds[soundIndex];
+        soundIndex = (soundIndex + 1) % sounds.length;
+        stop(soundIndex === 0 ? 'Fertig' : `${finishedSound} abgeschlossen. Drücke Start für ${sounds[soundIndex]}.`);
         return;
       }
       if (progressBar) {
@@ -298,35 +302,12 @@ document.querySelectorAll('[data-warmup-seconds]').forEach(timer => {
 });
 
 document.querySelectorAll('[data-voice-impulse-practice]').forEach(exercise => {
-  const done = exercise.querySelector('[data-voice-ptk-done]');
-  const selector = exercise.querySelector('.voice-impulse-mode');
-  const fssch = selector.querySelector('input[value="fssch"]');
-  const panels = exercise.querySelectorAll('[data-voice-fssch-panel]');
-  const fsschPractice = exercise.querySelector('[data-voice-fssch-next]');
-  const start = exercise.querySelector('[data-voice-fssch-start]');
-  let ptkDone = false;
-
-  selector.querySelector('input[value="ptk"]').checked = true;
-  selector.disabled = true;
-  panels.forEach(panel => { panel.hidden = true; });
-  done.hidden = false;
-
+  const done = exercise.querySelector('[data-voice-impulse-done]');
+  const next = document.getElementById(exercise.dataset.voiceImpulsePractice);
   done.addEventListener('click', () => {
-    if (ptkDone) {
-      const next = document.getElementById(exercise.dataset.voiceImpulsePractice);
-      next.focus({ preventScroll: true });
-      next.scrollIntoView({ block: 'center' });
-      next.classList.add('is-highlighted');
-      return;
-    }
-    ptkDone = true;
-    panels.forEach(panel => { panel.hidden = false; });
-    selector.disabled = false;
-    fssch.checked = true;
-    fsschPractice.append(done);
-    start.focus({ preventScroll: true });
-    start.scrollIntoView({ block: 'center' });
-    start.classList.add('is-highlighted');
+    next.focus({ preventScroll: true });
+    next.scrollIntoView({ block: 'center' });
+    next.classList.add('is-highlighted');
   });
 });
 

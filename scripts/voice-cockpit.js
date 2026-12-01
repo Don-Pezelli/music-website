@@ -150,6 +150,7 @@ document.querySelectorAll('[data-cockpit-breath-power]').forEach(power => {
 
 document.querySelectorAll('[data-cockpit-airflow-task], [data-cockpit-pressure-task]').forEach(cockpit => {
   const pressureTask = cockpit.hasAttribute('data-cockpit-pressure-task');
+  const breath = cockpit.querySelector('.cockpit-breath--impulse');
   const exhale = cockpit.querySelector('[data-display-exhale]');
   const closure = cockpit.querySelector('[data-display-closure]');
   const feedback = cockpit.querySelector('[data-cockpit-feedback]');
@@ -161,12 +162,19 @@ document.querySelectorAll('[data-cockpit-airflow-task], [data-cockpit-pressure-t
   function checkSettings() {
     const powered = cockpit.classList.contains('is-powered');
     const impulse = exhale.valueAsNumber;
-    const impulseFits = impulse >= 10 && impulse <= 40;
+    if (breath) {
+      breath.style.setProperty('--exhale-fill', `${impulse / 2}%`);
+      breath.classList.toggle('is-exhaling', powered && impulse > 0);
+    }
+    const impulseFits = impulse > 0 && (!pressureTask || impulse <= 40);
     const closureFits = closure.valueAsNumber === (pressureTask ? 100 : 0);
     const correct = powered && adjusted && impulseFits && closureFits;
     cockpit.classList.toggle('is-correct', correct);
     if (!powered || !adjusted) return;
-    const message = correct ? (pressureTask ? 'Korrekt!' : 'Wir atmen!')
+    const airflowSuccess = impulse >= 50
+      ? 'Korrekt! Du atmest aktiv und kräftig aus. Beim ruhigen Atmen ist der Ausatemimpuls sehr leicht.'
+      : 'Wir atmen!';
+    const message = correct ? (pressureTask ? 'Korrekt!' : airflowSuccess)
       : impulseFits || closureFits ? 'Guter Anfang. Jetzt den anderen Regler.'
       : prompt;
     if (feedback.textContent !== message) feedback.textContent = message;
@@ -429,7 +437,7 @@ if (cockpitInfoSource) {
 }
 
 document.querySelectorAll('[data-cockpit-info-toggle]').forEach(button => {
-  const cockpit = button.closest('.voice-cockpit');
+  const cockpit = button.closest('.voice-cockpit, [data-cockpit-info-panel]');
   const points = cockpit.querySelectorAll('[data-cockpit-info-point]');
   const card = cockpit.querySelector('.cockpit-info-card');
   const sweep = cockpit.querySelector('.cockpit-info-sweep');

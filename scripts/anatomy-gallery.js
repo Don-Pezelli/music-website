@@ -74,6 +74,18 @@ if (anatomyDialog) {
     button.addEventListener('click', () => {
       if (currentFigure) return;
       currentFigure = document.getElementById(button.dataset.anatomyPreview);
+      if (currentFigure.matches('.vocal-pressure-map')) {
+        const options = button.dataset.pressureOptions?.split(' ');
+        const inputs = [...currentFigure.querySelectorAll('input[type="radio"]')];
+        inputs.forEach(input => {
+          const visible = !options || options.includes(input.value);
+          input.closest('label').hidden = !visible;
+          input.disabled = !visible;
+        });
+        if (inputs.some(input => input.checked && input.disabled)) {
+          inputs.find(input => !input.disabled).checked = true;
+        }
+      }
       opener = button;
       placeholder = document.createComment('Anatomiegrafik');
       currentFigure.replaceWith(placeholder);

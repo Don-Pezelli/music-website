@@ -841,7 +841,7 @@
                     </div>
                   </li>
                 </ul>
-                <p>Mach drei Durchgänge auf <strong>S</strong>, dann drei auf <strong>F</strong>. Beginne bei jedem Laut tief.
+                <p>Mach drei Durchgänge auf <strong>S</strong>. Danach hält die Übung an. Drücke erneut Start für drei Durchgänge auf <strong>F</strong>. Beginne bei jedem Laut tief.
                   Stell dir beim nächsten Durchgang eine etwas höhere Note vor und erhöhe den Atemdruck leicht.</p>
                 <p>Halte den Luftstrom so gleichmäßig wie möglich.</p>
                 </div>
@@ -886,13 +886,14 @@
                 <button class="voice-airflow-button" type="button" data-airflow-tutorial-done>Alles klar!</button>
               </div>
             </div>
-            <div class="voice-lesson-card" data-voice-impulse-practice="pumpe-lektionsabschluss">
-              <h4>Übung 3 · PTK/FSSCH</h4>
+            <div class="voice-lesson-card" data-voice-impulse-practice="pumpe-fssch">
+              <h4 id="pumpe-ptk" tabindex="-1">Übung 3 · PTK</h4>
               <dl class="exercise-guide">
                 <dt>Wofür?</dt>
                 <dd>
                   <ul>
                     <li>Verschiedene Laute und ihre Druckverhältnisse wahrnehmen</li>
+                    <li>Spüren, wo der Druck bei den einzelnen Konsonanten sitzt</li>
                     <li>Atemmuskulatur aufwärmen</li>
                     <li>Lippen und Zunge aufwärmen</li>
                   </ul>
@@ -900,7 +901,7 @@
                 <dt>Ziel</dt>
                 <dd>
                   <ul>
-                    <li>3 × P T K sowie 3 x F S SCH ausführen und Druckentwicklung wahrnehmen</li>
+                    <li>3 × P T K ausführen und Druckentwicklung wahrnehmen</li>
 
                   </ul>
                 </dd>
@@ -908,22 +909,33 @@
               <section class="voice-pressure-model" aria-label="Phasen der Lautbildung">
 
                 <div class="voice-pressure-phase-groups">
-                  <div>
-                    <h6>P, T und K</h6>
+                  <div class="voice-ptk-phases">
+                    <h6>Die Phasen der PTK Übung</h6>
+                    <div class="voice-ptk-practice-layout">
                     <ol class="voice-pressure-phases">
                       <li>
                         <strong>Vorbereitung</strong>
                         <ul class="voice-pressure-phase-points">
-                          <li>Pumpe aktiv</li>
-                          <li>Mund zu</li>
-                          <li>Druck steigt</li>
-                          <li>Kein Luftstrom</li>
+                          <li>Mund schließen, Lippen bereit für P machen</li>
+                          <li>Dann einen Ausatemimpuls geben</li>
                         </ul>
+                        <div class="cockpit-output-meters voice-ptk-phase-meters">
+                          <div>
+                            <span>Luftdruck</span>
+                            <span class="cockpit-pressure-meter cockpit-solid-meter" style="--meter-level: 50%" role="img" aria-label="Der Luftdruck steigt"></span>
+                            <span class="voice-ptk-meter-value">50&nbsp;%</span>
+                          </div>
+                          <div>
+                            <span>Luftstrom</span>
+                            <span class="cockpit-pressure-meter" data-flow-output role="img" aria-label="Kein Luftstrom"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+                            <span class="voice-ptk-meter-value">0&nbsp;%</span>
+                          </div>
+                        </div>
                       </li>
                       <li>
                         <strong>Verschlusslösung</strong>
                         <ul class="voice-pressure-phase-points">
-                          <li>Mund öffnet sich</li>
+                          <li>Mund öffnet sich, P erklingt</li>
                           <li>Luft strömt aus</li>
                           <li>Druck sinkt</li>
                           <li>Pumpe bleibt aktiv</li>
@@ -946,9 +958,148 @@
                         </ul>
                       </li>
                     </ol>
+                      <figure class="anatomy-figure voice-ptk-pressure-figure">
+                        <button class="anatomy-preview-button" type="button" aria-haspopup="dialog"
+                          aria-controls="anatomy-preview-dialog" data-anatomy-preview="vocal-tract-pressure" data-pressure-options="p t k"
+                          aria-label="Druckorte im Vokaltrakt vergrößern">
+                          <svg class="vocal-pressure-preview" viewBox="0 0 378 400" aria-hidden="true">
+                            <image href="assets/gesang/vokaltrakt-tavin.svg" width="378" height="400"/>
+                            <g stroke="#fff" stroke-width="2">
+                              <circle cx="53" cy="236" r="5" fill="#08737f"/>
+                              <circle cx="91" cy="211" r="5" fill="#08737f"/>
+                              <circle cx="174" cy="214" r="5" fill="#08737f"/>
+                              <circle cx="175" cy="355" r="8" fill="#245ba8"/>
+                            </g>
+                            <g fill="#075a64" stroke="#fff" stroke-width="4" paint-order="stroke" font-size="21" font-weight="700">
+                              <text x="30" y="249">P</text>
+                              <text x="78" y="195">T</text>
+                              <text x="182" y="210">K</text>
+                            </g>
+                          </svg>
+                        </button>
+                        <figcaption><strong>Druckorte im Vokaltrakt</strong>P, T und K im Vergleich.</figcaption>
+                      </figure>
+                    </div>
                   </div>
-                  <div data-voice-fssch-panel data-voice-fssch-start tabindex="-1">
-                    <h6>F, S und SCH</h6>
+                </div>
+              </section>
+              <figure class="exercise-illustration voice-pressure-diagram">
+                <div class="voice-impulse-toolbar">
+                  <input type="radio" value="ptk" checked hidden aria-hidden="true">
+                  <fieldset class="voice-impulse-controls">
+                  <legend class="sr-only">Kurven ein- oder ausblenden</legend>
+                  <div class="cockpit-info-anchor">
+                    <label><input class="sr-only" type="checkbox" name="pumpe-ptk-kurve" value="muscle"><span>Muskelaktivität</span></label>
+                  </div>
+                  <div class="cockpit-info-anchor">
+                    <label><input class="sr-only" type="checkbox" name="pumpe-ptk-kurve" value="pressure" checked><span>Druck</span></label>
+                  </div>
+                  <div class="cockpit-info-anchor">
+                    <label><input class="sr-only" type="checkbox" name="pumpe-ptk-kurve" value="flow"><span>Luftstrom</span></label>
+                  </div>
+                  </fieldset>
+                </div>
+                <div class="cockpit-info-anchor">
+                <svg viewBox="0 0 320 124" role="img" aria-label="Druck, Luftstrom und Muskelaktivität im Zeitverlauf" aria-describedby="pumpe-ptk-beschreibung">
+                  <path class="exercise-illustration-base" d="M46 25v73h255M41 35h5m-5 30h5m-5 30h5"/>
+                  <g class="voice-impulse-sound voice-impulse-sound--ptk" aria-hidden="true">
+                    <g class="voice-graph-phase-markers">
+                      <path d="M184 35V98M200 22V98M225 35V98"/>
+                      <text x="68" y="108">1</text>
+                      <text x="192" y="108">2</text>
+                      <text x="212.5" y="108">3</text>
+                      <text x="249" y="108">4</text>
+                    </g>
+                    <g class="voice-impulse-view voice-impulse-view--pressure" aria-hidden="true">
+                      <text class="voice-impulse-axis-name" transform="translate(32 62) rotate(-90)">Druck →</text>
+                      <path class="exercise-illustration-line voice-pressure-trace"
+                        d="M47 95h21C87 95 101 39 144 39h40c9 0 10 35 22 48 8 8 24 8 41 8h54"/>
+                    </g>
+                    <g class="voice-impulse-view voice-impulse-view--flow" aria-hidden="true">
+                      <text class="voice-impulse-axis-name" transform="translate(32 62) rotate(-90)">Luftstrom →</text>
+                      <path class="exercise-illustration-line voice-pressure-trace"
+                        d="M47 95h137c5 0 7-48 16-48 13 0 13 48 36 48h65"/>
+                    </g>
+                    <g class="voice-impulse-view voice-impulse-view--muscle" aria-hidden="true">
+                      <text class="voice-impulse-axis-name" transform="translate(32 62) rotate(-90)">Aktivität →</text>
+                      <path class="exercise-illustration-line voice-pressure-trace"
+                        d="M47 95h15c19 0 25-23 35-23 15 0 15-22 45-22h42c12 0 15 5 22 13 9 12 18 32 41 32h54"/>
+                    </g>
+                  </g>
+                  <text x="281" y="116">Zeit →</text>
+                </svg>
+                </div>
+                <ol class="voice-graph-phase-key" aria-label="Phasen im PTK-Graphen">
+                  <li><strong>Vorbereitung</strong>
+                    <ul><li class="voice-graph-pressure voice-impulse-color--pressure">Der Druck steigt hinter dem Verschluss.</li><li class="voice-graph-flow voice-impulse-color--flow">Der Luftstrom bleibt bei null.</li><li class="voice-graph-muscle voice-impulse-color--muscle">Die Ausatemmuskulatur wird aktiv.</li></ul>
+                  </li>
+                  <li><strong>Verschlusslösung</strong>
+                    <ul><li class="voice-graph-pressure voice-impulse-color--pressure">Ton erklingt</li><li class="voice-graph-pressure voice-impulse-color--pressure">Der Druck beginnt zu sinken.</li><li class="voice-graph-flow voice-impulse-color--flow">Die Luft beginnt auszuströmen.</li><li class="voice-graph-muscle voice-impulse-color--muscle">Die Ausatemmuskulatur bleibt aktiv.</li></ul>
+                  </li>
+                  <li><strong>Luftstoß</strong>
+                    <ul><li class="voice-graph-pressure voice-impulse-color--pressure">Der Druck fällt weiter.</li><li class="voice-graph-flow voice-impulse-color--flow">Der Luftstrom erreicht kurz seinen Höhepunkt.</li><li class="voice-graph-muscle voice-impulse-color--muscle">Die Muskelaktivität lässt nach.</li></ul>
+                  </li>
+                  <li><strong>Entspannung</strong>
+                    <ul><li class="voice-graph-pressure voice-impulse-color--pressure">Der Druck kehrt zum Ausgangsniveau zurück.</li><li class="voice-graph-flow voice-impulse-color--flow">Der Luftstrom endet.</li><li class="voice-graph-muscle voice-impulse-color--muscle">Die Ausatemmuskulatur entspannt sich.</li></ul>
+                  </li>
+                </ol>
+                <figcaption id="pumpe-ptk-beschreibung">
+                  <span class="voice-impulse-sound voice-impulse-sound--ptk">
+                    <span class="voice-impulse-view voice-impulse-view--pressure">Beim P öffnen sich die Lippen und der Druck fällt ab.</span>
+                    <span class="voice-impulse-view voice-impulse-view--flow">Bei geschlossenen Lippen strömt keine Luft nach außen. Beim Öffnen entsteht ein kurzer Luftstoß.</span>
+                    <span class="voice-impulse-view voice-impulse-view--muscle">Die Ausatemmuskulatur setzt vor dem Laut ein, bleibt beim Öffnen kurz aktiv und entspannt sich danach.</span>
+                  </span>
+                </figcaption>
+              </figure>
+              <div class="exercise-steps">
+                <strong>So geht’s</strong>
+                <h6>P, T und K</h6>
+                  <ol>
+                    <li>Sprich P – T – K kräftig und klar.</li>
+                    <li>
+                      <strong>Achte vor dem Laut auf:</strong>
+                      <ul class="voice-pressure-bullets">
+                      <li>Entwicklung von Druck im Mundraum und Rumpf</li>
+                      <li>Wo genau du den Druck spürst. Vergleiche, wie sich das bei P, T und K unterscheidet.</li>
+                        <li>Expansion durch den Druck im Beckenboden</li>
+                      </ul>
+                      <strong>Achte nach dem Laut auf:</strong>
+                      <ul class="voice-pressure-bullets">
+                        <li>Druck und Expansion verschwinden</li>
+                      </ul>
+                    </li>
+                    <li>Wiederhole 3x</li>
+                  </ol>
+                <button class="voice-impulse-done" type="button" data-voice-impulse-done>Erledigt!</button>
+              </div>
+
+            </div>
+            <div class="voice-lesson-card" data-voice-impulse-practice="pumpe-lektionsabschluss">
+              <h4 id="pumpe-fssch" tabindex="-1">Übung 4 · FSSCH</h4>
+              <dl class="exercise-guide">
+                <dt>Wofür?</dt>
+                <dd>
+                  <ul>
+                    <li>Verschiedene Laute und ihre Druckverhältnisse wahrnehmen</li>
+                    <li>Spüren, wo der Druck bei den einzelnen Konsonanten sitzt</li>
+                    <li>Atemmuskulatur aufwärmen</li>
+                    <li>Lippen und Zunge aufwärmen</li>
+                  </ul>
+                </dd>
+                <dt>Ziel</dt>
+                <dd>
+                  <ul>
+                    <li>3 × F S SCH ausführen und Druckentwicklung wahrnehmen</li>
+
+                  </ul>
+                </dd>
+              </dl>
+              <section class="voice-pressure-model" aria-label="Phasen der Lautbildung">
+
+                <div class="voice-pressure-phase-groups">
+                  <div class="voice-fssch-phases voice-pressure-phase-panel">
+                    <h6>Die Phasen der FSSCH-Übung</h6>
+                    <div class="voice-ptk-practice-layout">
                     <ol class="voice-pressure-phases">
                       <li>
                         <strong>Beginn</strong>
@@ -971,132 +1122,88 @@
                         </ul>
                       </li>
                     </ol>
+                      <figure class="anatomy-figure voice-ptk-pressure-figure">
+                        <button class="anatomy-preview-button" type="button" aria-haspopup="dialog"
+                          aria-controls="anatomy-preview-dialog" data-anatomy-preview="vocal-tract-pressure" data-pressure-options="f s sch"
+                          aria-label="Druckorte im Vokaltrakt vergrößern">
+                          <svg class="vocal-pressure-preview" viewBox="0 0 378 400" aria-hidden="true">
+                            <image href="assets/gesang/vokaltrakt-tavin.svg" width="378" height="400"/>
+                            <g stroke="#fff" stroke-width="2">
+                              <circle cx="70" cy="224" r="5" fill="#08737f"/>
+                              <circle cx="111" cy="203" r="5" fill="#08737f"/>
+                              <circle cx="135" cy="201" r="5" fill="#08737f"/>
+                              <circle cx="175" cy="355" r="8" fill="#245ba8"/>
+                            </g>
+                            <g fill="#075a64" stroke="#fff" stroke-width="4" paint-order="stroke" font-size="21" font-weight="700">
+                              <text x="61" y="254">F</text>
+                              <text x="104" y="181">S</text>
+                              <text x="122" y="233">SCH</text>
+                            </g>
+                          </svg>
+                        </button>
+                        <figcaption><strong>Druckorte im Vokaltrakt</strong>F, S und SCH im Vergleich.</figcaption>
+                      </figure>
+                    </div>
                   </div>
                 </div>
               </section>
               <figure class="exercise-illustration voice-pressure-diagram">
                 <div class="voice-impulse-toolbar">
-                  <fieldset class="voice-impulse-mode">
-                    <legend class="sr-only">Lautgruppe auswählen</legend>
-                    <label><input class="sr-only" type="radio" name="pumpe-impuls-laut" value="ptk" checked><span>PTK</span></label>
-                    <label><input class="sr-only" type="radio" name="pumpe-impuls-laut" value="fssch"><span>FSSCH</span></label>
-                  </fieldset>
+                  <input type="radio" value="fssch" checked hidden aria-hidden="true">
                   <fieldset class="voice-impulse-controls">
                   <legend class="sr-only">Kurven ein- oder ausblenden</legend>
-                  <label><input class="sr-only" type="checkbox" name="pumpe-impuls-kurve" value="muscle"><span>Muskelaktivität</span></label>
-                  <label><input class="sr-only" type="checkbox" name="pumpe-impuls-kurve" value="pressure" checked><span>Druck</span></label>
-                  <label><input class="sr-only" type="checkbox" name="pumpe-impuls-kurve" value="flow"><span>Luftstrom</span></label>
+                  <div class="cockpit-info-anchor">
+                    <label><input class="sr-only" type="checkbox" name="pumpe-fssch-kurve" value="muscle"><span>Muskelaktivität</span></label>
+                  </div>
+                  <div class="cockpit-info-anchor">
+                    <label><input class="sr-only" type="checkbox" name="pumpe-fssch-kurve" value="pressure" checked><span>Druck</span></label>
+                  </div>
+                  <div class="cockpit-info-anchor">
+                    <label><input class="sr-only" type="checkbox" name="pumpe-fssch-kurve" value="flow"><span>Luftstrom</span></label>
+                  </div>
                   </fieldset>
-                  <details class="voice-pressure-details">
-                    <summary aria-label="Kurven lesen" title="Kurven lesen">i</summary>
-                    <div class="voice-pressure-help">
-                      <strong>Kurven lesen</strong>
-                      <dl class="voice-pressure-definitions">
-                        <dt class="voice-impulse-color--muscle">Muskelaktivität</dt><dd class="voice-impulse-color--muscle">Wie stark arbeitet die Ausatemmuskulatur?</dd>
-                        <dt class="voice-impulse-color--pressure">Luftdruck</dt><dd class="voice-impulse-color--pressure">Wie stark drückt die Luft gegen einen Widerstand?</dd>
-                        <dt class="voice-impulse-color--flow">Luftstrom</dt><dd class="voice-impulse-color--flow">Wie viel Luft strömt pro Sekunde nach außen?</dd>
-                      </dl>
-                    </div>
-                  </details>
                 </div>
-                <svg viewBox="0 0 320 124" role="img" aria-label="Druck, Luftstrom und Muskelaktivität im Zeitverlauf" aria-describedby="pumpe-impuls-beschreibung">
+                <div class="cockpit-info-anchor">
+                <svg viewBox="0 0 320 124" role="img" aria-label="Druck, Luftstrom und Muskelaktivität im Zeitverlauf" aria-describedby="pumpe-fssch-beschreibung">
                   <path class="exercise-illustration-base" d="M46 25v73h255M41 35h5m-5 30h5m-5 30h5"/>
-                  <g class="voice-impulse-sound voice-impulse-sound--ptk" aria-hidden="true">
-                    <g class="voice-impulse-view voice-impulse-view--pressure" aria-hidden="true">
-                      <text class="voice-impulse-axis-name" transform="translate(32 62) rotate(-90)">Druck →</text>
-                      <path class="exercise-illustration-line voice-pressure-trace"
-                        d="M47 95h21C87 95 101 39 144 39h94c9 0 10 35 22 48 8 8 24 8 41 8"/>
-                      <g class="voice-pressure-annotations">
-                        <path d="M97 35V67M253.968 35V77.016"/>
-                        <circle cx="97" cy="67" r="3.2"/><text class="voice-impulse-point-number" x="97" y="67">1</text>
-                        <circle cx="253.968" cy="77.016" r="3.2"/><text class="voice-impulse-point-number" x="253.968" y="77.016">2</text>
-                        <text x="97" y="22"><tspan>• Druck steigt</tspan><tspan x="97" dy="8">• Expansion entsteht</tspan></text>
-                        <text x="253.968" y="22"><tspan>• P erklingt</tspan><tspan x="253.968" dy="8">• Druck fällt ab</tspan></text>
-                      </g>
-                    </g>
-                    <g class="voice-impulse-view voice-impulse-view--flow" aria-hidden="true">
-                      <text class="voice-impulse-axis-name" transform="translate(32 62) rotate(-90)">Luftstrom →</text>
-                      <path class="exercise-illustration-line voice-pressure-trace"
-                        d="M47 95h191c5 0 7-48 16-48 13 0 13 48 36 48h11"/>
-                      <g class="voice-pressure-annotations">
-                        <path d="M118 35V95M254 35V47"/>
-                        <circle cx="118" cy="95" r="3.2"/><text class="voice-impulse-point-number" x="118" y="95">1</text>
-                        <circle cx="254" cy="47" r="3.2"/><text class="voice-impulse-point-number" x="254" y="47">2</text>
-                        <text x="118" y="22"><tspan>• Lippen geschlossen</tspan><tspan x="118" dy="8">• Kein Luftstrom</tspan></text>
-                        <text x="254" y="22"><tspan>• Lippen öffnen sich</tspan><tspan x="254" dy="8">• Kurzer Luftstoß</tspan></text>
-                      </g>
-                    </g>
-                    <g class="voice-impulse-view voice-impulse-view--muscle" aria-hidden="true">
-                      <text class="voice-impulse-axis-name" transform="translate(32 62) rotate(-90)">Aktivität →</text>
-                      <path class="exercise-illustration-line voice-pressure-trace"
-                        d="M47 95h15c19 0 25-23 35-23 15 0 15-22 45-22h96c12 0 15 5 22 13 9 12 18 32 41 32"/>
-                      <g class="voice-pressure-annotations">
-                        <path d="M79.648 35V86.904M260 35V63"/>
-                        <circle cx="79.648" cy="86.904" r="3.2"/><text class="voice-impulse-point-number" x="79.648" y="86.904">1</text>
-                        <circle cx="260" cy="63" r="3.2"/><text class="voice-impulse-point-number" x="260" y="63">2</text>
-                        <text x="79.648" y="22"><tspan>• Pumpe wird aktiv</tspan><tspan x="79.648" dy="8">• Druck baut sich auf</tspan></text>
-                        <text x="260" y="22"><tspan>• Beim P noch aktiv</tspan><tspan x="260" dy="8">• Entspannt danach</tspan></text>
-                      </g>
-                    </g>
-                  </g>
                   <g class="voice-impulse-sound voice-impulse-sound--fssch" aria-hidden="true">
+                    <g class="voice-graph-phase-markers">
+                      <path d="M147 35V98M233 35V98"/>
+                      <text x="68" y="108">1</text>
+                      <text x="190" y="108">2</text>
+                      <text x="252" y="108">3</text>
+                    </g>
                     <g class="voice-impulse-view voice-impulse-view--pressure">
                       <text class="voice-impulse-axis-name" transform="translate(32 62) rotate(-90)">Druck →</text>
                       <path class="exercise-illustration-line voice-pressure-trace"
                         d="M47 95h15C78 95 87 69 98 69S119 43 147 43h86c14 0 18 26 31 37s24 15 37 15"/>
-                      <g class="voice-pressure-annotations">
-                        <path d="M98 35V69M233 35V43"/>
-                        <circle cx="98" cy="69" r="3.2"/><text class="voice-impulse-point-number" x="98" y="69">1</text>
-                        <circle cx="233" cy="43" r="3.2"/><text class="voice-impulse-point-number" x="233" y="43">2</text>
-                        <text x="98" y="22"><tspan>• Druck steigt</tspan><tspan x="98" dy="8">• Engstelle bleibt offen</tspan></text>
-                        <text x="233" y="22"><tspan>• Laut endet</tspan><tspan x="233" dy="8">• Druck fällt ab</tspan></text>
-                      </g>
                     </g>
                     <g class="voice-impulse-view voice-impulse-view--flow">
                       <text class="voice-impulse-axis-name" transform="translate(32 62) rotate(-90)">Luftstrom →</text>
                       <path class="exercise-illustration-line voice-pressure-trace"
                         d="M47 95h15C78 95 87 76 98 76S119 57 147 57h86c14 0 18 26 31 37s24 1 37 1"/>
-                      <g class="voice-pressure-annotations">
-                        <path d="M120.728 35V63.688M233 35V57"/>
-                        <circle cx="120.728" cy="63.688" r="3.2"/><text class="voice-impulse-point-number" x="120.728" y="63.688">1</text>
-                        <circle cx="233" cy="57" r="3.2"/><text class="voice-impulse-point-number" x="233" y="57">2</text>
-                        <text x="120.728" y="22"><tspan>• Luft strömt aus</tspan><tspan x="120.728" dy="8">• Durch eine Engstelle</tspan></text>
-                        <text x="233" y="22"><tspan>• Laut endet</tspan><tspan x="233" dy="8">• Luftstrom versiegt</tspan></text>
-                      </g>
                     </g>
                     <g class="voice-impulse-view voice-impulse-view--muscle">
                       <text class="voice-impulse-axis-name" transform="translate(32 62) rotate(-90)">Aktivität →</text>
                       <path class="exercise-illustration-line voice-pressure-trace"
                         d="M47 95h15C78 95 87 72 98 72S119 50 147 50h86c14 0 18 26 31 37s24 8 37 8"/>
-                      <g class="voice-pressure-annotations">
-                        <path d="M81.875 35V83.5M233 35V50"/>
-                        <circle cx="81.875" cy="83.5" r="3.2"/><text class="voice-impulse-point-number" x="81.875" y="83.5">1</text>
-                        <circle cx="233" cy="50" r="3.2"/><text class="voice-impulse-point-number" x="233" y="50">2</text>
-                        <text x="81.875" y="22"><tspan>• Pumpe wird aktiv</tspan><tspan x="81.875" dy="8">• Aktivität bleibt stabil</tspan></text>
-                        <text x="233" y="22"><tspan>• Laut endet</tspan><tspan x="233" dy="8">• Muskeln entspannen</tspan></text>
-                      </g>
                     </g>
                   </g>
                   <text x="281" y="116">Zeit →</text>
                 </svg>
-                <div class="voice-impulse-comparison">
-                  <div class="voice-impulse-sound voice-impulse-sound--ptk">
-                    <div class="voice-impulse-view voice-impulse-view--pressure"><strong>Druck</strong><ol><li>Druck steigt<br>Expansion entsteht</li><li>P erklingt<br>Druck fällt ab</li></ol></div>
-                    <div class="voice-impulse-view voice-impulse-view--flow"><strong>Luftstrom</strong><ol><li>Lippen geschlossen<br>Kein Luftstrom</li><li>Lippen öffnen sich<br>Kurzer Luftstoß</li></ol></div>
-                    <div class="voice-impulse-view voice-impulse-view--muscle"><strong>Muskelaktivität</strong><ol><li>Pumpe wird aktiv<br>Druck baut sich auf</li><li>Beim P noch aktiv<br>Entspannt danach</li></ol></div>
-                  </div>
-                  <div class="voice-impulse-sound voice-impulse-sound--fssch">
-                    <div class="voice-impulse-view voice-impulse-view--pressure"><strong>Druck</strong><ol><li>Druck steigt<br>Engstelle bleibt offen</li><li>Laut endet<br>Druck fällt ab</li></ol></div>
-                    <div class="voice-impulse-view voice-impulse-view--flow"><strong>Luftstrom</strong><ol><li>Luft strömt aus<br>Durch eine Engstelle</li><li>Laut endet<br>Luftstrom versiegt</li></ol></div>
-                    <div class="voice-impulse-view voice-impulse-view--muscle"><strong>Muskelaktivität</strong><ol><li>Pumpe wird aktiv<br>Aktivität bleibt stabil</li><li>Laut endet<br>Muskeln entspannen</li></ol></div>
-                  </div>
                 </div>
-                <figcaption id="pumpe-impuls-beschreibung">
-                  <span class="voice-impulse-sound voice-impulse-sound--ptk">
-                    <span class="voice-impulse-view voice-impulse-view--pressure">Beim P öffnen sich die Lippen und der Druck fällt ab.</span>
-                    <span class="voice-impulse-view voice-impulse-view--flow">Bei geschlossenen Lippen strömt keine Luft nach außen. Beim Öffnen entsteht ein kurzer Luftstoß.</span>
-                    <span class="voice-impulse-view voice-impulse-view--muscle">Die Ausatemmuskulatur setzt vor dem Laut ein, bleibt beim Öffnen kurz aktiv und entspannt sich danach.</span>
-                  </span>
+                <ol class="voice-graph-phase-key" aria-label="Phasen im FSSCH-Graphen">
+                  <li><strong>Beginn</strong>
+                    <ul><li class="voice-graph-pressure voice-impulse-color--pressure">Der Druck steigt an der Engstelle.</li><li class="voice-graph-flow voice-impulse-color--flow">Luft beginnt durch die Engstelle zu strömen.</li><li class="voice-graph-muscle voice-impulse-color--muscle">Die Ausatemmuskulatur wird aktiv.</li></ul>
+                  </li>
+                  <li><strong>Laut halten</strong>
+                    <ul><li class="voice-graph-pressure voice-impulse-color--pressure">Der Druck bleibt ungefähr gleich.</li><li class="voice-graph-flow voice-impulse-color--flow">Die Luft strömt gleichmäßig weiter.</li><li class="voice-graph-muscle voice-impulse-color--muscle">Die Muskelaktivität bleibt ungefähr gleich.</li></ul>
+                  </li>
+                  <li><strong>Ende</strong>
+                    <ul><li class="voice-graph-pressure voice-impulse-color--pressure">Der Druck sinkt aufs Ausgangsniveau.</li><li class="voice-graph-flow voice-impulse-color--flow">Der Luftstrom endet.</li><li class="voice-graph-muscle voice-impulse-color--muscle">Die Ausatemmuskulatur entspannt sich.</li></ul>
+                  </li>
+                </ol>
+                <figcaption id="pumpe-fssch-beschreibung">
                   <span class="voice-impulse-sound voice-impulse-sound--fssch">
                     <span class="voice-impulse-view voice-impulse-view--pressure">Bei F, S und SCH steigt der Druck und bleibt beim gehaltenen Laut ungefähr gleich.</span>
                     <span class="voice-impulse-view voice-impulse-view--flow">Bei F, S und SCH strömt die Luft durch eine Engstelle kontinuierlich nach außen.</span>
@@ -1106,61 +1213,14 @@
               </figure>
               <div class="exercise-steps">
                 <strong>So geht’s</strong>
-                <div class="voice-pressure-phase-groups voice-pressure-practice">
-                  <div>
-                    <h6>P, T und K</h6>
-                    <div class="voice-ptk-practice-layout">
-                      <ol>
-                        <li>Sprich P – T – K kräftig und klar.</li>
-                        <li>
-                          <strong>Achte vor dem Laut auf:</strong>
-                          <ul class="voice-pressure-bullets">
-                            <li>Entwicklung von Druck im Mundraum und Rumpf</li>
-                            <li>Expansion durch den Druck im Beckenboden</li>
-                          </ul>
-                          <strong>Achte nach dem Laut auf:</strong>
-                          <ul class="voice-pressure-bullets">
-                            <li>Druck und Expansion verschwinden</li>
-                          </ul>
-                        </li>
-                        <li>Wiederhole 3x</li>
-                      </ol>
-                      <figure class="anatomy-figure voice-subglottal-anatomy voice-subglottal-anatomy--wide voice-ptk-pressure-figure">
-                        <div class="voice-subglottal-labels">
-                          <div class="voice-subglottal-pressure-key"><span aria-hidden="true"></span><strong>Druck</strong></div>
-                          <span class="voice-subglottal-callout voice-subglottal-callout--mouth">Mundraum</span>
-                          <span class="voice-subglottal-callout voice-subglottal-callout--throat">Unter den Stimmlippen</span>
-                        </div>
-                        <svg viewBox="0 0 378 400" role="img" aria-label="Seitenschnitt des Vokaltrakts mit geschlossenen Lippen und flächig markiertem Mundraum und Atemweg im Hals. Beschriftet sind Mundraum und der Bereich unter den Stimmlippen.">
-                          <image href="assets/gesang/vokaltrakt-tavin.svg" width="378" height="400"/>
-                          <path class="voice-subglottal-mark" d="M48 233Q54 232 58 230Q59 216 63 215Q67 215 66 229Q72 227 73 212Q85 208 92 200Q113 195 154 197Q166 197 174 209Q177 216 178 211Q178 198 171 188Q183 198 188 230Q196 259 197 301L196 389H188Q191 351 186 319Q187 291 182 294Q173 302 178 318Q182 339 184 389H161Q158 376 161 365Q166 355 160 349Q156 342 161 326Q158 318 168 303Q181 287 180 282Q177 282 170 293Q165 299 164 296Q178 278 180 257Q181 234 168 220Q156 204 141 207Q111 209 92 221Q84 226 78 227Q76 230 85 236Q96 244 85 249L79 252Q73 238 70 237L69 252Q63 236 57 237Q51 237 48 240Z"/>
-                          <path class="voice-subglottal-closed-lips" d="M45 228Q51 233 59 228L61 240Q52 237 47 242Q44 239 47 235Q43 232 45 228Z"/>
-                          <path class="voice-subglottal-lip-line" d="M46 235Q51 234 57 235"/>
-                          <g class="voice-subglottal-callouts">
-                            <path class="voice-subglottal-label-line" d="M0 266H78L113.75 229V211.5"/>
-                            <circle cx="113.75" cy="211.5" r="4"/>
-                            <path class="voice-subglottal-label-line" d="M0 349H132L173 355"/>
-                            <circle cx="173" cy="355" r="4"/>
-                          </g>
-                        </svg>
-                        <figcaption><strong>Beispiel PTK · Druck im Mundraum und Hals</strong> Tavin, mit farbiger Druckmarkierung ·
-                          <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> ·
-                          <a href="https://commons.wikimedia.org/wiki/File:VocalTract.svg">Quelle ↗</a>
-                        </figcaption>
-                      </figure>
-                    </div>
-                    <button class="voice-impulse-done" type="button" data-voice-ptk-done hidden>Erledigt!</button>
-                  </div>
-                  <div data-voice-fssch-panel data-voice-fssch-next>
-                    <h6>F, S und SCH</h6>
-                    <ol>
-                      <li>Sprich F – S – SCH jeweils etwas länger.</li>
-                      <li>Achte darauf, wie die Luft gleichmäßig durch die Engstelle strömt und der Druck sowie Expansion ungefähr gleich bleiben.</li>
+                <h6>F, S und SCH</h6>
+                <ol>
+                  <li>Sprich F – S – SCH jeweils etwas länger.</li>
+                  <li>Achte darauf, wie die Luft gleichmäßig durch die Engstelle strömt und der Druck sowie Expansion ungefähr gleich bleiben.</li>
 
-                      <li>Wiederhole 3x.</li>
-                    </ol>
-                  </div>
-                </div>
+                  <li>Wiederhole 3x.</li>
+                </ol>
+                <button class="voice-impulse-done" type="button" data-voice-impulse-done>Erledigt!</button>
               </div>
 
             </div>
@@ -1301,7 +1361,7 @@
                 <button class="cockpit-help" type="button" aria-expanded="false" aria-controls="airflow-cockpit-help"
                   data-cockpit-help>Help!</button>
               </div>
-              <div class="cockpit-breath" id="airflow-cockpit-breath">
+              <div class="cockpit-breath cockpit-breath--impulse" id="airflow-cockpit-breath">
                 <strong>Atemzyklus</strong>
                 <div class="cockpit-breath-track" aria-hidden="true"><span></span></div>
                 <div class="cockpit-breath-phases"><span>Einatmen</span><span>Ausatmen</span></div>
@@ -1320,7 +1380,7 @@
                   <label class="cockpit-dial" data-cockpit-dial>
                     <span>Ausatemimpuls</span>
                     <span class="cockpit-knob" aria-hidden="true"></span>
-                    <input type="range" min="0" max="100" value="50" data-display-exhale>
+                    <input type="range" min="0" max="100" value="0" data-display-exhale>
                     <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
                     <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
                   </label>
@@ -1396,10 +1456,10 @@
                   <span data-cockpit-feedback>Stell die Regler für einen leichten Druck bei geschlossenen Stimmlippen ein.</span>
                 </div>
               </div>
-              <div class="cockpit-breath" id="closure-cockpit-breath">
+              <div class="cockpit-breath cockpit-breath--impulse" id="closure-cockpit-breath">
                 <strong>Atemzyklus</strong>
                 <div class="cockpit-breath-track" aria-hidden="true"><span></span></div>
-                <div class="cockpit-breath-phases"><span>Einatmen</span><span>Ausatmen</span></div>
+                <div class="cockpit-breath-phases"><span>Einatmen</span><span>Ausatemimpuls</span></div>
               </div>
               <div class="cockpit-controls" id="closure-cockpit-controls">
                 <fieldset class="cockpit-switches">
@@ -1412,7 +1472,7 @@
                   <label class="cockpit-dial" data-cockpit-dial>
                     <span>Ausatemimpuls</span>
                     <span class="cockpit-knob" aria-hidden="true"></span>
-                    <input type="range" min="0" max="100" value="50" data-display-exhale>
+                    <input type="range" min="0" max="100" value="0" data-display-exhale>
                     <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
                     <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
                   </label>
@@ -2530,6 +2590,88 @@
                     alt="Vereinfachter Seitenschnitt durch Nase, Mund, Rachen und Kehlkopf.">
                 </button>
                 <figcaption><strong>Kopf- und Mundraum im Schnitt</strong>Vorschau der interaktiven Grafik.</figcaption>
+              </figure>
+              <figure class="anatomy-figure">
+                <button class="anatomy-preview-button" type="button" aria-haspopup="dialog"
+                  aria-controls="anatomy-preview-dialog" data-anatomy-preview="vocal-tract-pressure"
+                  aria-label="Druckorte im Vokaltrakt vergrößern">
+                  <svg class="vocal-pressure-preview" viewBox="0 0 378 400" aria-hidden="true">
+                    <image href="assets/gesang/vokaltrakt-tavin.svg" width="378" height="400"/>
+                    <g stroke="#fff" stroke-width="2">
+                      <circle cx="53" cy="236" r="5" fill="#08737f"/>
+                      <circle cx="91" cy="211" r="5" fill="#08737f"/>
+                      <circle cx="174" cy="214" r="5" fill="#08737f"/>
+                      <circle cx="70" cy="224" r="5" fill="#08737f"/>
+                      <circle cx="111" cy="203" r="5" fill="#08737f"/>
+                      <circle cx="135" cy="201" r="5" fill="#08737f"/>
+                      <circle cx="175" cy="355" r="8" fill="#245ba8"/>
+                    </g>
+                    <g fill="#075a64" stroke="#fff" stroke-width="4" paint-order="stroke" font-size="21" font-weight="700">
+                      <text x="30" y="249">P</text><text x="61" y="254">F</text>
+                      <text x="78" y="195">T</text><text x="104" y="181">S</text>
+                      <text x="122" y="233">SCH</text><text x="182" y="210">K</text>
+                    </g>
+                  </svg>
+                </button>
+                <figcaption><strong>Druckorte im Vokaltrakt</strong>P, T, K, F, S, SCH und subglottaler Druck im Vergleich.</figcaption>
+              </figure>
+              <figure class="anatomy-figure vocal-pressure-map" id="vocal-tract-pressure" hidden>
+                <fieldset>
+                  <legend>Druckorte im Vokaltrakt</legend>
+                  <label style="--pressure-color: #08737f"><input type="radio" name="vocal-pressure-location" value="p" checked> P</label>
+                  <label style="--pressure-color: #08737f"><input type="radio" name="vocal-pressure-location" value="t"> T</label>
+                  <label style="--pressure-color: #08737f"><input type="radio" name="vocal-pressure-location" value="k"> K</label>
+                  <label style="--pressure-color: #08737f"><input type="radio" name="vocal-pressure-location" value="f"> F</label>
+                  <label style="--pressure-color: #08737f"><input type="radio" name="vocal-pressure-location" value="s"> S</label>
+                  <label style="--pressure-color: #08737f"><input type="radio" name="vocal-pressure-location" value="sch"> SCH</label>
+                  <label style="--pressure-color: #245ba8"><input type="radio" name="vocal-pressure-location" value="sub"> Subglottal</label>
+                </fieldset>
+                <svg viewBox="0 0 378 400" role="img" aria-label="Seitenschnitt mit farbiger Markierung des ausgewählten Druckbereichs">
+                  <image href="assets/gesang/vokaltrakt-tavin.svg" width="378" height="400"/>
+                  <g data-pressure-location="p">
+                    <path class="vocal-pressure-highlight" stroke="#08737f" d="M63 230Q78 222 94 211Q137 193 166 208L176 220"/>
+                    <path class="voice-subglottal-closed-lips" d="M45 228Q51 233 59 228L61 240Q52 237 47 242Q44 239 47 235Q43 232 45 228Z"/>
+                    <path class="voice-subglottal-lip-line" d="M46 235Q51 234 57 235"/>
+                  </g>
+                  <g data-pressure-location="t">
+                    <path class="vocal-pressure-tongue" d="M80 237Q79 224 87 209Q91 201 97 198Q102 196 103 199Q99 207 102 216Q125 211 148 207Q134 219 101 231L88 242Z"/>
+                    <path class="vocal-pressure-highlight" stroke="#08737f" d="M111 205Q138 198 152 202Q167 203 176 220"/>
+                  </g>
+                  <g data-pressure-location="k">
+                    <path class="vocal-pressure-tongue" d="M92 222Q120 214 137 204Q147 195 157 197Q172 199 174 211Q167 210 157 208Q128 205 92 222Z"/>
+                    <path class="vocal-pressure-highlight" stroke="#08737f" d="M176 220Q184 229 183 245"/>
+                  </g>
+                  <g data-pressure-location="f">
+                    <path class="vocal-pressure-highlight" stroke="#08737f" d="M71 225Q82 222 94 216Q145 191 176 220"/>
+                    <path fill="#fffaf6" d="M40 223Q49 220 58 222L58 231Q48 231 43 235L39 233Z"/>
+                    <path class="voice-subglottal-closed-lips" d="M48 217Q44 219 44 222Q47 224 53 222L58 221L59 216Q53 218 48 217Z"/>
+                    <path class="voice-subglottal-closed-lips"
+                      d="M46 241Q51 235 58 236Q64 235 67 229L66 225Q64 225 61 230Q54 231 49 235Q45 237 46 241Z"/>
+                  </g>
+                  <g data-pressure-location="s">
+                    <path class="vocal-pressure-tongue" d="M83 226Q99 217 112 210Q130 204 146 207Q160 209 168 219Q155 211 140 211Q112 213 89 226Z"/>
+                    <path class="vocal-pressure-highlight" stroke="#08737f" d="M96 204Q116 200 138 201Q164 198 176 220"/>
+                  </g>
+                  <path data-pressure-location="sch" stroke="#08737f" d="M123 200Q147 197 164 207L176 220"/>
+                  <path class="vocal-pressure-airway vocal-pressure-highlight" d="M176 220Q187 243 186 270Q184 294 175 316Q171 327 174 335"/>
+                  <path class="vocal-pressure-highlight vocal-pressure-below-folds" d="M174 335Q178 354 174 386"/>
+                </svg>
+                <div class="vocal-pressure-description" aria-live="polite">
+                  <p data-pressure-location="p"><strong>P</strong> · An den Lippen. Der Mundraum dahinter steht kurz unter Druck.</p>
+                  <p data-pressure-location="t"><strong>T</strong> · Direkt hinter den oberen Schneidezähnen. Der Druck baut sich hinter dem Zungenverschluss auf.</p>
+                  <p data-pressure-location="k"><strong>K</strong> · Weit hinten am weichen Gaumen. Der Druck baut sich hinter dem Zungenrücken auf.</p>
+                  <p data-pressure-location="f"><strong>F</strong> · Vorn an Unterlippe und oberen Schneidezähnen. Luft strömt durch die Engstelle weiter.</p>
+                  <p data-pressure-location="s"><strong>S</strong> · Vorn am Zahndamm hinter den oberen Schneidezähnen. Luft strömt durch eine schmale Rinne.</p>
+                  <p data-pressure-location="sch"><strong>SCH</strong> · Etwas weiter hinten als bei S, hinter dem Zahndamm. Luft strömt durch die Engstelle weiter.</p>
+                  <p data-pressure-location="sub"><strong>Subglottal</strong> · Unter den Stimmlippen. Die Markierung folgt dem Atemweg nach unten.</p>
+                </div>
+                <figcaption>
+                  <strong>Türkis</strong> markiert den Druckbereich oberhalb der Stimmlippen. <strong>Blau</strong> markiert den subglottalen Druck darunter.
+                  <a href="https://www.coli.uni-saarland.de/elaut/PDFs/eLAUT_Einzellautbeschreibung_Deutsch.pdf">Lautbildung im Deutschen ↗</a><br>
+                  Schema von Tavin, mit farbigen Markierungen ergänzt ·
+                  <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> ·
+                  <a href="https://commons.wikimedia.org/wiki/File:VocalTract.svg">Quelle ↗</a>
+                </figcaption>
               </figure>
               <figure class="anatomy-figure anatomy-interactive" id="vocal-tract-large" data-anatomy-interactive hidden>
                 <div class="anatomy-diagram">

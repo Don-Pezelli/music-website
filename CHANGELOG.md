@@ -1,4 +1,20 @@
+## 2026-12-01
+- Gesang: FSSCH-Graph an PTK angepasst, mit drei Phasen und farbigen Stichpunkten zur jeweiligen Kurve.
+- Gesang: PTK-Kurvenbeschriftungen durch farbige, mit der Kurvenauswahl gekoppelte Stichpunkte in den vier Phasenspalten ersetzt.
+- Gesang: PTK und FSSCH zeigen eigene Druckgrafik-Miniaturen und öffnen die Großansicht mit den jeweils passenden Lauten.
+- Gesang: Die PTK-Vorbereitung zeigt Druck und Luftstrom im Stil des Mischpults.
+- Gesang: Das PTK-Phasenpanel zeigt eine anklickbare Miniatur der Druckgrafik aus der Anatomie-Galerie.
+- Gesang: Die Druckgrafik zeigt bei P, T und K die jeweils passende Verschlussstellung von Lippen oder Zunge.
+- Gesang: Vergrößerbare Anatomiegrafik mit auswählbaren Druckbereichen für PTK, FSSCH und subglottalen Druck ergänzt.
+
 ## 2026-11-30
+- Gesang: Freies Ausatmen akzeptiert jeden positiven Ausatemimpuls bei offenen Stimmlippen und erklärt ab halber Reglerstellung kräftiges Ausatmen.
+- Gesang: Die Atemanzeige für freies Ausatmen reagiert auf den eingestellten Ausatemimpuls.
+- Gesang: PTK und FSSCH als getrennte Übungen mit eigenen Phasen, Graphen und Anleitungen angelegt.
+- Gesang: Der PTK/FSSCH-Graph nutzt die animierten Hilfepunkte des Mischpults.
+- Gesang: Die vier PTK-Phasen sind auf der Zeitachse des Graphen markiert.
+- Gesang: Luftstromübung pausiert nach den drei S-Durchgängen. F startet per erneutem Klick.
+- Gitarre: In den Griffbrettgrafiken des Pentatonik-Einstiegs lässt sich die Saitenansicht mitsamt Griffwegen und Fingersätzen umdrehen.
 - Gesang: Alle Übungsüberschriften der Masken-Lektion auf dieselbe Ebene gesetzt.
 - Gesang: Die Übungen in Stimmbox und Maske fortlaufend nummeriert.
 - Gesang: „Haltung ausrichten“ als ersten auswählbaren Punkt ins persönliche Mini-Warm-up aufgenommen.
