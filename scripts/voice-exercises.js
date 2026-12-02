@@ -2,57 +2,87 @@ function formatVoiceTime(seconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-const personalWarmup = document.querySelector('[data-personal-warmup]');
-if (personalWarmup) {
-  const checklist = personalWarmup.querySelector('.warmup-checklist');
-  const selection = personalWarmup.querySelector('[data-warmup-selection]');
-  const empty = personalWarmup.querySelector('[data-warmup-empty]');
-  const status = personalWarmup.querySelector('[data-warmup-selection-status]');
+const warmupCheck = document.querySelector('[data-warmup-checklist]');
+if (warmupCheck) {
+  const checklist = warmupCheck.querySelector('.warmup-checklist');
+  const status = warmupCheck.querySelector('[data-warmup-checklist-status]');
+  const ready = warmupCheck.querySelector('[data-warmup-ready]');
+  const reviewGroups = [...warmupCheck.querySelectorAll('[data-warmup-review]')];
+  const options = [
+    ['secure', 'Kann ich sicher'],
+    ['practice', 'Braucht Übung'],
+    ['cannot', 'Kann ich nicht']
+  ];
   const entries = [];
 
-  function checkbox(labelText, exerciseName) {
+  function answerOption(groupName, value, labelText) {
     const label = document.createElement('label');
     const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.setAttribute('aria-label', exerciseName + ' · ' + labelText);
+    input.type = 'radio';
+    input.name = groupName;
+    input.value = value;
     label.append(input, labelText);
     return label;
   }
 
-  function updateSelection() {
-    const selected = entries.filter(({included}) => included.checked);
-    selection.replaceChildren(...selected.map(({link}) => {
-      const item = document.createElement('li');
-      item.append(link.cloneNode(true));
-      return item;
-    }));
-    empty.hidden = selected.length > 0;
-    status.textContent = selected.length + ' Übungen ausgewählt.';
+  function updateResult() {
+    const remaining = entries.filter(entry => !entry.answer).length;
+    reviewGroups.forEach(group => {
+      const exercises = entries.filter(entry => entry.answer === group.dataset.warmupReview);
+      group.querySelector('ul').replaceChildren(...exercises.map(({ link, chapterLabel, departmentClass }) => {
+        const item = document.createElement('li');
+        if (departmentClass) item.classList.add(departmentClass);
+        const reviewLink = link.cloneNode(true);
+        reviewLink.removeAttribute('id');
+        item.append(chapterLabel + ' · ', reviewLink);
+        return item;
+      }));
+      group.hidden = exercises.length === 0;
+    });
+    const allSecure = entries.length > 0 && entries.every(entry => entry.answer === 'secure');
+    status.textContent = allSecure ? 'Alle Übungen sitzen. Wähle dein Warm-up.'
+      : remaining === 1 ? 'Noch eine Übung einschätzen.'
+      : remaining ? `Noch ${remaining} Übungen einschätzen.`
+      : 'Geh die folgenden Übungen noch einmal durch.';
+    ready.hidden = !allSecure;
   }
 
   document.querySelectorAll('#haltung, #gesangsfirma > .voice-department').forEach(department => {
     const group = document.createElement('fieldset');
+    const departmentClass = [...department.classList].find(name => name.startsWith('anatomy-model--'));
+    if (departmentClass) group.classList.add(departmentClass);
     const legend = document.createElement('legend');
     const isPosture = department.id === 'haltung';
     legend.textContent = department.querySelector(isPosture ? 'h2' : 'h3').textContent;
+    const chapter = department.closest('[data-course-chapter]');
+    const chapterNumber = Number(chapter.dataset.courseChapter);
+    const departmentName = legend.textContent.trim().replace(/\.$/, '');
+    const chapterLabel = `Kapitel ${chapterNumber} · ${departmentName}`;
     group.append(legend);
     const exerciseSelector = isPosture ? '#haltung-ausrichten > h3' : ':scope > .voice-lesson-card > :is(h4, h5):first-child';
     department.querySelectorAll(exerciseSelector).forEach(heading => {
       const name = isPosture ? 'Haltung ausrichten' : heading.textContent.trim();
+      if (!isPosture && !name.startsWith('Übung ')) return;
       const row = document.createElement('div');
       const link = document.createElement('a');
       heading.id ||= 'warmup-uebung-' + (entries.length + 1);
       link.href = isPosture ? '#haltung-ausrichten' : '#' + heading.id;
       link.textContent = name;
-      const add = checkbox('Ins Mini-Warm-up', name);
-      const included = add.firstElementChild;
-      included.addEventListener('change', updateSelection);
-      entries.push({included, link});
-      row.append(link, checkbox('Kann ich sicher', name), add);
+      link.id = `warmup-check-name-${entries.length + 1}`;
+      row.setAttribute('role', 'radiogroup');
+      row.setAttribute('aria-labelledby', link.id);
+      const entry = { link, chapterLabel, departmentClass, answer: '' };
+      entries.push(entry);
+      row.append(link, ...options.map(([value, label]) => answerOption(link.id, value, label)));
+      row.addEventListener('change', event => {
+        entry.answer = event.target.value;
+        updateResult();
+      });
       group.append(row);
     });
     checklist.append(group);
   });
+  updateResult();
 }
 
 document.querySelectorAll('.voice-airflow').forEach(exercise => {
@@ -318,8 +348,10 @@ document.querySelectorAll('[data-voice-exercise-success]').forEach(button => {
     card.hidden = false;
     button.setAttribute('aria-expanded', 'true');
     card.focus({ preventScroll: true });
-    button.scrollIntoView({
-      block: 'start',
+    const centerCard = button.hasAttribute('data-center-success-card');
+    const scrollTarget = centerCard ? card : button;
+    scrollTarget.scrollIntoView({
+      block: centerCard ? 'center' : 'start',
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
     });
   });

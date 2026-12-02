@@ -9,6 +9,8 @@
     let currentGroup = null;
     let currentCourseLink = null;
     const courseGroups = new Map();
+    const lessonGroups = new Map();
+    let currentLessonGroup = null;
     const mobileToggle = nav.previousElementSibling?.matches('[data-course-nav-mobile-toggle]')
       ? nav.previousElementSibling : null;
     if (mobileToggle) {
@@ -57,6 +59,47 @@
         });
       });
     }
+    if (nav.hasAttribute('data-lesson-topics')) {
+      nav.querySelectorAll('.course-nav-group > .lesson-subnav > a[href^="#"]').forEach(link => {
+        const lesson = document.getElementById(link.hash.slice(1));
+        if (!lesson) return;
+        const selector = lesson.id === 'einstieg' ? 'h3, h4' : 'h4, .posture-step-copy > strong';
+        const headings = [...lesson.querySelectorAll(selector)];
+        if (!headings.length) return;
+
+        const group = document.createElement('div');
+        group.className = 'course-lesson-group';
+        const row = document.createElement('div');
+        row.className = 'course-nav-row';
+        const toggle = link.closest('.course-nav-group').querySelector('.course-nav-toggle').cloneNode(true);
+        const panel = document.createElement('div');
+        panel.className = 'course-lesson-topics';
+        panel.id = nav.id + '-' + lesson.id + '-topics';
+        toggle.setAttribute('aria-controls', panel.id);
+        toggle.setAttribute('aria-label', 'Bereiche ein- oder ausklappen: ' + link.textContent.trim());
+
+        headings.forEach((heading, index) => {
+          heading.id ||= lesson.id + '-bereich-' + (index + 1);
+          const topic = document.createElement('a');
+          topic.href = '#' + heading.id;
+          topic.textContent = heading.textContent.trim();
+          panel.append(topic);
+        });
+
+        function setOpen(open) {
+          panel.hidden = !open;
+          toggle.setAttribute('aria-expanded', String(open));
+        }
+        setOpen(false);
+        toggle.addEventListener('click', () => setOpen(panel.hidden));
+        link.addEventListener('click', () => setOpen(true));
+        link.before(group);
+        row.append(link, toggle);
+        group.append(row, panel);
+        lessonGroups.set(group, { link, setOpen });
+      });
+    }
+
     const entries = [...nav.querySelectorAll('a[href^="#"]')]
       .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
       .filter((entry) => entry.section);
@@ -84,6 +127,14 @@
       }
       if (!current) current = entries[0];
       current.link.setAttribute('aria-current', 'location');
+      if (lessonGroups.size) {
+        const lessonGroup = current.link.closest('.course-lesson-group');
+        if (lessonGroup !== currentLessonGroup) {
+          lessonGroups.forEach(({ setOpen }, group) => setOpen(group === lessonGroup));
+          currentLessonGroup = lessonGroup;
+        }
+        lessonGroups.get(lessonGroup)?.link.setAttribute('aria-current', 'location');
+      }
       if (courseGroups.size) {
         const group = current.link.closest('.course-nav-group');
         const controls = courseGroups.get(group);

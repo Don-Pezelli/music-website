@@ -66,4 +66,5 @@
 <circle cx="615" cy="285" r="19" fill="#18ed36" stroke="#657c67" stroke-width="1.5"/><text x="615" y="290" fill="#202e31">E</text>
 <circle cx="665" cy="285" r="19" fill="hsl(165 100% 25%)" stroke="#657c67" stroke-width="1.5"/><text x="665" y="290" fill="#fff">F</text>
 <circle cx="515" cy="285" r="19" fill="hsl(60 78% 55%)" stroke="#657c67" stroke-width="1.5"/><text x="515" y="290" fill="#202e31">D</text>
+<circle cx="765" cy="230" r="19" fill="hsl(60 78% 55%)" stroke="#657c67" stroke-width="1.5"/><text x="765" y="235" fill="#202e31">D</text>
 </g><text x="30" y="449" fill="#202e31" font-family="Arial,sans-serif" font-size="13" font-weight="700">C–D–E–F–G–A–B–C · Farbe = Ton, Leuchtring = gewählter Griff</text></svg>

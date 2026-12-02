@@ -103,7 +103,7 @@
     savedData = {};
   }
 
-  const targets = [...document.querySelectorAll('.catalog-card, #lernwege[data-workboard-id]')];
+  const targets = [...document.querySelectorAll('.catalog-card:not([data-no-workboard]), #lernwege[data-workboard-id]')];
   const boards = targets.map(target => {
     const isCourseCard = target.classList.contains('catalog-card');
     let board = isCourseCard

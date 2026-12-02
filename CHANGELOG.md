@@ -1,7 +1,31 @@
+## 2026-12-02
+- Startseite: Überschrift zu „Anfangen, wo du stehst.“ gekürzt.
+- Startseite: Kursgalerie zeigt nur die Fakultätsnamen und kurze Unterzeilen.
+- Kursübersicht: Kurzbeschreibung der Fakultät Philosophie aktualisiert.
+- Kursübersicht: Alle Fakultäten starten eingeklappt. Fakultätslinks lassen die Abschnitte beim Laden geschlossen, direkte Kurslinks öffnen die passende Fakultät.
+- Gesang: Baustellentafel für „Gesang: Eine Einführung“ in der Kursübersicht entfernt.
+- Gesang: Einstiegsübung zur Kopfstimme und zum Halten eines stabilen Tons in der Fortführung ergänzt.
+- Gesang: Überschriften der Übungs-Checkliste in die Farbflächen verschoben und die Punkte nach „Hals und Stimmapparat“ und „Maske, Gesicht und Mund“ entfernt.
+- Gesang: Lektionsfarben in der Übungs-Checkliste und ihrer Auswertung übernommen.
+- Gesang: Startknöpfe und Timer aus beiden Warm-ups entfernt.
+- Gesang: Die Übungs-Checkliste zeigt in der Auswertung Kapitelnummer und Bereich neben jeder Übung.
+- Gesang: Übung 3 in „Luftstrom + Widerstand = Druck“ umbenannt.
+- Gesang: Übung 2 in „Stimmlippenschluss kennenlernen“ umbenannt.
+- Gesang: Übungs-Checkliste als Kapitel 3 ausgegliedert und das Warm-up als Kapitel 4 nummeriert.
+- Gesang: Der Sängerbaum nennt das Erzeugen und Halten eines stabilen Tons.
+- Gesang: Text am Stamm des Sängerbaums zu Luftstrom und Luftdruck angepasst.
+- Gesang: Die Wurzel „Verständnis“ im Sängerbaum benennt die Zusammenhänge der Körperteile und Bewegungen.
+- Gesang: Übungs-Checkliste mit Selbsteinschätzung und gezielten Übungslinks ergänzt. Beide Warm-ups haben eigene Ziele und das volle Warm-up verweist zur Fortführung.
+- Gesang: Alle „So geht’s“-Panels verwenden braune Überschriften und Schrittzahlen in braunen Kreisen.
+
 ## 2026-12-01
+- Gitarre: Powerchord-Notation mit Einzähler, Gitarrenklang und synchroner Markierung ergänzt. Die Gesamtansicht zeigt A und D im 12. Bund.
 - Gitarre: Griffbrett und Tabulatur im Pentatonik-Einstieg von Gitarre 7 lassen sich samt Markierungen in umgekehrter Saitenreihenfolge anzeigen.
 - Gitarre: In der Powerchord-Gesamtansicht D auf der G-Saite im 7. Bund ergänzt.
 - Gitarre: In „Grundton und Quinte“ den höheren C5-Griff in Einzel- und Gesamtansicht ergänzt.
+- Gesang: Atemzyklus-Anzeigen aus allen Sänger-Mischpulten entfernt.
+- Gesang: Das Inhaltsverzeichnis zeigt aufklappbare Bereiche und Übungen innerhalb der Lektionen.
+- Gesang: Die Einführung der Pumpen-Lektion als Stichpunktpanel neben das Modell gesetzt.
 - Gesang: FSSCH-Graph an PTK angepasst, mit drei Phasen und farbigen Stichpunkten zur jeweiligen Kurve.
 - Gesang: PTK-Kurvenbeschriftungen durch farbige, mit der Kurvenauswahl gekoppelte Stichpunkte in den vier Phasenspalten ersetzt.
 - Gesang: PTK und FSSCH zeigen eigene Druckgrafik-Miniaturen und öffnen die Großansicht mit den jeweils passenden Lauten.

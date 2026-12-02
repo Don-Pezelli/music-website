@@ -15,14 +15,14 @@
   let timer = 0;
 
   const descriptions = {
-    philosophie: 'Fragen, die Musik eröffnet',
-    rhythmus: 'Puls, Zeit und Bewegung',
-    gehoertraining: 'Hören, erkennen und nachsingen',
-    melodie: 'Tonleitern, Motive und Melodien',
-    harmonie: 'Akkorde und musikalische Beziehungen',
-    gesang: 'Stimme, Atem und Intonation',
-    gitarre: 'Klänge und Musik auf der Gitarre',
-    'bewegung-musiker': 'Bewegung und Körper beim Musizieren'
+    philosophie: 'Wieso, weshalb, warum?',
+    rhythmus: 'Puls und Takt',
+    gehoertraining: 'Hören und nachsingen',
+    melodie: 'Tonfolgen gestalten',
+    harmonie: 'Akkorde verbinden',
+    gesang: 'Atem und Stimme',
+    gitarre: 'Gitarre spielen',
+    'bewegung-musiker': 'Körper und Bewegung'
   };
 
   function show(index) {
@@ -57,7 +57,7 @@
     const documentCopy = new DOMParser().parseFromString(markup, 'text/html');
     areas = [...documentCopy.querySelectorAll('.catalog-branch')].map(section => {
       const icon = section.querySelector('.branch-emblem');
-      const heading = section.querySelector('.branch-heading h2');
+      const heading = section.querySelector('.branch-title');
       if (!icon || !heading) return null;
       const style = section.getAttribute('style') || '';
       const color = style.match(/--branch-color\s*:\s*([^;]+)/)?.[1]?.trim() || '#655381';

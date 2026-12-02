@@ -1600,6 +1600,10 @@ html.image-viewer-open{overflow:hidden}
   gap: clamp(8px, 2vw, 16px);
 }
 .note-value-preview .score-image-wrap { min-width: 0; }
+.powerchord-score-player .score-image-wrap { position: relative; }
+.powerchord-score-highlight { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.powerchord-score-highlight ellipse { fill: #32bc722c; stroke: #087c47; stroke-width: 2; }
+.powerchord-score-player [data-powerchord-score-status] { margin-inline-start: .7rem; }
 .note-preview-play {
   display: grid;
   place-items: center;
@@ -2159,6 +2163,16 @@ html.image-viewer-open{overflow:hidden}
 .course-nav-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: -3px; }
 .course-nav-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .course-nav-group > .lesson-subnav[hidden] { display: none; }
+.course-lesson-group .course-nav-row { grid-template-columns: minmax(0, 1fr) 32px; }
+.course-lesson-topics {
+  display: grid;
+  margin-inline-start: 14px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--line);
+}
+.course-lesson-topics[hidden] { display: none; }
+.lesson-nav .course-lesson-topics > a { font-size: .82em; }
+.voice-intro-content :is(h3, h4, .posture-step-copy > strong)[id] { scroll-margin-top: 40px; }
 .music-history-topic { scroll-margin-top: 28px; }
 @media (max-width: 680px) {
   .lesson-nav.has-course-nav-groups { grid-template-columns: minmax(0, 1fr); }
@@ -2413,78 +2427,7 @@ html.image-viewer-open{overflow:hidden}
   transform: rotateY(28deg);
 }
 .voice-cockpit:not(.is-powered) .cockpit-controls { opacity: .68; }
-.cockpit-breath + .cockpit-controls { margin-top: 12px; }
-.cockpit-breath {
-  --breath-cycle: 12s;
-  margin-top: 12px;
-  padding: 10px 12px;
-  border: 1px solid #77735d;
-  border-radius: 7px;
-  background:
-    repeating-linear-gradient(0deg, #b5cf9410 0 1px, transparent 1px 4px),
-    radial-gradient(ellipse at 50% 25%, #303b24, #101710 85%);
-  color: #ddedac;
-  font: 600 .8rem/1.5 ui-monospace, monospace;
-  box-shadow: inset 0 0 0 3px #141b12, inset 0 0 16px #0008;
-}
-.cockpit-breath-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.cockpit-breath-power { padding: 4px 8px; font-size: .75rem; }
-.cockpit-breath-track {
-  height: 8px;
-  margin: 7px 0 5px;
-  border-radius: 8px;
-  background: #090f0b;
-  box-shadow: inset 0 1px 4px #000, 0 1px #7183636b;
-}
-.cockpit-breath-track span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(#f7cf79, #dc9a44);
-  clip-path: inset(0 100% 0 0 round 8px);
-}
-.cockpit-breath-phases {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-}
-.is-powered .cockpit-breath-track span { animation: cockpit-breath-sweep var(--breath-cycle) ease-in-out infinite; }
-.is-powered .cockpit-breath-phases span { animation: cockpit-breath-phase var(--breath-cycle) step-end infinite; }
-.is-powered .cockpit-breath-phases span + span { animation-delay: calc(var(--breath-cycle) / -2); }
-.cockpit-breath.is-stopped .cockpit-breath-track span {
-  animation: none;
-  clip-path: inset(0 44% 0 44% round 8px);
-}
-.cockpit-breath.is-stopped .cockpit-breath-phases span { animation: none; }
-.voice-cockpit .cockpit-breath--impulse .cockpit-breath-track span {
-  animation: none;
-  clip-path: inset(0 44% 0 44% round 8px);
-}
-.voice-cockpit .cockpit-breath--impulse .cockpit-breath-phases span { animation: none; }
-.voice-cockpit .cockpit-breath--impulse.is-exhaling .cockpit-breath-track span {
-  clip-path: inset(0 calc(50% - var(--exhale-fill)) 0 44% round 8px);
-}
-.cockpit-breath--impulse.is-exhaling .cockpit-breath-phases span:last-child { color: #f1bd70; }
-@media (prefers-reduced-motion: no-preference) {
-  .cockpit-breath--impulse .cockpit-breath-track span { transition: clip-path .2s ease-out; }
-}
-@keyframes cockpit-breath-sweep {
-  0%, 100% { clip-path: inset(0 100% 0 0 round 8px); }
-  25%, 75% { clip-path: inset(0 round 8px); }
-  50% { clip-path: inset(0 0 0 100% round 8px); }
-}
-@keyframes cockpit-breath-phase {
-  0% { color: #f1bd70; }
-  50% { color: inherit; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .is-powered .cockpit-breath-track span { animation: none; }
   .cockpit-power-rocker::before { transition: none; }
 }
 .voice-cockpit p { margin: 12px 0 0; color: #ddd9cc; }
@@ -2648,7 +2591,7 @@ html.image-viewer-open{overflow:hidden}
   --anatomy-color: #597fbf;
   --anatomy-highlight: ellipse(6.6% 5.1% at 49% 8.5%);
 }
-#gesang-kursmenue #gesang-menue-gesangsfirma a[aria-current="location"] {
+#gesang-kursmenue #gesang-menue-gesangsfirma .course-nav-row > a[aria-current="location"] {
   background: color-mix(in srgb, var(--anatomy-color) 34%, #fffaf6);
   box-shadow: inset 3px 0 var(--anatomy-color);
 }
@@ -2661,6 +2604,7 @@ html.image-viewer-open{overflow:hidden}
   border-radius: 16px;
   background: #fbf8f5;
 }
+.voice-pump-intro-points > li + li { margin-block-start: .45rem; }
 .anatomy-overview > .anatomy-model {
   display: grid;
   justify-items: center;
@@ -2905,21 +2849,21 @@ html.image-viewer-open{overflow:hidden}
   border-radius: 10px;
   background: #fffaf8;
 }
-.soft-palate-practice-layout .exercise-steps > strong {
+.voice-intro-content .exercise-steps > strong {
   display: block;
   margin-bottom: 6px;
   color: #704658;
   font-size: 1rem;
 }
-.mock-content .soft-palate-practice-layout .exercise-steps ol {
+.mock-content.voice-intro-content .exercise-steps > ol {
   display: grid;
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: palate-step;
+  counter-reset: exercise-step;
 }
-.mock-content .soft-palate-practice-layout .exercise-steps li {
+.mock-content.voice-intro-content .exercise-steps > ol > li {
   display: grid;
   grid-template-columns: 1.55rem minmax(0, 1fr);
   gap: 8px;
@@ -2931,9 +2875,9 @@ html.image-viewer-open{overflow:hidden}
   display: block;
   margin-bottom: 3px;
 }
-.soft-palate-practice-layout .exercise-steps li::before {
-  counter-increment: palate-step;
-  content: counter(palate-step);
+.voice-intro-content .exercise-steps > ol > li::before {
+  counter-increment: exercise-step;
+  content: counter(exercise-step);
   display: grid;
   place-items: center;
   width: 1.45rem;
@@ -2943,6 +2887,11 @@ html.image-viewer-open{overflow:hidden}
   color: #fff;
   font-size: .75rem;
   font-weight: 700;
+}
+.mock-content.voice-intro-content .exercise-steps > .voice-airflow-tutorial-steps > li {
+  grid-template-columns: 1.55rem minmax(0, 1fr) minmax(72px, 40%);
+  align-items: center;
+  border-bottom: 0;
 }
 @media (max-width: 620px) {
   .soft-palate-practice-layout {
@@ -3417,13 +3366,15 @@ html.image-viewer-open{overflow:hidden}
 .voice-subglottal-hold-explanation {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 12px 24px;
+  align-items: start;
+  gap: clamp(8px, 2vw, 24px);
   margin-top: 28px;
 }
-.mock-content .voice-subglottal-hold-explanation > :is(p, figure) { margin-block: 0; }
-@media (max-width: 560px) {
-  .voice-subglottal-hold-explanation { grid-template-columns: minmax(0, 1fr); }
+.mock-content .voice-subglottal-hold-explanation > figure,
+.mock-content .voice-subglottal-hold-explanation > div > h4 { margin-block-start: 0; }
+.voice-subglottal-hold-explanation > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .voice-subglottal-anatomy {
   width: min(100%, 440px);
@@ -3450,6 +3401,13 @@ html.image-viewer-open{overflow:hidden}
   gap: 6px;
   color: #116458;
 }
+.voice-subglottal-anatomy--wide .voice-subglottal-pressure-key {
+  font-size: .75rem;
+  line-height: 1.3;
+}
+.voice-subglottal-anatomy--wide .voice-subglottal-pressure-key + .voice-subglottal-pressure-key {
+  margin-block-start: 5px;
+}
 .voice-subglottal-pressure-key > span {
   flex: none;
   width: 16px;
@@ -3458,8 +3416,11 @@ html.image-viewer-open{overflow:hidden}
   border-radius: 3px;
   background: #1aaf99a8;
 }
-.voice-subglottal-mark, .voice-subglottal-fill { fill: #1aaf99a8; }
-.voice-subglottal-mark { stroke: #116458; stroke-width: 1.5; }
+.voice-subglottal-mark { fill: #1aaf99a8; stroke: #116458; stroke-width: 1.5; }
+.voice-subglottal-mark--blue, .voice-subglottal-fill { fill: #245ba8b3; }
+.voice-subglottal-mark--blue { stroke: #245ba8; }
+.voice-subglottal-pressure-key--blue { color: #245ba8; }
+.voice-subglottal-pressure-key--blue > span { border-color: #245ba8; background: #245ba8b3; }
 .voice-subglottal-closed-lips { fill: #e9e9e9; stroke: #252525; stroke-width: 1; stroke-linejoin: round; }
 .voice-subglottal-lip-line { fill: none; stroke: #252525; stroke-width: 1; stroke-linecap: round; }
 .voice-subglottal-label-line { fill: none; stroke: #116458; stroke-width: 1.2; }
@@ -3477,7 +3438,13 @@ html.image-viewer-open{overflow:hidden}
   line-height: 1.15;
 }
 .voice-subglottal-callout--mouth { top: 66.5%; }
-.voice-subglottal-callout--throat { top: 87.25%; }
+.voice-subglottal-callout--throat { top: 87.25%; color: #245ba8; }
+.voice-subglottal-label-line--blue { stroke: #245ba8; }
+.voice-pressure-text--oral { color: #08737f; }
+.voice-pressure-text--subglottal { color: #245ba8; }
+:is(.voice-pressure-text--oral, .voice-pressure-text--subglottal) { font-weight: 700; }
+.voice-subglottal-label-line--black { stroke: #000; }
+.voice-subglottal-label--black { fill: #000; }
 .voice-subglottal-callouts .voice-subglottal-label-line {
   stroke-width: 1.6;
   stroke-linecap: round;
@@ -3485,6 +3452,7 @@ html.image-viewer-open{overflow:hidden}
   vector-effect: non-scaling-stroke;
 }
 .voice-subglottal-callouts circle { fill: #116458; stroke: #fff; stroke-width: 1.8; }
+.voice-subglottal-callouts .voice-subglottal-label-point--blue { fill: #245ba8; }
 .exercise-illustration.voice-subglottal-chart { width: 100%; box-sizing: border-box; background: #e6f3f4; }
 .voice-subglottal-chart:has(input[value="halten"]:checked) { background: #f4e7f1; }
 .voice-subglottal-atmen, .voice-subglottal-halten { display: none; }
@@ -3922,19 +3890,37 @@ html.image-viewer-open{overflow:hidden}
   border: 1px solid #e3d5d5;
   border-radius: 8px;
 }
-.warmup-checklist legend { font-weight: 700; }
+.warmup-checklist fieldset[class*="anatomy-model--"],
+[data-warmup-review] li[class*="anatomy-model--"] {
+  background: color-mix(in srgb, var(--anatomy-color) 34%, #fffaf6);
+  border-inline-start: 5px solid var(--anatomy-color);
+}
+[data-warmup-review] li[class*="anatomy-model--"] {
+  margin-block: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.warmup-checklist legend {
+  float: inline-start;
+  inline-size: 100%;
+  margin-block-end: 4px;
+  padding: 0;
+  font-weight: 700;
+}
+.warmup-checklist legend + div { clear: both; }
 .warmup-checklist fieldset > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 8rem 9.5rem;
+  grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 7.5rem));
   gap: 8px 12px;
   padding: 8px 0;
 }
 .warmup-checklist fieldset > div + div { border-top: 1px solid #ebdfdd; }
 .warmup-checklist label { display: flex; align-items: baseline; gap: 6px; font-size: .85rem; }
 .warmup-checklist a,
-[data-warmup-selection] a { text-decoration: underline; text-underline-offset: 3px; }
+[data-warmup-review] a,
+[data-warmup-ready] li a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) {
-  .warmup-checklist fieldset > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .warmup-checklist fieldset > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .warmup-checklist fieldset > div > a { grid-column: 1 / -1; }
 }
 .warmup-timer .voice-airflow-button { margin: 0; }
@@ -4026,6 +4012,16 @@ html.image-viewer-open{overflow:hidden}
   box-sizing: border-box;
 }
 [data-cockpit-soft-onset-task] .cockpit-dials { grid-area: 1 / 1; }
+[data-cockpit-typed]::after {
+  content: "_";
+  margin-inline-start: .15em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voice-cockpit.is-powered [data-cockpit-typed]::after {
+    animation: cockpit-text-cursor .55s step-end infinite;
+  }
+}
+@keyframes cockpit-text-cursor { 50% { opacity: 0; } }
 @property --cockpit-frame-angle {
   syntax: "<angle>";
   initial-value: .65deg;
@@ -4125,7 +4121,7 @@ html.image-viewer-open{overflow:hidden}
   border-color: #9ce9a9;
   box-shadow: inset 0 0 12px #86dfa940, 0 0 10px #83e59b60;
 }
-.voice-cockpit:is([data-cockpit-airflow-task], [data-cockpit-pressure-task]).is-correct {
+.voice-cockpit:is([data-cockpit-airflow-task], [data-cockpit-pressure-task], [data-cockpit-soft-onset-task]).is-correct {
   border-color: #7cdc8d;
   box-shadow: 0 0 0 2px #7cdc8d, inset 0 1px #687572, 0 5px 0 #202826;
 }
@@ -4373,8 +4369,6 @@ html.image-viewer-open{overflow:hidden}
 .cockpit-info-slot { display: grid; min-width: 0; grid-template-rows: minmax(0, 1fr); }
 .cockpit-info-slot,
 .cockpit-info-anchor,
-#voice-cockpit-breath,
-.cockpit-breath:has(> .cockpit-info-point),
 .cockpit-screen:has(> .cockpit-info-point),
 .cockpit-feedback:has(.cockpit-info-point) { position: relative; }
 .cockpit-info-point {
@@ -4801,4 +4795,35 @@ html.image-viewer-open{overflow:hidden}
     gap: 0 10px;
     padding-block: 3px;
   }
+}
+
+.catalog-faculty > summary.branch-heading {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-inline-end: 30px;
+  cursor: pointer;
+  list-style: none;
+}
+.catalog-faculty > summary::-webkit-details-marker { display: none; }
+.catalog-faculty > summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border: solid var(--branch-color);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
+.catalog-faculty[open] > summary::after { transform: translateY(-30%) rotate(225deg); }
+.catalog-faculty .branch-heading-copy { margin: 0; }
+.catalog-faculty .branch-title { display: block; margin-block: 8px; }
+.catalog-faculty .branch-description {
+  display: block;
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
 }
