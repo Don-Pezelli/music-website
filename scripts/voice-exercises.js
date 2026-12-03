@@ -85,8 +85,61 @@ if (warmupCheck) {
   updateResult();
 }
 
+document.querySelectorAll('[data-warmup-airflow]').forEach(warmupAirflow => {
+  const exercise = document.getElementById('pumpe-luftstrom-animation').cloneNode(true);
+  exercise.removeAttribute('id');
+  exercise.classList.add('voice-airflow--warmup');
+  delete exercise.dataset.airflowTutorial;
+  exercise.querySelector('[data-airflow-tutorial-link]').remove();
+  const button = exercise.querySelector('[data-airflow-toggle]');
+  button.textContent = 'Start';
+  const info = exercise.querySelector('.voice-airflow-info');
+  const controls = document.createElement('div');
+  controls.className = 'voice-airflow-controls';
+  const title = document.createElement('span');
+  title.className = 'voice-airflow-device-name';
+  title.textContent = 'Breathalizer SF';
+  const logo = document.getElementById('warmup-airflow-logo').content.cloneNode(true);
+  const powerControl = document.getElementById('warmup-airflow-power').content.cloneNode(true);
+  button.disabled = true;
+  controls.append(title, info, logo, button, powerControl);
+  exercise.prepend(controls);
+  const display = document.createElement('div');
+  display.className = 'voice-airflow-display';
+  display.append(...exercise.querySelectorAll(
+    '.voice-airflow-instructions, .voice-airflow-beat-strip, .voice-airflow-timer'
+  ));
+  display.append(document.getElementById('warmup-airflow-meters').content.cloneNode(true));
+  controls.after(display);
+  exercise.querySelector('.voice-airflow-info dt:last-of-type').textContent = 'Start und Stopp';
+  exercise.querySelector('.voice-airflow-info dd:last-of-type').textContent = 'Damit startest oder stoppst du den Durchgang.';
+  const meterTerm = document.createElement('dt');
+  const meterHelp = document.createElement('dd');
+  meterTerm.textContent = 'Luftdruck und Luftstrom';
+  meterHelp.textContent = 'Die Anzeigen stellen den Ausatemdruck und den Luftstrom schematisch dar. Beim Ausatmen bleibt der Luftstrom gleichmäßig, während der Druck je nach vorgestellter Tonlage steigt.';
+  info.querySelector('dl').append(meterTerm, meterHelp);
+  warmupAirflow.replaceWith(exercise);
+});
+
 document.querySelectorAll('.voice-airflow').forEach(exercise => {
   const button = exercise.querySelector('[data-airflow-toggle]');
+  const isWarmup = exercise.classList.contains('voice-airflow--warmup');
+  const pressureMeter = exercise.querySelector('[data-airflow-pressure]');
+  const flowMeter = exercise.querySelector('[data-flow-output]');
+  const pressureByRegister = { Tief: 25, Mittel: 45, Hoch: 65 };
+
+  function updateMeters(phase) {
+    if (!pressureMeter || !flowMeter) return;
+    const exhale = phase?.key === 'exhale';
+    const pressure = exhale ? pressureByRegister[phase.register] : 0;
+    const flow = exhale || phase?.key === 'inhale' ? 50 : 0;
+    pressureMeter.style.setProperty('--meter-level', pressure + '%');
+    pressureMeter.setAttribute('aria-valuenow', pressure);
+    flowMeter.setAttribute('aria-valuenow', flow);
+    const litCount = Math.round(flow * flowMeter.children.length / 100);
+    [...flowMeter.children].forEach((lamp, index) => lamp.classList.toggle('is-lit', index < litCount));
+  }
+
   const phaseLabel = exercise.querySelector('[data-airflow-phase]');
   const beatLabel = exercise.querySelector('[data-airflow-beat]');
   const beatStrip = exercise.querySelector('[data-airflow-beat-strip]');
@@ -146,10 +199,70 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
     click.stop(now + .06);
   }
 
+  const recoveryTrack = exercise.querySelector('.voice-airflow-recovery-track');
+  const recoveryTail = exercise.querySelector('[data-recovery-tail]');
+  const recoveryArrow = exercise.querySelector('[data-recovery-arrow]');
+  let recoveryFrame;
+
+  function animateRecovery(start, duration) {
+    if (!recoveryTrack || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const length = recoveryTrack.getTotalLength();
+    const tailLength = 26;
+
+    function draw(now) {
+      const progress = Math.min(1, Math.max(0, (now - start) / duration));
+      const distance = tailLength + (length - tailLength) * progress;
+      const point = recoveryTrack.getPointAtLength(distance);
+      const before = recoveryTrack.getPointAtLength(distance - 1);
+      const after = recoveryTrack.getPointAtLength(Math.min(length, distance + 1));
+      const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
+      recoveryArrow.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle})`);
+
+      const points = Array.from({ length: 14 }, (_, index) => {
+        const sample = recoveryTrack.getPointAtLength(distance - tailLength * index / 13);
+        return `${sample.x},${sample.y}`;
+      });
+      recoveryTail.setAttribute('d', 'M' + points.join(' L'));
+      if (progress < 1) recoveryFrame = requestAnimationFrame(draw);
+    }
+
+    draw(performance.now());
+  }
+
+  let readyCue;
+
+  function speakReadyCue() {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    const cue = new SpeechSynthesisUtterance('Get ready.');
+    cue.lang = 'en-US';
+    const voices = window.speechSynthesis.getVoices();
+    const announcers = [/Guy.*Natural/i, /Ryan.*Natural/i, /Google UK English Male/i, /^(Daniel|Alex|Lee)$/i];
+    for (const name of announcers) {
+      const voice = voices.find(voice => /^en\b/i.test(voice.lang) && name.test(voice.name));
+      if (!voice) continue;
+      cue.voice = voice;
+      cue.lang = voice.lang;
+      break;
+    }
+    cue.rate = .94;
+    cue.pitch = .86;
+    cue.onend = cue.onerror = () => {
+      if (readyCue === cue) readyCue = undefined;
+    };
+    readyCue = cue;
+    window.speechSynthesis.speak(cue);
+  }
+
   function stop(label) {
+    cancelAnimationFrame(recoveryFrame);
+    if (readyCue) {
+      window.speechSynthesis.cancel();
+      readyCue = undefined;
+    }
     clearTimeout(pendingBeat);
     pendingBeat = undefined;
     delete exercise.dataset.phase;
+    updateMeters();
     progressAnimation?.cancel();
     if (progressBar) progressBar.style.clipPath = '';
     phaseLabel.textContent = label;
@@ -181,13 +294,23 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
     button.focus({ preventScroll: true });
   });
 
+  const powerControl = exercise.querySelector('[data-airflow-power]');
+  powerControl?.addEventListener('click', () => {
+    const powered = powerControl.getAttribute('aria-pressed') !== 'true';
+    powerControl.setAttribute('aria-pressed', String(powered));
+    exercise.toggleAttribute('data-airflow-powered', powered);
+    button.disabled = !powered;
+    if (!powered) stop(exercise.dataset.airflowIdleLabel ?? '');
+  });
+
   button.addEventListener('click', () => {
     if (!tutorialComplete) {
       openTutorial();
       return;
     }
     if (pendingBeat !== undefined) {
-      stop(sounds ? `Bereit für ${sounds[soundIndex]}` : exercise.dataset.airflowIdleLabel ?? 'Bereit');
+      const idleLabel = exercise.dataset.airflowIdleLabel ?? 'Bereit';
+      stop(sounds && !isWarmup ? `Bereit für ${sounds[soundIndex]}` : idleLabel);
       if (timer) timer.textContent = formatVoiceTime(duration);
       return;
     }
@@ -224,7 +347,9 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
       if (!phase) {
         const finishedSound = sounds[soundIndex];
         soundIndex = (soundIndex + 1) % sounds.length;
-        stop(soundIndex === 0 ? 'Fertig' : `${finishedSound} abgeschlossen. Drücke Start für ${sounds[soundIndex]}.`);
+        const nextSound = sounds[soundIndex];
+        stop(soundIndex === 0 ? 'Fertig' : isWarmup ? `Als Nächstes: ${nextSound}`
+          : `${finishedSound} abgeschlossen. Drücke Start für ${nextSound}.`);
         return;
       }
       if (progressBar) {
@@ -251,6 +376,11 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
       }
       const phaseChanged = exercise.dataset.phase !== phase.key;
       exercise.dataset.phase = phase.key;
+      if (phaseChanged) {
+        updateMeters(phase);
+        cancelAnimationFrame(recoveryFrame);
+        if (phase.key === 'recover') animateRecovery(start + (seconds - beat) * 1000, phase.beats * 1000);
+      }
       phaseLabel.textContent = timer && phase.key === 'exhale'
         ? `Auf ${Math.floor(practiceSeconds / breathingBeats) % 2 === 0 ? 'S' : 'F'} ausatmen`
         : phase.label;
@@ -287,6 +417,9 @@ document.querySelectorAll('.voice-airflow').forEach(exercise => {
         beatLabel.textContent = `${beat + 1} / ${phase.beats}`;
       }
       if (phase.key === 'count' || metronome) playClick(beatSquares.length > 0 && (beatInBar === 0 || beatInBar === 3));
+      if (phaseChanged && phase.key === 'count' && exercise.hasAttribute('data-airflow-ready-cue')) {
+        speakReadyCue();
+      }
       pendingBeat = setTimeout(advance, Math.ceil(1000 - (elapsed % 1000)));
     }
 

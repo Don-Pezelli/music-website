@@ -350,7 +350,7 @@
         </button>
         <nav id="gesang-kursmenue" class="lesson-nav chapter-nav rhythmus-course-nav has-course-nav-groups"
           data-lesson-topics aria-label="Kapitel und Lektionen in Gesang: Eine Einführung">
-          <p class="eyebrow">Im Kurs</p>
+          <p class="eyebrow">Kurs: Gesang: Eine Einführung</p>
           <div class="course-nav-group">
             <div class="course-nav-row">
               <a href="#einstieg">Einführung</a>
@@ -416,8 +416,8 @@
               <a href="#warmup-voll"><span>02</span>Volles Warm-up</a>
             </div>
           </div>
-          <a href="#anatomie-galerie">Anatomie-Galerie</a>
           <a href="#gesang-lernziele">Lernziele</a>
+          <a href="#anatomie-galerie">Anatomie-Galerie</a>
           <a href="#buch-der-faehigkeiten">Buch der Fähigkeiten</a>
         </nav>
       </aside>
@@ -871,7 +871,7 @@
               </dl>
               <div class="voice-diagram voice-airflow voice-airflow--tutorial" id="pumpe-luftstrom-animation"
                 data-airflow-tutorial="pumpe-luftstrom-erklaerung" data-airflow-count-label="Bereit machen"
-                data-airflow-idle-label="" data-airflow-metronome data-airflow-sounds="S F">
+                data-airflow-idle-label="" data-airflow-metronome data-airflow-sounds="S F" data-airflow-ready-cue>
                 <details class="voice-airflow-info">
                   <summary aria-label="Informationen zur Atemanimation">i</summary>
                   <dl>
@@ -892,12 +892,10 @@
                 <div class="voice-airflow-instructions">
                   <span class="voice-airflow-register" data-airflow-register></span>
                   <p class="voice-airflow-count">
-                    <span class="voice-airflow-stop-sign voice-airflow-sign--left" aria-hidden="true">STOP</span>
                     <span class="voice-airflow-warning-sign voice-airflow-sign--left" aria-hidden="true">!</span>
                     <strong data-airflow-phase><a href="#pumpe-luftstrom-erklaerung"
                         data-airflow-tutorial-link>Erklärung lesen!</a></strong>
                     <span class="voice-airflow-warning-sign voice-airflow-sign--right" aria-hidden="true">!</span>
-                    <span class="voice-airflow-stop-sign voice-airflow-sign--right" aria-hidden="true">STOP</span>
                   </p>
                   <p class="voice-airflow-next" data-airflow-next></p>
                 </div>
@@ -909,17 +907,27 @@
                   <span data-airflow-phase-progress></span>
                 </div>
                 <figure class="voice-airflow-illustration">
+                  <span class="voice-airflow-stop-sign voice-airflow-sign--left" aria-hidden="true">STOP</span>
+                  <span class="voice-airflow-stop-sign voice-airflow-sign--right" aria-hidden="true">STOP</span>
                   <svg viewBox="60 0 154 168" role="img"
                     aria-label="Der Pfeil zeigt beim Einatmen zur Lunge und beim Ausatmen aus dem Mund.">
                     <path class="voice-diagram-outline"
                       d="M91 65Q113 61 115 49V28Q119 12 137 12Q155 13 159 29
                       L167 39L160 42L159 50Q155 56 140 54L141 64Q163 69 170 82L161 147Q120 162 79 147L71 82Q75 70 91 65Z" />
-                    <path class="voice-diagram-shape" d="M112 82Q93 68 85 104Q82 129 94 136Q113 133 114 117Z
+                    <path class="voice-diagram-shape voice-airflow-lungs" d="M112 82Q93 68 85 104Q82 129 94 136Q113 133 114 117Z
                       M129 82Q148 68 156 104Q159 129 147 136Q128 133 127 117Z" />
                     <path class="voice-airflow-route" d="M100 116Q101 104 120 98V75Q120 63 128 57V48
                       Q130 42 146 43H204" />
                     <path class="voice-airflow-pulses" d="M100 116Q101 104 120 98V75Q120 63 128 57V48
                       Q130 42 146 43H204" />
+                    <path class="voice-airflow-recovery-track" d="M210 40H153C137 40 127 45 126 57
+                      C125 69 113 73 111 86C109 98 99 104 99 116
+                      C99 129 111 132 118 121C124 111 121 101 125 89
+                      C130 75 136 68 136 57C136 48 144 47 153 47H209" />
+                    <g class="voice-airflow-recovery-motion" aria-hidden="true">
+                      <path data-recovery-tail />
+                      <path data-recovery-arrow d="M-5 -4L0 0L-5 4" />
+                    </g>
                     <path class="voice-airflow-route voice-airflow-arrow voice-airflow-arrow--inhale"
                       d="M96 106L100 116L110 111" />
                     <path class="voice-airflow-route voice-airflow-arrow voice-airflow-arrow--exhale"
@@ -2453,7 +2461,7 @@
           <p>Prüfe für jede Übung, ob du den Ablauf erklären und sicher ausführen kannst.</p>
           <div class="warmup-checklist"></div>
           <div class="voice-lesson-card">
-            <h4>Deine Auswertung</h4>
+            <h4>Auswertung</h4>
             <p data-warmup-checklist-status role="status">Wähle für jede Übung eine Antwort.</p>
             <div data-warmup-review="cannot" hidden>
               <strong>Kann ich nicht</strong>
@@ -2478,15 +2486,43 @@
         <section id="warmup" data-course-chapter="04">
           <p class="eyebrow">Kapitel 04</p>
           <h2>Das Warmup</h2>
-          <p>Wähle nach deiner Zeit. In beiden Versionen beginnst du mit dem Atem, nimmst die Stimme dazu und
-            formst zum Schluss den Klang. Achte dabei darauf, wie sich Rumpf, Lippen, Zunge und Kiefer bewegen.</p>
+
+          <template id="warmup-airflow-power">
+            <button type="button" class="voice-airflow-power" data-airflow-power aria-label="Breathalizer ein- oder ausschalten"
+              aria-pressed="false" title="Breathalizer ein- oder ausschalten">ON</button>
+          </template>
+          <template id="warmup-airflow-logo">
+            <svg class="radio-tree-logo" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+              <path class="radio-logo-crown" d="M27.5 5C21 5 16 9.3 14.8 15.4 8.5 15.6 4 20.5 4 26.3c0 6.2 4.8 10.8 11 10.8h25.7c6.4 0 11.3-4.7 11.3-10.8 0-5.8-4.7-10.6-10.6-10.9C40.1 9.2 34.5 5 27.5 5Z"/>
+              <path class="radio-logo-trunk" d="M28 31v19m0-10-10 9m10-5 10 5m-10-15-8-7m8 3 8-8"/>
+              <path class="radio-logo-note" d="M34 8v12m0-12 8-2v12"/>
+              <circle class="radio-logo-note" cx="31" cy="22" r="3"/>
+            </svg>
+          </template>
+          <template id="warmup-airflow-meters">
+            <div class="cockpit-output-meters voice-airflow-meters is-powered" role="group" aria-label="Schematische Atempegel">
+              <div>
+                <span>Luftdruck</span>
+                <span class="cockpit-pressure-meter cockpit-solid-meter" data-airflow-pressure role="meter"
+                  aria-label="Relativer Ausatemdruck" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+              </div>
+              <div>
+                <span>Luftstrom</span>
+                <span class="cockpit-pressure-meter" data-flow-output role="meter"
+                  aria-label="Relativer Luftstrom" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </span>
+              </div>
+            </div>
+          </template>
 
           <section class="lesson-section" id="warmup-kompakt">
-            <h3 class="voice-department-title">Kompaktes Warm-up · ca. 3 Minuten</h3>
+            <h3 class="voice-department-title">Kompaktes Warm-up · ca. 4 Minuten</h3>
             <p><strong>Ziel</strong> · Frisch bleiben, die Durchblutung anregen und alle drei Abteilungen aktivieren. Für Tage mit wenig Zeit, damit das Gelernte präsent bleibt.</p>
             <div class="voice-lesson-card">
               <ol class="mock-goals">
-                <li id="warmup-atem"><strong>1 Minute · Atem und Luftstrom.</strong>
+                <li id="warmup-atem"><strong>S und F, konstanter Luftstrom, verschiedene Druckstufen</strong>
                   <dl class="exercise-guide">
                     <dt>Wofür?</dt>
                     <dd>Den Atem aufs Singen vorbereiten.</dd>
@@ -2496,33 +2532,27 @@
                   <div class="exercise-steps">
                     <strong>So geht’s</strong>
                     <ol>
-                      <li>Wechsle zwischen leisem S und F. Atme dazwischen ruhig.</li>
+                      <li>Mache mit der Atemgrafik drei Durchgänge auf S, danach drei auf F.</li>
                     </ol>
                   </div>
-                  <div class="voice-diagram voice-airflow">
-                    <figure>
-                      <svg viewBox="0 0 240 168" role="img"
-                        aria-label="Der Pfeil zeigt beim Einatmen zur Lunge und beim Ausatmen aus dem Mund.">
-                        <path class="voice-diagram-outline"
-                          d="M91 65Q113 61 115 49V28Q119 12 137 12Q155 13 159 29
-                        L167 39L160 42L159 50Q155 56 140 54L141 64Q163 69 170 82L161 147Q120 162 79 147L71 82Q75 70 91 65Z" />
-                        <path class="voice-diagram-shape" d="M112 82Q93 68 85 104Q82 129 94 136Q113 133 114 117Z
-                        M129 82Q148 68 156 104Q159 129 147 136Q128 133 127 117Z" />
-                        <path class="voice-airflow-route" d="M100 116Q101 104 120 98V75Q120 63 128 57V48
-                        Q130 42 146 43H204" />
-                        <path class="voice-airflow-pulses" d="M100 116Q101 104 120 98V75Q120 63 128 57V48
-                        Q130 42 146 43H204" />
-                        <path class="voice-airflow-route"
-                          d="M96 106L100 116L110 111" />
-                        <path class="voice-airflow-route"
-                          d="M196 36L204 43L196 50" />
-                      </svg>
-                      <figcaption>Drei Sekunden einatmen, zwei Sekunden locker halten, fünf Sekunden gleichmäßig auf S
-                        oder F ausatmen.</figcaption>
-                    </figure>
+                  <div data-warmup-airflow></div>
+                </li>
+                <li id="warmup-stimmlippenschluss"><strong>Stimmlippenschluss und Stimmeinsatz</strong>
+                  <dl class="exercise-guide">
+                    <dt>Wofür?</dt>
+                    <dd>Stimmlippenschluss und leichten Druck wahrnehmen.</dd>
+                    <dt>Ziel</dt>
+                    <dd>Einen Ton klar beginnen und sauber beenden.</dd>
+                  </dl>
+                  <div class="exercise-steps">
+                    <strong>So geht’s</strong>
+                    <ol>
+                      <li>Schließe die Stimmlippen dreimal kurz ganz. Spüre jedes Mal den leichten Druck darunter und löse den Verschluss gleich wieder. Lass den Hals locker.</li>
+                      <li>Sag einmal „Oh-oh“. Achte darauf, wie das erste „Oh“ klar endet und das zweite einsetzt.</li>
+                    </ol>
                   </div>
                 </li>
-                <li id="warmup-stimme"><strong>1 Minute · Stimme und Lippen-Triller.</strong>
+                <li id="warmup-stimme"><strong>Stimme und Lippen-Triller.</strong>
                   <dl class="exercise-guide">
                     <dt>Wofür?</dt>
                     <dd>Luftstrom und Stimme verbinden.</dd>
@@ -2537,7 +2567,7 @@
                     </ol>
                   </div>
                 </li>
-                <li id="warmup-klang"><strong>1 Minute · Klang formen.</strong>
+                <li id="warmup-klang"><strong>Klang formen.</strong>
                   <dl class="exercise-guide">
                     <dt>Wofür?</dt>
                     <dd>Lippen, Zunge und Kiefer auf Vokalwechsel vorbereiten.</dd>
@@ -2581,10 +2611,10 @@
           </section>
 
           <section class="lesson-section" id="warmup-voll">
-            <h3 class="voice-department-title">Volles Warm-up · ca. 8 Minuten</h3>
+            <h3 class="voice-department-title">Volles Warm-up</h3>
             <p><strong>Ziel</strong> · Einen einzelnen Ton zuverlässig mit passendem Stimmlippenschluss und ohne überschüssige Luft erzeugen, stabil halten und auf ihm die Vokale wechseln.</p>
             <div class="voice-lesson-card">
-              <h4>1 Minute · Haltung und freier Atem</h4>
+              <h4>Haltung und freier Atem</h4>
               <dl class="exercise-guide">
                 <dt>Wofür?</dt>
                 <dd>Mit ausgerichteter Haltung ins Warm-up starten.</dd>
@@ -2595,12 +2625,12 @@
                 <strong>So geht’s</strong>
                 <ol>
                   <li>Stell die Füße schulterbreit auf, lass die Schultern sinken und richte dich am Scheitel auf.</li>
-                  <li>Atme eine Minute ruhig und spüre den Luftstrom.</li>
+                  <li>Atme 3 mal normal ein und aus und spüre dabei den Luftstrom, dass kein Druck entsteht und dass deine Stimmlippen geöffnet sind.</li>
                 </ol>
               </div>
             </div>
             <div class="voice-lesson-card">
-              <h4>2 Minuten · Luftstrom auf S und F</h4>
+              <h4>S und F, konstanter Luftstrom, verschiedene Druckstufen</h4>
               <dl class="exercise-guide">
                 <dt>Wofür?</dt>
                 <dd>Den Atem vor dem Stimmeinsatz vorbereiten.</dd>
@@ -2610,35 +2640,13 @@
               <div class="exercise-steps">
                 <strong>So geht’s</strong>
                 <ol>
-                  <li>Wechsle zwei Minuten lang zwischen leisem S und F. Atme jeweils etwa fünf Sekunden auf dem Laut aus
-                  und dazwischen ruhig weiter.</li>
+                  <li>Mache mit der Atemgrafik drei Durchgänge auf S, danach drei auf F.</li>
                 </ol>
               </div>
-              <div class="voice-diagram voice-airflow">
-                <figure>
-                  <svg viewBox="0 0 240 168" role="img"
-                    aria-label="Der Pfeil zeigt beim Einatmen zur Lunge und beim Ausatmen aus dem Mund.">
-                    <path class="voice-diagram-outline"
-                      d="M91 65Q113 61 115 49V28Q119 12 137 12Q155 13 159 29
-                        L167 39L160 42L159 50Q155 56 140 54L141 64Q163 69 170 82L161 147Q120 162 79 147L71 82Q75 70 91 65Z" />
-                    <path class="voice-diagram-shape" d="M112 82Q93 68 85 104Q82 129 94 136Q113 133 114 117Z
-                        M129 82Q148 68 156 104Q159 129 147 136Q128 133 127 117Z" />
-                    <path class="voice-airflow-route" d="M100 116Q101 104 120 98V75Q120 63 128 57V48
-                        Q130 42 146 43H204" />
-                    <path class="voice-airflow-pulses" d="M100 116Q101 104 120 98V75Q120 63 128 57V48
-                        Q130 42 146 43H204" />
-                    <path class="voice-airflow-route"
-                      d="M96 106L100 116L110 111" />
-                    <path class="voice-airflow-route"
-                      d="M196 36L204 43L196 50" />
-                  </svg>
-                  <figcaption>Drei Sekunden einatmen, zwei Sekunden locker halten, fünf Sekunden gleichmäßig auf S oder
-                    F ausatmen.</figcaption>
-                </figure>
-              </div>
+              <div data-warmup-airflow></div>
             </div>
             <div class="voice-lesson-card">
-              <h4>2 Minuten · Stimme einsetzen und bewegen</h4>
+              <h4>Stimme einsetzen und bewegen</h4>
               <dl class="exercise-guide">
                 <dt>Wofür?</dt>
                 <dd>Stimmeinsatz vergleichen und die Stimme durch die Register bewegen.</dd>
@@ -2657,9 +2665,9 @@
               </div>
             </div>
             <div class="voice-lesson-card">
-              <h4>3 Minuten · Klang formen</h4>
+              <h4>Klang formen</h4>
               <ol class="mock-goals">
-                <li><strong>1 Minute · A – E – I – O – U.</strong>
+                <li><strong>A – E – I – O – U.</strong>
                   <dl class="exercise-guide">
                     <dt>Wofür?</dt>
                     <dd>Vokalformen auf einem Ton vorbereiten.</dd>
@@ -2673,7 +2681,7 @@
                     </ol>
                   </div>
                 </li>
-                <li><strong>1 Minute · Mmm → A.</strong>
+                <li><strong>Mmm → A.</strong>
                   <dl class="exercise-guide">
                     <dt>Wofür?</dt>
                     <dd>Resonanz beim Übergang vom Summen zum Vokal erkunden.</dd>
@@ -2703,7 +2711,7 @@
                     </figure>
                   </div>
                 </li>
-                <li><strong>1 Minute · NG → A.</strong>
+                <li><strong>NG → A.</strong>
                   <dl class="exercise-guide">
                     <dt>Wofür?</dt>
                     <dd>Die Zungenbewegung beim Vokalwechsel vorbereiten.</dd>
@@ -2753,8 +2761,7 @@
             <div class="pulse-practice-goals">
               <fieldset class="exercise-goals" data-unlock-goals data-unlock-target="warmup-voll-erfolg">
                 <legend>Deine Ziele</legend>
-                <label><input type="checkbox" id="ziel-warmup-voll-1"><span>Ich kann das volle Warm-up selbstständig in
-                    etwa acht Minuten durchführen.</span></label>
+                <label><input type="checkbox" id="ziel-warmup-voll-1"><span>Ich kann das volle Warm-up selbstständig in durchführen.</span></label>
                 <label><input type="checkbox" id="ziel-warmup-voll-2"><span>Ich kann Haltung, Atem, Stimmeinsatz und
                     Klang in einer Einheit verbinden.</span></label>
               </fieldset>
@@ -2779,6 +2786,47 @@
           </section>
         </section>
 
+        <section class="lesson-section" id="gesang-lernziele" data-skills-book-course-goals>
+          <h2>Lernziele</h2>
+          <div class="pulse-practice-goals">
+            <fieldset class="exercise-goals" data-unlock-goals data-unlock-target="gesang-lernziele-erfolg">
+              <legend>Ich kann:</legend>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-1"><span>Meine Stimmlippen schließen und
+                  öffnen.</span></label>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-2"><span>Einen subglottalen Schluss herstellen und
+                  Atemdruck aufbauen.</span></label>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-3"><span>Eine Kontraktion erzeugen.</span></label>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-4"><span>Unterschiedlich starken
+                  Stimmlippenschluss spüren.</span></label>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-5"><span>Meinen weichen Gaumen
+                  wahrnehmen.</span></label>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-6"><span>Mein Warm-up selbstständig
+                  durchführen.</span></label>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-7"><span>Einen Ton stabil singen, ohne unnötig
+                  viel Luft entweichen zu lassen.</span></label>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-8"><span>Die Lautstärke auf diesem Ton
+                  variieren.</span></label>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-9"><span>Den Stimmsitz variieren.</span></label>
+              <label><input type="checkbox" id="ziel-gesang-abschluss-10"><span>Den Ton um einen Ton nach unten und nach
+                  oben verschieben.</span></label>
+            </fieldset>
+            <div class="music-story-success" id="gesang-lernziele-erfolg" hidden>
+              <div class="music-story-affirmation">
+                <span class="music-story-achievement-seal" aria-hidden="true"><svg viewBox="0 0 48 48"
+                    focusable="false">
+                    <path
+                      d="M24 3.5 29.2 8l6.9-.2 1.8 6.7 5.8 3.7-2.3 6.5 2.3 6.5-5.8 3.7-1.8 6.7-6.9-.2L24 46.5 18.8 42l-6.9.2-1.8-6.7-5.8-3.7 2.3-6.5-2.3-6.5 5.8-3.7 1.8-6.7 6.9.2Z" />
+                    <path class="music-story-achievement-check" d="m15.5 24.5 5.5 5.5 11.8-12" />
+                  </svg></span>
+                <div class="music-story-achievement-copy">
+                  <p>Glückwunsch! Du hast den Gesangs-Einführungskurs abgeschlossen.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="sr-only" data-unlock-status
+            data-complete-message="Glückwunsch! Du hast den Gesangs-Einführungskurs abgeschlossen." role="status"></p>
+        </section>
         <section id="anatomie-galerie">
           <p class="eyebrow">Bilder zum Erkunden</p>
           <h2>Anatomie-Galerie.</h2>
@@ -3274,47 +3322,6 @@
           </div>
         </section>
 
-        <section class="lesson-section" id="gesang-lernziele" data-skills-book-course-goals>
-          <h2>Lernziele</h2>
-          <div class="pulse-practice-goals">
-            <fieldset class="exercise-goals" data-unlock-goals data-unlock-target="gesang-lernziele-erfolg">
-              <legend>Ich kann:</legend>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-1"><span>Meine Stimmlippen schließen und
-                  öffnen.</span></label>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-2"><span>Einen subglottalen Schluss herstellen und
-                  Atemdruck aufbauen.</span></label>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-3"><span>Eine Kontraktion erzeugen.</span></label>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-4"><span>Unterschiedlich starken
-                  Stimmlippenschluss spüren.</span></label>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-5"><span>Meinen weichen Gaumen
-                  wahrnehmen.</span></label>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-6"><span>Mein Warm-up selbstständig
-                  durchführen.</span></label>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-7"><span>Einen Ton stabil singen, ohne unnötig
-                  viel Luft entweichen zu lassen.</span></label>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-8"><span>Die Lautstärke auf diesem Ton
-                  variieren.</span></label>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-9"><span>Den Stimmsitz variieren.</span></label>
-              <label><input type="checkbox" id="ziel-gesang-abschluss-10"><span>Den Ton um einen Ton nach unten und nach
-                  oben verschieben.</span></label>
-            </fieldset>
-            <div class="music-story-success" id="gesang-lernziele-erfolg" hidden>
-              <div class="music-story-affirmation">
-                <span class="music-story-achievement-seal" aria-hidden="true"><svg viewBox="0 0 48 48"
-                    focusable="false">
-                    <path
-                      d="M24 3.5 29.2 8l6.9-.2 1.8 6.7 5.8 3.7-2.3 6.5 2.3 6.5-5.8 3.7-1.8 6.7-6.9-.2L24 46.5 18.8 42l-6.9.2-1.8-6.7-5.8-3.7 2.3-6.5-2.3-6.5 5.8-3.7 1.8-6.7 6.9.2Z" />
-                    <path class="music-story-achievement-check" d="m15.5 24.5 5.5 5.5 11.8-12" />
-                  </svg></span>
-                <div class="music-story-achievement-copy">
-                  <p>Glückwunsch! Du hast den Gesangs-Einführungskurs abgeschlossen.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="sr-only" data-unlock-status
-            data-complete-message="Glückwunsch! Du hast den Gesangs-Einführungskurs abgeschlossen." role="status"></p>
-        </section>
         <section id="buch-der-faehigkeiten" class="lesson-section" aria-labelledby="buch-der-faehigkeiten-titel"
           data-skills-book-storage="music-method-gesang-einfuehrung-goals-v1"
           data-skills-book-course="Gesang: Eine Einführung">

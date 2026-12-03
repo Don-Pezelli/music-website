@@ -1,4 +1,40 @@
+## 2026-12-03
+- Gesang: ON-Knopf am Breathalizer verbreitert und mit deutlicherer Drucktiefe gestaltet.
+- Gesang: Breathalizer trägt den Info-Knopf neben dem Namen und einen grünen, rastenden ON-Knopf.
+- Gesang: Start/Stopp sitzt neben dem Ein-/Ausschalter und wird beim laufenden Durchgang rot.
+- Gesang: Breathalizer SF erhält einen Ein-/Ausschalter, der das Baumlogo beleuchtet.
+- Gesang: Erholungspfeil läuft über die gesamte Phase und behält seinen Schweif auch in der Kurve.
+- Gesang: Breathalizer SF übernimmt das beleuchtete Baumlogo vom Rhythm Radio.
+- Gesang: Der blaue Erholungspfeil läuft auf einer längeren, runden Bahn tiefer in den Brustkorb und wieder vor den Mund.
+- Gesang: Lungen werden beim Ausatmen sichtbar stärker verkleinert.
+- Gesang: Breathalizer-Schriftzug vergrößert, Atemlinie beim Einzählen ausgeblendet und Atemzyklus für die Erholung ergänzt.
+- Gesang: Breathalizer SF zeigt schematische Luftstrom- und Luftdruckpegel im Stil des Mischpults.
+- Gesang: Atemlinie bleibt vor dem Start der interaktiven Atemgrafik ausgeblendet.
+- Gesang: Haltephase blendet die Atemlinie aus und zeigt Stoppschilder neben der Atemfigur.
+- Gesang: Schriftzug „Breathalizer SF“ leicht vergrößert.
+- Gesang: „Breathalizer SF“-Schriftzug mit geprägter Metalloptik gestaltet.
+- Gesang: „Get ready“ bevorzugt eine natürliche englische Männerstimme mit tieferem Ansagerton.
+- Gesang: Atemlinie übernimmt beim Einatmen das Orange der Phase.
+- Gesang: S-und-F-Tool in beiden Warm-ups als Atemmessgerät „Breathalizer SF“ gestaltet.
+- Gesang: 400-Pixel-Breitenlimit des S-und-F-Tools in beiden Warm-ups entfernt.
+- Gesang: S-und-F-Übung sagt auf dem ersten Schlag des Einzählers „Get ready.“
+- Gesang: Lungen bleiben in der Haltephase groß und beleuchtet.
+- Gesang: Lungen in der interaktiven Atemgrafik zeigen Einatmen und Ausatmen durch Größe und Farbe.
+- Gesang: Inhaltsverzeichnis zeigt den Kursnamen als Überschrift.
+- Gesang: Anzeige, Zähler und Atemfigur in den S-und-F-Grafiken beider Warm-ups neu angeordnet.
+
 ## 2026-12-02
+- Gesang: Warm-up-Atemgrafiken mit fester Anzeigenhöhe und Start- und Info-Knöpfen oberhalb der Anzeige.
+- Gesang: Lernziele im Kurs und im Inhaltsverzeichnis vor die Anatomie-Galerie gesetzt.
+- Gesang: Volles Warm-up verwendet dieselbe S-und-F-Überschrift und Atemgrafik wie das kompakte Warm-up.
+- Gesang: Kompaktes Warm-up um eine Übung zu Stimmlippenschluss und Stimmeinsatz ergänzt.
+- Gesang: Atemgrafik im kompakten Warm-up lässt sich direkt starten.
+- Gesang: Atemanweisung im langen Warm-up auf drei Atemzüge angepasst.
+- Gesang: Feste Zeitvorgaben aus dem langen Warm-up entfernt.
+- Gesang: „1 Minute“ aus den Übungstiteln des kompakten Warm-ups entfernt.
+- Gesang: Kompaktes Warm-up nutzt für S und F die interaktive Atemgrafik aus Kapitel 2.
+- Gesang: Überschrift der Checklisten-Auswertung zu „Auswertung“ gekürzt.
+- Gesang: Einleitenden Absatz im Warm-up-Kapitel entfernt.
 - Startseite: Überschrift zu „Anfangen, wo du stehst.“ gekürzt.
 - Startseite: Kursgalerie zeigt nur die Fakultätsnamen und kurze Unterzeilen.
 - Kursübersicht: Kurzbeschreibung der Fakultät Philosophie aktualisiert.
