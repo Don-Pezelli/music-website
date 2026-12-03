@@ -3033,30 +3033,39 @@ html.image-viewer-open{overflow:hidden}
 .voice-airflow--tutorial .voice-airflow-timer--all-phases { width: 100%; }
 .voice-airflow--tutorial > .voice-airflow-button { margin-bottom: 0; }
 .voice-airflow--breathalizer {
+  position: relative;
   box-sizing: border-box;
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 12px;
-  border: 1px solid #152322;
-  border-radius: 20px;
-  background: linear-gradient(160deg, #3e4c4a, #202b2a 64%);
-  box-shadow: inset 0 1px #ffffff38, inset 0 -4px #101a19, 0 8px 18px #172b2526;
+  padding: clamp(10px, 2.5vw, 22px);
+  border: 1px solid #49251c;
+  border-radius: 22px;
+  background:
+    repeating-linear-gradient(0deg, #fff0 0 3px, #19100d12 3px 4px),
+    linear-gradient(165deg, #ad5335, #853923 58%, #653021);
+  box-shadow: inset 0 2px #ffd0a973, inset 0 -5px #49251c, 0 9px 20px #41271d35;
 }
 .voice-airflow-controls {
   position: relative;
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: clamp(6px, 2vw, 14px);
-  padding-bottom: 12px;
-  border-bottom: 1px solid #ffffff29;
+  gap: clamp(6px, 1.5vw, 12px);
+  padding: 9px clamp(8px, 1.8vw, 14px) 12px;
+  border: 1px solid #733d28;
+  border-radius: 12px 12px 7px 7px;
+  background:
+    repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 3px),
+    linear-gradient(#e3ad83, #bd7d55);
+  box-shadow: inset 0 1px #fff3d4a0, inset 0 -2px #986145, 0 2px 3px #44261b80;
 }
 .voice-airflow-device-name {
   flex: 0 1 auto;
   min-width: 0;
-  color: #dce5e3;
+  color: #35251e;
   font: 800 clamp(1.08rem, 2.9vw, 1.65rem)/1.15 system-ui, sans-serif;
   letter-spacing: .045em;
 }
@@ -3064,10 +3073,10 @@ html.image-viewer-open{overflow:hidden}
   .voice-airflow-device-name {
     background-image:
       repeating-linear-gradient(0deg, #fff2 0 1px, transparent 1px 3px),
-      linear-gradient(180deg, #f8fcfb 14%, #a9b5b4 44%, #738180 49%, #d7e0de 56%, #97a5a3 88%);
+      linear-gradient(180deg, #685041 12%, #35241b 44%, #211713 55%, #493124 88%);
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 -1px 0 #f4ffff65) drop-shadow(0 1px 0 #101918) drop-shadow(0 2px 2px #0e1716a0);
+    filter: drop-shadow(0 1px 0 #ffe2bdad) drop-shadow(0 -1px 0 #3b241d65);
   }
 }
 @media (forced-colors: active) {
@@ -3138,13 +3147,52 @@ html.image-viewer-open{overflow:hidden}
   list-style: none;
   font: 700 1rem/1 system-ui, sans-serif;
 }
-.voice-airflow-controls .voice-airflow-info dl {
+.voice-airflow-help {
   position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+.voice-airflow-help-marker { position: absolute; }
+.voice-airflow-help-marker > button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 1px solid #a6efff;
+  border-radius: 50%;
+  background: #19394b;
+  color: #eafbff;
+  box-shadow: 0 0 0 2px #19394b, 0 0 9px #61dbffaa;
+  font: 800 .75rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.voice-airflow-help-marker > button[aria-pressed="true"] { background: #176383; }
+.voice-airflow-help-marker > button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.voice-airflow-help-marker > [role="tooltip"] {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  box-sizing: border-box;
+  width: min(230px, calc(100vw - 74px));
+  padding: 8px 10px;
+  border: 1px solid #8ce3fb;
+  border-radius: 6px;
+  background: #132d3b;
+  color: #f0fbff;
+  box-shadow: 0 5px 12px #101e28aa;
+  font: 500 .78rem/1.4 system-ui, sans-serif;
+  visibility: hidden;
+}
+.voice-airflow-help-marker:has(> button:is(:hover, :focus-visible, [aria-pressed="true"])) {
   z-index: 2;
-  inset: calc(100% + 4px) 0 auto auto;
-  width: min(100%, 24rem);
-  border: 1px solid #c5ccc0;
-  box-shadow: 0 8px 20px #42312721;
+}
+.voice-airflow-help-marker > button:is(:hover, :focus-visible, [aria-pressed="true"]) + [role="tooltip"] {
+  visibility: visible;
 }
 .voice-airflow-display {
   display: grid;
@@ -3152,17 +3200,20 @@ html.image-viewer-open{overflow:hidden}
   gap: 8px;
   min-width: 0;
   padding: clamp(8px, 2vw, 14px);
-  border: 2px solid #162727;
-  border-radius: 11px;
-  background: #dce8df;
-  box-shadow: inset 0 2px 6px #263e3a35;
+  border: 4px solid #292e24;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(0deg, #293e290a 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 30%, #e1e9be, #b9c697);
+  box-shadow: inset 0 2px 7px #263e3a70, 0 1px #fbb68c80;
 }
 .voice-airflow--breathalizer .voice-airflow-display > * { margin: 0; }
 .voice-airflow-display .voice-airflow-meters {
   padding: 8px;
   border-radius: 6px;
-  background: #24352e;
-  color: #f5f0e5;
+  background: #222c22;
+  color: #eef0d2;
+  box-shadow: inset 0 1px 3px #101810;
 }
 .voice-airflow-display .voice-airflow-meters > div {
   grid-template-columns: minmax(4rem, auto) minmax(0, 1fr);
@@ -3176,16 +3227,32 @@ html.image-viewer-open{overflow:hidden}
   display: grid;
   place-items: center;
   margin: 0;
-  border: 1px solid #132423;
-  background: #edf2eb;
-  box-shadow: inset 0 1px 5px #263e3a33;
+  border: 4px solid #292e24;
+  border-radius: 12px;
+  background-color: #e8e9d8;
+  background-image:
+    linear-gradient(#656b571c 1px, transparent 1px),
+    linear-gradient(90deg, #656b571c 1px, transparent 1px);
+  background-size: 15px 15px;
+  box-shadow: inset 0 2px 7px #263e3a60, 0 1px #fbb68c80;
 }
 .voice-airflow--breathalizer .voice-airflow-illustration svg { width: min(100%, 232px); }
+.voice-airflow--breathalizer .voice-airflow-illustration .voice-diagram-outline {
+  fill: #f2eddb;
+  stroke: #485c51;
+}
 .mock-content .voice-airflow--breathalizer[data-airflow-idle-label] .voice-airflow-count {
   min-height: 0;
   block-size: 3rem;
 }
-.mock-content .voice-airflow--breathalizer .voice-airflow-instructions .voice-airflow-next { block-size: 2.5em; }
+.mock-content .voice-airflow--breathalizer .voice-airflow-instructions .voice-airflow-next {
+  block-size: 2.5em;
+  color: #38482f;
+}
+@media (max-width: 400px) {
+  .voice-airflow-controls > .voice-airflow-button { min-width: 3.8em; padding-inline: 5px; font-size: .82rem; }
+  .voice-airflow-controls .radio-tree-logo { width: 23px; height: 23px; flex-basis: 23px; }
+}
 @media (max-width: 640px) {
   .voice-airflow--breathalizer { grid-template-columns: minmax(0, 1fr); }
   .voice-airflow--breathalizer .voice-airflow-illustration svg { width: min(100%, 128px); }

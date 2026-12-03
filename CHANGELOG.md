@@ -1,4 +1,6 @@
 ## 2026-12-03
+- Gesang: Breathalizer mit kupferfarbener Kopfleiste und anklickbaren Info-Markern an den Bedienelementen und Anzeigen.
+- Gesang: Breathalizer SF mit rostorangefarbenem Gehäuse, grünem Display und gerastertem Atemfenster gestaltet.
 - Gesang: Versionskennung für Stylesheet und Übungsskript ergänzt, damit der Breathalizer beim Neuladen die aktuellen Dateien lädt.
 - Gesang: Lungenfüllstand im Breathalizer steigt beim Einatmen und sinkt beim Ausatmen mit auswärts laufendem Pfeil.
 - Gesang: Einatmen zeigt einen orangefarbenen Pfeil, der die Lungenflügel zum Übergang ins Halten färbt.

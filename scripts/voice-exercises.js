@@ -98,12 +98,10 @@ document.querySelectorAll('[data-warmup-airflow]').forEach(placeholder => {
   delete exercise.dataset.airflowTutorial;
   exercise.querySelector('[data-airflow-tutorial-link]').remove();
   exercise.querySelector('[data-airflow-toggle]').textContent = 'Start';
-  exercise.querySelector('.voice-airflow-info dt:last-of-type').textContent = 'Start und Stopp';
-  exercise.querySelector('.voice-airflow-info dd:last-of-type').textContent = 'Damit startest oder stoppst du den Durchgang.';
   placeholder.replaceWith(exercise);
 });
 
-document.querySelectorAll('.voice-airflow--tutorial').forEach(exercise => {
+document.querySelectorAll('.voice-airflow--tutorial').forEach((exercise, index) => {
   exercise.classList.add('voice-airflow--breathalizer');
   const button = exercise.querySelector('[data-airflow-toggle]');
   const info = exercise.querySelector('.voice-airflow-info');
@@ -124,11 +122,79 @@ document.querySelectorAll('.voice-airflow--tutorial').forEach(exercise => {
   ));
   display.append(document.getElementById('warmup-airflow-meters').content.cloneNode(true));
   controls.after(display);
-  const meterTerm = document.createElement('dt');
-  const meterHelp = document.createElement('dd');
-  meterTerm.textContent = 'Luftdruck und Luftstrom';
-  meterHelp.textContent = 'Die Anzeigen stellen den Ausatemdruck und den Luftstrom schematisch dar. Beim Ausatmen bleibt der Luftstrom gleichmäßig, während der Druck je nach vorgestellter Tonlage steigt.';
-  info.querySelector('dl').append(meterTerm, meterHelp);
+  info.querySelector('dl').remove();
+  const help = document.createElement('div');
+  help.className = 'voice-airflow-help';
+  help.hidden = true;
+  exercise.append(help);
+  const items = [
+    ['.voice-airflow-device-name', 'Breathalizer SF', 'Hier übst du einen gleichmäßigen Luftstrom auf S und F bei verschiedenen Druckstufen.'],
+    ['.radio-tree-logo', 'Baumlogo', 'Das Baumlogo leuchtet, solange das Gerät eingeschaltet ist.'],
+    ['[data-airflow-power]', 'ON', 'Schaltet das Gerät ein oder aus. Ausschalten beendet einen laufenden Durchgang.'],
+    ['[data-airflow-toggle]', 'Übungsknopf', exercise.dataset.airflowTutorial
+      ? 'Tutorial führt zuerst zur Erklärung. Danach startest oder stoppst du hier den Durchgang.'
+      : 'Startet oder stoppt den aktuellen Durchgang.'],
+    ['[data-airflow-phase]', 'Phasenanzeige', 'Zeigt, was du gerade tun sollst. In Kapitel 2 führt „Erklärung lesen!“ vor dem ersten Start zur Anleitung.'],
+    ['[data-airflow-register]', 'Tonlage', 'Zeigt den Laut und die Tonlage, die du dir beim Durchgang vorstellst.'],
+    ['[data-airflow-next]', 'Nächste Phase', 'Zeigt, was als Nächstes kommt.'],
+    ['[data-airflow-beat-strip]', 'Zählkästchen', 'Zeigen den Metronompuls in zwei Gruppen: 1–2–3 und 1–2.'],
+    ['.voice-airflow-timer', 'Fortschrittsbalken', 'Zeigt, wie weit du in der Phase bist. Einatmen und Halten teilen sich den Balken.'],
+    ['[data-airflow-pressure]', 'Luftdruck', 'Zeigt den vorgesehenen Ausatemdruck im Modell. Er steigt von Tief über Mittel zu Hoch.'],
+    ['[data-flow-output]', 'Luftstrom', 'Die blauen LEDs zeigen den Luftstrom im Modell. Beim Ausatmen bleibt er gleichmäßig.'],
+    ['.voice-airflow-illustration', 'Atemfigur', 'Der Pfeil zeigt die Atemrichtung. Die Lungen füllen sich beim Einatmen und leeren sich beim Ausatmen.']
+  ].map(([selector, label, explanation], itemIndex) => {
+    const target = exercise.querySelector(selector);
+    const marker = document.createElement('div');
+    marker.className = 'voice-airflow-help-marker';
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.textContent = 'i';
+    trigger.setAttribute('aria-label', label);
+    trigger.setAttribute('aria-pressed', 'false');
+    const tip = document.createElement('span');
+    tip.id = `breathalizer-help-${index}-${itemIndex}`;
+    tip.setAttribute('role', 'tooltip');
+    tip.textContent = explanation;
+    trigger.setAttribute('aria-describedby', tip.id);
+    marker.append(trigger, tip);
+    help.append(marker);
+    return { target, marker, trigger, tip };
+  });
+
+  function positionHelp() {
+    if (help.hidden) return;
+    const frame = help.getBoundingClientRect();
+    for (const { target, marker, tip } of items) {
+      marker.hidden = getComputedStyle(target).visibility === 'hidden';
+      if (marker.hidden) continue;
+      const bounds = target.getBoundingClientRect();
+      const left = Math.max(12, Math.min(frame.width - 12, bounds.right - frame.left));
+      marker.style.left = `${left}px`;
+      marker.style.top = `${bounds.top - frame.top + 2}px`;
+      const tipLeft = Math.max(6, Math.min(left - 20, frame.width - tip.offsetWidth - 6));
+      tip.style.left = `${tipLeft - left}px`;
+    }
+  }
+
+  for (const { trigger } of items) {
+    trigger.addEventListener('click', () => {
+      const pin = trigger.getAttribute('aria-pressed') !== 'true';
+      for (const item of items) item.trigger.setAttribute('aria-pressed', String(pin && item.trigger === trigger));
+    });
+  }
+  info.addEventListener('toggle', () => {
+    help.hidden = !info.open;
+    if (info.open) positionHelp();
+    else for (const { trigger } of items) trigger.setAttribute('aria-pressed', 'false');
+  });
+  exercise.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && info.open) {
+      info.open = false;
+      info.querySelector('summary').focus();
+    }
+  });
+  new ResizeObserver(positionHelp).observe(exercise);
+  new MutationObserver(positionHelp).observe(exercise, { attributes: true, attributeFilter: ['data-phase'] });
 });
 
 document.querySelectorAll('.voice-airflow').forEach(exercise => {
