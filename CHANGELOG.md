@@ -1,4 +1,10 @@
 ## 2026-12-03
+- Gesang: Versionskennung für Stylesheet und Übungsskript ergänzt, damit der Breathalizer beim Neuladen die aktuellen Dateien lädt.
+- Gesang: Lungenfüllstand im Breathalizer steigt beim Einatmen und sinkt beim Ausatmen mit auswärts laufendem Pfeil.
+- Gesang: Einatmen zeigt einen orangefarbenen Pfeil, der die Lungenflügel zum Übergang ins Halten färbt.
+- Gesang: „Erklärung lesen!“ in der Breathalizer-Anzeige horizontal zentriert.
+- Gesang: S-und-F-Übung in Kapitel 2 übernimmt das Breathalizer-Design mit bestehendem Tutorial.
+- Gesang: Ausrichtung der Stichpunkte im zweiten Schritt der PTK-Anleitung korrigiert.
 - Gesang: ON-Knopf am Breathalizer verbreitert und mit deutlicherer Drucktiefe gestaltet.
 - Gesang: Breathalizer trägt den Info-Knopf neben dem Namen und einen grünen, rastenden ON-Knopf.
 - Gesang: Start/Stopp sitzt neben dem Ein-/Ausschalter und wird beim laufenden Durchgang rot.

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2ea">
   <title>Gesang: Eine Einführung — musik.</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=breathalizer-20261203">
   <style>
     .anatomy-figures {
       display: grid;
@@ -916,22 +916,16 @@
                       L167 39L160 42L159 50Q155 56 140 54L141 64Q163 69 170 82L161 147Q120 162 79 147L71 82Q75 70 91 65Z" />
                     <path class="voice-diagram-shape voice-airflow-lungs" d="M112 82Q93 68 85 104Q82 129 94 136Q113 133 114 117Z
                       M129 82Q148 68 156 104Q159 129 147 136Q128 133 127 117Z" />
-                    <path class="voice-airflow-route" d="M100 116Q101 104 120 98V75Q120 63 128 57V48
-                      Q130 42 146 43H204" />
-                    <path class="voice-airflow-pulses" d="M100 116Q101 104 120 98V75Q120 63 128 57V48
-                      Q130 42 146 43H204" />
-                    <path class="voice-airflow-recovery-track" d="M210 40H153C137 40 127 45 126 57
+                    <path class="voice-airflow-motion-track" data-airflow-track="inhale"
+                      d="M210 43H153C137 43 128 46 128 57C128 69 117 74 116 87C115 99 105 105 100 117" />
+                    <path class="voice-airflow-motion-track" data-airflow-track="recover" d="M210 40H153C137 40 127 45 126 57
                       C125 69 113 73 111 86C109 98 99 104 99 116
                       C99 129 111 132 118 121C124 111 121 101 125 89
                       C130 75 136 68 136 57C136 48 144 47 153 47H209" />
-                    <g class="voice-airflow-recovery-motion" aria-hidden="true">
-                      <path data-recovery-tail />
-                      <path data-recovery-arrow d="M-5 -4L0 0L-5 4" />
+                    <g class="voice-airflow-motion" aria-hidden="true">
+                      <path data-airflow-tail />
+                      <path data-airflow-arrow d="M-5 -4L0 0L-5 4" />
                     </g>
-                    <path class="voice-airflow-route voice-airflow-arrow voice-airflow-arrow--inhale"
-                      d="M96 106L100 116L110 111" />
-                    <path class="voice-airflow-route voice-airflow-arrow voice-airflow-arrow--exhale"
-                      d="M196 36L204 43L196 50" />
                   </svg>
                 </figure>
                 <button class="voice-airflow-button" type="button" data-airflow-toggle>Tutorial</button>
@@ -1255,16 +1249,18 @@
                 <ol>
                   <li>Sprich P – T – K kräftig und klar.</li>
                   <li>
-                    <strong>Achte vor dem Laut auf:</strong>
-                    <ul class="voice-pressure-bullets">
-                      <li>Entwicklung von Druck im Mundraum und Rumpf</li>
-                      <li>Wo genau du den Druck spürst. Vergleiche, wie sich das bei P, T und K unterscheidet.</li>
-                      <li>Expansion durch den Druck im Beckenboden</li>
-                    </ul>
-                    <strong>Achte nach dem Laut auf:</strong>
-                    <ul class="voice-pressure-bullets">
-                      <li>Druck und Expansion verschwinden</li>
-                    </ul>
+                    <div>
+                      <strong>Achte vor dem Laut auf:</strong>
+                      <ul class="voice-pressure-bullets">
+                        <li>Entwicklung von Druck im Mundraum und Rumpf</li>
+                        <li>Wo genau du den Druck spürst. Vergleiche, wie sich das bei P, T und K unterscheidet.</li>
+                        <li>Expansion durch den Druck im Beckenboden</li>
+                      </ul>
+                      <strong>Achte nach dem Laut auf:</strong>
+                      <ul class="voice-pressure-bullets">
+                        <li>Druck und Expansion verschwinden</li>
+                      </ul>
+                    </div>
                   </li>
                   <li>Wiederhole 3x</li>
                 </ol>
@@ -3354,7 +3350,7 @@
   <script src="scripts/lesson-navigation.js" defer></script>
   <script src="scripts/lesson-goals.js" defer></script>
   <script src="scripts/voice-cockpit.js" defer></script>
-  <script src="scripts/voice-exercises.js" defer></script>
+  <script src="scripts/voice-exercises.js?v=breathalizer-20261203" defer></script>
   <script src="scripts/posture-rig.js" defer></script>
   <script src="scripts/posture-model.js" defer></script>
   <script src="scripts/anatomy-gallery.js" defer></script>
