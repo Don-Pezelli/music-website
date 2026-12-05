@@ -17,8 +17,8 @@
 - Format: `Saite Bundnummer [Tonname]`.
 - Die Bundnummer steht ohne Präfix; `0` bedeutet Leersaite.
 - Der Tonname ist optional und wird bei Bedarf automatisch berechnet.
-- Verwende deutsche Tonnamen: H statt englisch B; deutsches B entspricht B♭.
-- `B` als Saitenbezeichnung bezeichnet die H-Saite.
+- Verwende internationale Tonnamen: B für deutsches H und Bb für deutsches B.
+- `B` bezeichnet die B-Saite.
 - `x` bedeutet gedämpfte Saite.
 - Nicht angegebene Bünde bleiben unbestimmt; nichts eigenständig ergänzen.
 - Bei mehrzeiligen Eingaben entspricht jede Zeile einer Gitarrensaite.
@@ -34,7 +34,7 @@ B 0
 e 3
 ```
 
-Ergebnis: G–H–D–G–H–G (G-Dur).
+Ergebnis: G–B–D–G–B–G (G-Dur).
 
 ## 3. Design – Baustellentafel
 

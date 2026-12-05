@@ -1,4 +1,72 @@
+## 2026-12-05
+- Gitarre: „Griffweg zeigen“ scrollt sanft zur Positionsgrafik.
+- Gitarre: Schalter für F und B ergänzt das B im 4. Bund der G-Saite.
+- Gitarre: Übung 2.2 nach den ergänzten Stufen 4 und 7 benannt.
+- Gitarre: Tempoanweisung in der Pentatonik-Übung gekürzt.
+- Gitarre: Übungen 2.1 und 2.2 zeigen ihren Griffweg auf derselben Grafik statt im ausgeschriebenen Absatz.
+- Gitarre: Langsame Pentatonik-Übung in Dur-Position 5 vor dem Positionswechsel ergänzt.
+- Gitarre: Fingersatz am Ende des Griffwegs in Dur-Position 5 auf Z–M korrigiert.
+- Gitarre: Fingersatz neben den Griffpunkten platziert und rote Kontur auch im Schwarz-Weiß-Modus erhalten.
+- Gitarre: Übung 2.1 zeigt den vollständigen C-Dur-Fingersatz von C bis C mit einer roten Umrandung.
+- Gitarre: Schalter für F und B und Schwarz-Weiß nebeneinander über der Positionsgrafik angeordnet.
+- Gitarre: Direktlink zum Oktavmuster mit vollständigem Kurstitel beschriftet.
+- Gitarre: Hörstation mit sieben gemischten Stufenaufgaben und verpflichtendem Hörvergleich ergänzt.
+- Gitarre: Absatz zur tonartfremden Terz aus dem Hörkapitel entfernt.
+- Gitarre: Terz-Auswahlstation entfernt und Akkordfolgen-Vergleich neu nummeriert.
+
+## 2026-12-04
+- Gitarre: Schwarz-Weiß-Ansicht für die Griffbrettgrafiken beider Pentatonik-Einstiegskurse ergänzt.
+- Gitarre: Griffbrettübersicht lässt sich auf schwarze Griffpunkte mit Saitennamen, Bundnummern und grauen Positionsbalken reduzieren.
+- Gitarre: Mollstufen und verminderte Stufe in den Akkordminiaturen kleingeschrieben.
+- Gitarre: Vergrößerte Akkordminiaturen können direkt abgespielt werden.
+- Gitarre: Farbige Miniaturtitel bündig an der Oberkante ausgerichtet.
+- Gitarre: Vergrößerte Akkordminiaturen folgen beim Zoomen und Verschieben dem sichtbaren Browserausschnitt.
+- Gitarre: Farbfelder der römischen Stufen und Miniaturtitel gerahmt und auf dasselbe Spaltenraster ausgerichtet.
+- Gitarre: Stufenfelder und Akkordtitel in Miniaturen und Vergrößerung mit den Grundtonfarben des Griffbretts hinterlegt.
+- Gitarre: Überschriften der großen Griffbilder zeigen den jeweiligen Akkordgriff als Punktsymbol.
+- Gitarre: Große Einzelgrafiken der Terzen-Lektion in Schwarz-Weiß mit Fingerkürzeln in den Griffpunkten dargestellt.
+- Gitarre: Große Akkordgrafiken benennen die fünf Grifftypen nach Grundtonsaite und Akkordart.
+- Gitarre: Akkordminiaturen horizontal ausgerichtet und die Legende in einen gleich großen Info-Knopf verschoben.
+- Gitarre: Sichtbare Ganzton- und Halbton-Beschriftungen aus der Stufengrafik entfernt.
+- Gitarre: Bildunterschriften der Stufen- und Akkordgrafiken gekürzt.
+- Gitarre: Fingersätze und Teilbarrés für die großen und kompakten Akkordgrafiken ergänzt.
+- Gitarre: Kleine Akkorddiagramme lassen sich per Klick vergrößern.
+- Gitarre: C-Dur-Grundtöne unter den Stufen ergänzt und die sieben Akkorde als kompakte Griffdiagramme dargestellt.
+- Gitarre: Ganz- und Halbtonschritte unter den Akkordstufen mit roten Schrittlinien ergänzt.
+- Gitarre: Akkordstufen in der Griffbrett-Lektion horizontal und ohne Notennamen angeordnet.
+- Gitarre: Griffbrett-Lektion um eine Stufenübersicht und die Anwendung der Akkordgriffe auf ein bekanntes Lied ergänzt.
+- Gitarre: Einführung und Spielaufgaben in „Pentatonik Einstieg 2“ auf ein zusammenhängendes System von Griffmustern ausgerichtet.
+- Gitarre: Kapitel zur diatonischen Terz entfernt und die folgenden Kapitel neu nummeriert.
+- Gitarre: Griffbrett bleibt beim Wechsel der Akkordauswahl auf gleicher Höhe.
+- Gitarre: Ausgewählte Akkordtöne in der Griffbrettübersicht größer dargestellt.
+- Gitarre: Spielbares Griffbild für B vermindert zur Terzen-Lektion ergänzt.
+- Gitarre: Spielbare A-Saiten-Griffbilder für E-Moll und F-Dur zur Terzen-Lektion ergänzt.
+- Gitarre: Die drei Griffbilder der Terzen-Lektion spielen ihre Töne auch einzeln ab.
+- Gitarre: Kapitel 3 beginnt mit einer Lektion zu Terzen mit spielbaren Griffbildern für C5, C-Dur und D-Moll.
+- Gitarre: Griffbrett in Kapitel 3 um den verminderten Akkord auf Stufe VII ergänzt.
+- Gitarre: G-Dur-Griff in Kapitel 3 auf den Grundton im 10. Bund der A-Saite verlegt.
+- Gitarre: Akkordknöpfe markieren in Kapitel 3 den großen Powerchord und die diatonische Terz.
+- Gitarre: Abstand über den Positionsbalken der Griffbrettgrafiken vergrößert.
+- Gitarre: Kapitel 3 zeigt F und B dauerhaft und ohne rote Ringe in der Positionsgrafik.
+- Gitarre: Übung „Finde den vierten Ton“ mitsamt Lösungsblock aus Kapitel 3 entfernt.
+- Gitarre: Dur-Positionen 5 und 1 mit beschrifteten Balken unter den Griffbrettern markiert.
+- Gitarre: Positionsgrafik in Kapitel 3 um die zweite Oktave der Dur-Position 1 ergänzt.
+- Gitarre: Fingersatz Z–M–R–K an den Tabulaturzahlen der Kinderlieder in Dur-Position 5 ergänzt.
+- Gitarre: Drei Kinderlied-Ausschnitte mit Position-5-Tabulatur und Abspielfunktion zu Lektion 2 ergänzt.
+- Gitarre: In Kapitel 2 von „Pentatonik Einstieg 2“ lassen sich F und B im Griffbrett einblenden, einschließlich B auf der D-Saite in Dur-Position 1.
+- Gitarre: Kapitel 2 von „Pentatonik Einstieg 2“ auf die Verbindung der Dur-Positionen konzentriert.
+- Gitarre: Griffbrettgrafik der Dur-Position 5 bis zum C auf der G-Saite gekürzt.
+- Gitarre: Positionsgrafik auf Pentatoniktöne beschränkt und internationale Notennamen für „Pentatonik Einstieg 2“ und die Projektkonvention übernommen.
+- Gitarre: Griffbrettgrafiken in „Pentatonik Einstieg 2“ an Größe und Raster der bestehenden Kursgrafiken angepasst.
+- Gitarre: Oktavverbindung zum tiefen A in „Pentatonik Einstieg 2“ als gestrichelten Winkel mit Pfeilspitze gezeichnet.
+- Gitarre: „Pentatonik Einstieg 2“ mit sechs Kapiteln, Griffbrettgrafiken, drei Hörstationen und Abschlussaufgabe zu den Grundlagen ergänzt.
+- Gitarre: Rote Umrandungen der B-Töne durch einen weißen Zwischenring besser sichtbar gemacht.
+- Gitarre: Rote Markierungen in der C-Dur-Grafik auf F und B in beiden Oktaven korrigiert.
+
 ## 2026-12-03
+- Gitarre: Liedbegleitung mit Powerchords und Oktavwechsel am Ende von „Das Muster wiederfinden“ ergänzt.
+- Gitarre: Kursnummern und Weiterlinks an die Reihenfolge der Kursübersicht angepasst.
+- Gitarre 7: Nummerierung der fünf Dur-Pentatonikpositionen erklärt.
 - Gesang: Breathalizer mit kupferfarbener Kopfleiste und anklickbaren Info-Markern an den Bedienelementen und Anzeigen.
 - Gesang: Breathalizer SF mit rostorangefarbenem Gehäuse, grünem Display und gerastertem Atemfenster gestaltet.
 - Gesang: Versionskennung für Stylesheet und Übungsskript ergänzt, damit der Breathalizer beim Neuladen die aktuellen Dateien lädt.

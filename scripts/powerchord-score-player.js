@@ -1,3 +1,28 @@
+function pluckGuitarString(audio, pitch, time, output, duration = .84) {
+  const frequency = 440 * 2 ** ((pitch - 69) / 12);
+  const delay = Math.round(audio.sampleRate / frequency - .5);
+  const string = Float32Array.from({length: delay}, () => Math.random() * 2 - 1);
+  const buffer = audio.createBuffer(1, Math.round(audio.sampleRate * duration), audio.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let index = 0; index < samples.length; index++) {
+    const position = index % delay;
+    const sample = string[position];
+    string[position] = .497 * (sample + string[(position + 1) % delay]);
+    samples[index] = sample * Math.min(1, (samples.length - index) / (audio.sampleRate * .08));
+  }
+
+  const source = audio.createBufferSource();
+  source.buffer = buffer;
+  source.playbackRate.value = frequency * (delay + .5) / audio.sampleRate;
+  const body = audio.createBiquadFilter();
+  body.type = 'peaking';
+  body.frequency.value = 230;
+  body.Q.value = 1.1;
+  body.gain.value = 4;
+  source.connect(body).connect(output);
+  source.start(time);
+}
+
 (() => {
   const player = document.querySelector('[data-powerchord-score-player]');
   if (!player) return;
@@ -21,31 +46,6 @@
   ];
   let audio;
   let playback;
-
-  function pluck(pitch, time, output) {
-    const frequency = 440 * 2 ** ((pitch - 69) / 12);
-    const delay = Math.round(audio.sampleRate / frequency - .5);
-    const string = Float32Array.from({length: delay}, () => Math.random() * 2 - 1);
-    const buffer = audio.createBuffer(1, Math.round(audio.sampleRate * .84), audio.sampleRate);
-    const samples = buffer.getChannelData(0);
-    for (let index = 0; index < samples.length; index++) {
-      const position = index % delay;
-      const sample = string[position];
-      string[position] = .497 * (sample + string[(position + 1) % delay]);
-      samples[index] = sample * Math.min(1, (samples.length - index) / (audio.sampleRate * .08));
-    }
-
-    const source = audio.createBufferSource();
-    source.buffer = buffer;
-    source.playbackRate.value = frequency * (delay + .5) / audio.sampleRate;
-    const body = audio.createBiquadFilter();
-    body.type = 'peaking';
-    body.frequency.value = 230;
-    body.Q.value = 1.1;
-    body.gain.value = 4;
-    source.connect(body).connect(output);
-    source.start(time);
-  }
 
   function click(time, accent, output) {
     const oscillator = audio.createOscillator();
@@ -106,7 +106,7 @@
         const time = start + beat * beatSeconds;
         click(time, beat % 4 === 0, run.output);
         score[beat - countIn]?.pitches?.forEach((pitch, string) => {
-          pluck(pitch, time + string * .017, run.output);
+          pluckGuitarString(audio, pitch, time + string * .017, run.output);
         });
       }
 

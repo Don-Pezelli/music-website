@@ -5114,3 +5114,21 @@ html.image-viewer-open{overflow:hidden}
   font-weight: 400;
   letter-spacing: normal;
 }
+
+.plain-fretboard-frame { position: relative; }
+.plain-fretboard-frame .plain-fretboard-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+.plain-fretboard-frame .plain-fretboard-preview[hidden] { display: none; }
+.plain-fretboard-frame.is-plain-fretboard > img:not(.plain-fretboard-preview) { visibility: hidden; }
+.plain-fretboard-frame.is-plain-fretboard .pentatonic-intro-overlay circle { fill: #000; stroke: #000; }
+.plain-fretboard-frame.is-plain-fretboard .pentatonic-intro-overlay text { display: none; }
+
+.plain-fretboard-toggle { margin-block: 4px; }
+[data-plain-fretboard="true"] > svg > :not(.fretboard-fingering-route) { filter: grayscale(1); }
