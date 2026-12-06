@@ -380,7 +380,7 @@
     "branch": "gitarre",
     "title": "Gitarre 3 · Akkorde",
     "description": "Offene Dur- und Mollakkorde kennenlernen, ein Lied damit begleiten und die Formen später mit dem Zeigefinger verschieben.",
-    "url": "kurs-gitarre-3.html",
+    "url": "kurs-gitarre-4.html",
     "status": "draft",
     "suggested_foundations": [
       "gitarre-2",
@@ -406,7 +406,7 @@
     "branch": "gitarre",
     "title": "Gitarre 4 · Die Pentatonik-Positionen",
     "description": "Die fünf Positionen der Dur- und Moll-Pentatonik finden und aus dem jeweiligen Grundton heraus benennen.",
-    "url": "kurs-gitarre-4.html",
+    "url": "kurs-gitarre-7.html",
     "status": "ready",
     "suggested_foundations": [
       "gitarre-2",
@@ -432,7 +432,7 @@
     "branch": "gitarre",
     "title": "Gitarre 5 · Melodiespiel auf der Gitarre",
     "description": "Zwei selbst gewählte Songs als Melodien lernen. Rhythmus und Melodieverständnis direkt auf die Gitarre übertragen.",
-    "url": "kurs-gitarre-5.html",
+    "url": "kurs-gitarre-6.html",
     "status": "draft",
     "suggested_foundations": [
       "gitarre-2",
@@ -463,7 +463,7 @@
     "branch": "gitarre",
     "title": "Gitarre 6 · Noten auf dem Griffbrett finden",
     "description": "Saitennamen, Notenfolge und Oktavmuster kennenlernen, um Töne auf verschiedenen Stellen des Gitarrenhalses zu finden.",
-    "url": "kurs-gitarre-6.html",
+    "url": "kurs-gitarre-3.html",
     "status": "draft",
     "suggested_foundations": [
       "gitarre-2"
@@ -484,7 +484,7 @@
     "branch": "gitarre",
     "title": "Gitarre 7 · Pentatonik – Einstieg",
     "description": "Die erste Position der Dur-Pentatonik über eine Oktave greifen und den Grundton C auf dem Griffbrett finden.",
-    "url": "kurs-gitarre-7.html",
+    "url": "kurs-gitarre-5.html",
     "status": "ready",
     "suggested_foundations": [
       "gitarre-2"

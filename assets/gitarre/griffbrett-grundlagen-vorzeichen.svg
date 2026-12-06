@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+<title id="title">Vorzeichen auf der A-Saite</title>
+<desc id="desc">C in Bund 3 wird einen Bund höher zu C#. D in Bund 5 wird einen Bund tiefer zu Db. Beide Namen bezeichnen denselben Bund.</desc>
+<rect width="1000" height="460" fill="#fff"/>
+<text x="30" y="37" fill="#263438" font-family="Arial,sans-serif" font-size="23" text-anchor="start">Vorzeichen auf der A-Saite</text>
+<text x="165" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">0</text>
+<text x="215" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">1</text>
+<text x="265" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">2</text>
+<text x="315" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">3</text>
+<text x="365" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">4</text>
+<text x="415" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">5</text>
+<text x="465" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">6</text>
+<text x="515" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">7</text>
+<text x="565" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">8</text>
+<text x="615" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">9</text>
+<text x="665" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">10</text>
+<text x="715" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">11</text>
+<text x="765" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">12</text>
+<text x="815" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">13</text>
+<text x="865" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">14</text>
+<text x="915" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">15</text>
+<path d="M140 104V411" fill="none" stroke="#263438" stroke-width="5"/>
+<path d="M190 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M240 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M290 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M340 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M390 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M440 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M490 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M540 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M590 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M640 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M690 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M740 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M790 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M840 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M890 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<path d="M940 104V411" fill="none" stroke="#aeb7b0" stroke-width="1.2"/>
+<circle cx="315" cy="257" r="5" fill="#e5e9e4"/>
+<circle cx="415" cy="257" r="5" fill="#e5e9e4"/>
+<circle cx="515" cy="257" r="5" fill="#e5e9e4"/>
+<circle cx="615" cy="257" r="5" fill="#e5e9e4"/>
+<circle cx="915" cy="257" r="5" fill="#e5e9e4"/>
+<circle cx="765" cy="202" r="5" fill="#e5e9e4"/>
+<circle cx="765" cy="313" r="5" fill="#e5e9e4"/>
+<path d="M140 120H940" fill="none" stroke="#59635e" stroke-width="1.5"/>
+<text x="20" y="125" fill="#263438" font-family="Arial,sans-serif" font-size="18" text-anchor="start">E · hoch</text>
+<path d="M140 175H940" fill="none" stroke="#59635e" stroke-width="1.62"/>
+<text x="20" y="180" fill="#263438" font-family="Arial,sans-serif" font-size="18" text-anchor="start">B</text>
+<path d="M140 230H940" fill="none" stroke="#59635e" stroke-width="1.74"/>
+<text x="20" y="235" fill="#263438" font-family="Arial,sans-serif" font-size="18" text-anchor="start">G</text>
+<path d="M140 285H940" fill="none" stroke="#59635e" stroke-width="1.8599999999999999"/>
+<text x="20" y="290" fill="#263438" font-family="Arial,sans-serif" font-size="18" text-anchor="start">D</text>
+<path d="M140 340H940" fill="none" stroke="#59635e" stroke-width="1.98"/>
+<text x="20" y="345" fill="#263438" font-family="Arial,sans-serif" font-size="18" text-anchor="start">A</text>
+<path d="M140 395H940" fill="none" stroke="#59635e" stroke-width="2.1"/>
+<text x="20" y="400" fill="#263438" font-family="Arial,sans-serif" font-size="18" text-anchor="start">E · tief</text>
+<circle cx="315" cy="340" r="18" fill="hsl(0 78% 55%)" stroke="#263438" stroke-width="1.2"/>
+<text x="315" y="345" fill="#fff" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">C</text>
+<circle cx="365" cy="340" r="18" fill="hsl(30 78% 55%)" stroke="#263438" stroke-width="1.2"/>
+<text x="365" y="338" fill="#263438" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">C#</text>
+<text x="365" y="352" fill="#263438" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">Db</text>
+<circle cx="415" cy="340" r="18" fill="hsl(60 78% 55%)" stroke="#263438" stroke-width="1.2"/>
+<text x="415" y="345" fill="#263438" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">D</text>
+<path d="M315 367V381H365V367" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="340.0" y="403" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">+ 1 Halbton</text>
+<path d="M365 367V381H415V367" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="390.0" y="403" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">− 1 Halbton</text>
+</svg>

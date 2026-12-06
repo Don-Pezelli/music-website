@@ -1,3 +1,9 @@
+## 2026-12-06
+- Gitarre 03: Hohe e-Saite in der Saitengrafik und im Begleittext kleingeschrieben.
+- Gitarre: Kursdateien und Kopfnummern an die Kursreihenfolge angepasst und interne Links aktualisiert.
+- Gitarre 03: Oktavgrafik um e8 ergänzt und C-Bezugspunkte im 8. Bund markiert.
+- Gitarre 03: Durchscrollbaren Kurs mit aktuellem Inhaltsverzeichnis, sieben Grafiken und Aufgaben zu Saitennamen, Tonschritten, Vorzeichen und Notensuche ergänzt.
+
 ## 2026-12-05
 - Gitarre: „Griffweg zeigen“ scrollt sanft zur Positionsgrafik.
 - Gitarre: Schalter für F und B ergänzt das B im 4. Bund der G-Saite.
