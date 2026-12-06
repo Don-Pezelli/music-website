@@ -1,4 +1,10 @@
 ## 2026-12-06
+- Gitarre 03: Typische Bundzahlen unter der Oktavgrafik ergänzt.
+- Gitarre 03: Wiederholung der Oktavmuster ab der tiefen E-Leersaite bis zum 24. Bund illustriert.
+- Gitarre 03: Klaviergrafik zu Vorzeichen zur Überarbeitung markiert.
+- Gitarre 03: In der Klaviergrafik zu Vorzeichen Halbtonzacken auf die Tasten gesetzt und die Ganztonklammer darunter platziert.
+- Gitarre 03: C-Dur-Töne und alle Tonschritte in der Griffbrettgrafik ergänzt.
+- Gitarre 03: Alle fünf Ganztonschritte in der Klaviergrafik markiert.
 - Gitarre 03: Hohe e-Saite in der Saitengrafik und im Begleittext kleingeschrieben.
 - Gitarre: Kursdateien und Kopfnummern an die Kursreihenfolge angepasst und interne Links aktualisiert.
 - Gitarre 03: Oktavgrafik um e8 ergänzt und C-Bezugspunkte im 8. Bund markiert.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="688" height="248" viewBox="0 0 688 248" role="img" aria-labelledby="title desc">
 <title id="title">Halb- und Ganztonschritte auf dem Klavier</title>
-<desc id="desc">Von C nach D liegt eine schwarze Taste dazwischen. E und F sowie B und C liegen direkt nebeneinander.</desc>
+<desc id="desc">C–D, D–E, F–G, G–A und A–B sind Ganztonschritte. E und F sowie B und C liegen direkt nebeneinander.</desc>
 <rect width="688" height="248" fill="#fff"/>
 <text x="24" y="34" fill="#263438" font-family="Arial,sans-serif" font-size="22" text-anchor="start">Halb- und Ganztonschritte auf dem Klavier</text>
 <rect x="24" y="56" width="80" height="130" fill="#fff" stroke="#263438" stroke-width="2"/>
@@ -30,4 +30,12 @@
 <text x="264" y="230" fill="#a13922" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">Halbton</text>
 <path d="M544 195L584 209 624 195" fill="none" stroke="#c44929" stroke-width="3"/>
 <text x="584" y="230" fill="#a13922" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">Halbton</text>
+<path d="M144 195V205H224V195" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="184" y="230" fill="#a13922" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">Ganzton</text>
+<path d="M304 195V205H384V195" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="344" y="230" fill="#a13922" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">Ganzton</text>
+<path d="M384 195V205H464V195" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="424" y="230" fill="#a13922" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">Ganzton</text>
+<path d="M464 195V205H544V195" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="504" y="230" fill="#a13922" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">Ganzton</text>
 </svg>

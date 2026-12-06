@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
 <title id="title">Halb- und Ganztonschritte auf der A-Saite</title>
-<desc id="desc">C in Bund 3 bis D in Bund 5 ist ein Ganzton. E in Bund 7 bis F in Bund 8 und B in Bund 14 bis C in Bund 15 sind Halbtöne.</desc>
+<desc id="desc">C-Dur auf der A-Saite in den Bünden 3, 5, 7, 8, 10, 12, 14 und 15. Alle fünf Ganztöne und beide Halbtöne sind eingezeichnet.</desc>
 <rect width="1000" height="460" fill="#fff"/>
 <text x="30" y="37" fill="#263438" font-family="Arial,sans-serif" font-size="23" text-anchor="start">Halb- und Ganztonschritte auf der A-Saite</text>
 <text x="165" y="91" fill="#59635e" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">0</text>
@@ -63,14 +63,26 @@
 <text x="515" y="345" fill="#263438" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">E</text>
 <circle cx="565" cy="340" r="18" fill="#007f61" stroke="#263438" stroke-width="1.2"/>
 <text x="565" y="345" fill="#fff" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">F</text>
+<circle cx="665" cy="340" r="18" fill="hsl(210 78% 55%)" stroke="#263438" stroke-width="1.2"/>
+<text x="665" y="345" fill="#fff" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">G</text>
+<circle cx="765" cy="340" r="18" fill="hsl(270 78% 55%)" stroke="#263438" stroke-width="1.2"/>
+<text x="765" y="345" fill="#fff" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">A</text>
 <circle cx="865" cy="340" r="18" fill="hsl(330 78% 55%)" stroke="#263438" stroke-width="1.2"/>
 <text x="865" y="345" fill="#263438" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">B</text>
 <circle cx="915" cy="340" r="18" fill="hsl(0 78% 55%)" stroke="#263438" stroke-width="1.2"/>
 <text x="915" y="345" fill="#fff" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">C</text>
-<path d="M315 367V381H415V367" fill="none" stroke="#c44929" stroke-width="3"/>
-<text x="365.0" y="403" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Ganzton</text>
-<path d="M515 367V381H565V367" fill="none" stroke="#c44929" stroke-width="3"/>
-<text x="540.0" y="403" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Halbton</text>
-<path d="M865 367V381H915V367" fill="none" stroke="#c44929" stroke-width="3"/>
-<text x="890.0" y="403" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Halbton</text>
+<path d="M315 415V425H415V415" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="365" y="451" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Ganzton</text>
+<path d="M415 415V425H515V415" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="465" y="451" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Ganzton</text>
+<path d="M515 415L540 431 565 415" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="540" y="451" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Halbton</text>
+<path d="M565 415V425H665V415" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="615" y="451" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Ganzton</text>
+<path d="M665 415V425H765V415" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="715" y="451" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Ganzton</text>
+<path d="M765 415V425H865V415" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="815" y="451" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Ganzton</text>
+<path d="M865 415L890 431 915 415" fill="none" stroke="#c44929" stroke-width="3"/>
+<text x="890" y="451" fill="#a13922" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Halbton</text>
 </svg>
