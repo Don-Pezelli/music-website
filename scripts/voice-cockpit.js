@@ -43,6 +43,44 @@ function modeledVoiceVolume(impulse, closure) {
   return Math.round(impulse * 4 * closed * (1 - closed));
 }
 
+const closureDemo = document.querySelector('[data-closure-demo]');
+if (closureDemo) {
+  const diagram = closureDemo.closest('.voice-lesson-card');
+  const impulseDemo = diagram.querySelector('[data-closure-demo-impulse]');
+  const wave = diagram.querySelector('[data-closure-wave]');
+  const airflow = [...diagram.querySelectorAll('[data-closure-air]')];
+  const coordinate = /-?\d+(?:\.\d+)?/g;
+  const folds = [...diagram.querySelectorAll('[data-closure-closed-path]')].map(path => ({
+    path,
+    open: path.getAttribute('d'),
+    closed: path.dataset.closureClosedPath.match(coordinate).map(Number)
+  }));
+  const updateClosureDemo = () => {
+    const closure = closureDemo.valueAsNumber;
+    const impulse = impulseDemo.valueAsNumber;
+    const gain = modeledVoiceVolume(impulse, closure) / 100;
+    wave.setAttribute('transform', `translate(0 147) scale(1 ${gain}) translate(0 -147)`);
+    wave.style.opacity = gain;
+    const opening = 1 - closure / 100;
+    airflow.forEach(arrow => {
+      const threshold = Number(arrow.dataset.closureAir);
+      arrow.style.opacity = impulse / 100 * Math.min(1, Math.max(0, (opening - threshold) / 0.18));
+    });
+    folds.forEach(({ path, open, closed }) => {
+      let index = 0;
+      const shape = open.replace(coordinate, value => {
+        const start = Number(value);
+        return (start + (closed[index++] - start) * closure / 100).toFixed(2);
+      });
+      path.setAttribute('d', shape);
+    });
+    closureDemo.setAttribute('aria-valuetext', `${closure} % Stimmlippenschluss`);
+  };
+  closureDemo.addEventListener('input', updateClosureDemo);
+  impulseDemo.addEventListener('input', updateClosureDemo);
+  updateClosureDemo();
+}
+
 document.querySelectorAll('.cockpit-vocal-folds').forEach(graphic => {
   const dial = graphic.closest('[data-cockpit-dial]');
   const input = dial.querySelector('input');

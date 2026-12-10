@@ -1,4 +1,56 @@
+## 2026-12-10
+- Gesang Einführung: Stimmlippengrafik und Regler in einem gemeinsamen Panel eingefasst.
+- Gesang Einführung: Regler im Stimmlippenschluss-Schaubild kompakter gestaltet.
+- Gesang Einführung: Ausatemimpuls-Regler und Skalenbeschriftung in Übung 8 ergänzt.
+- Gesang Einführung: Bildunterschrift zur Klangwelle in Übung 8 entfernt.
+- Gesang Einführung: Schriftzug unter der Klangwelle in Übung 8 entfernt.
+- Gesang Einführung: Info-Schalter für Anatomiebeschriftungen und Erklärungen im Stimmlippenschluss-Schaubild ergänzt.
+- Gesang Einführung: Klangwelle und Luftpfeile reagieren in Übung 8 auf den Stimmlippenschluss.
+- Gesang Einführung: Stimmlippenansicht in Übung 8 an die Reglerbewegung gekoppelt und Skalenbeschriftung entfernt.
+- Gesang Einführung: Stimmlippenschluss-Regler aus dem Mischpult mit der Klangwelle von Übung 8 verbunden.
+- Gesang Einführung: Stimmlippenansicht aus Übung 2 in die Klanggrafik von Übung 8 übernommen.
+- Gesang Einführung: Klangwelle in Übung 8 um einen blauen Luftpfeil ergänzt.
+- Gesang Einführung: Schaubild in Übung 8 auf klaren Stimmklang fokussiert und Stimmlippen darunter platziert.
+- Gesang Einführung: Stimmlippenschluss, Luftstrom und Klang in Übung 8 grafisch verglichen.
+- Gesang Einführung: Übungen zur Druckabstimmung und zu Lip Rolls getauscht und neu nummeriert.
+- Gesang Einführung: SOVT-Grundübungen in die Stimmbox verschoben, Druckabstimmung und Vokaltransfer ergänzt und Warm-ups auf einen Ton ausgerichtet.
+- Gesang Fortführung: SOVT-Druckvergleich auf den anatomischen Seitenschnitt aus der Einführung umgestellt.
+- Gesang: SOVT-Erklärung standardmäßig geöffnet und direkt aus der Einführung verlinkt.
+- Gesang Fortführung: Strohhalmvariante zur Dreitonfolge mit SOVT-Vertiefung, Schaubildern und Fachquellen ergänzt.
+- Gesang Einführung: Überschrift der Strohhalm-Alternative in Bernstein hervorgehoben.
+- Gesang Einführung: Mmm → A vor den Vokalwechsel gesetzt und die Reihenfolge im vollen Warm-up angepasst.
+- Gesang: Strohhalmphonation als Alternative zum Lippentriller erklärt und in beiden Warm-ups sowie der Fortführung verlinkt.
+
+## 2026-12-09
+- Gesang Einführung: Textumbruch im Lippentriller-Panel korrigiert.
+- Gesang Einführung: Übungen beider Warm-ups mit den passenden Anleitungen im Kurs verlinkt.
+
+## 2026-12-08
+- Gesang Fortführung: „Klang und Stimmsitz“ um Gaumenkontrolle, Nasalisierung aller Vokale und fünf Summübergänge ergänzt.
+- Gesang Fortführung: Übung zum weichen Gaumen samt beschrifteter Grafik in Kapitel 01 übernommen.
+- Gesang Einführung: Button zur Fortführung am Kursende ergänzt.
+- Gesang Einführung: Lernziele im Buch der Fähigkeiten geprüft, Lippentriller-Ziel ergänzt und Formulierungen präzisiert.
+- Gesang Einführung: Lippen-Triller im kompakten Warm-up um Haltedauer, Stimmlippenschluss und Übungslinks ergänzt.
+- Gesang Fortführung: Abstand zwischen Aktivmarkierung und Text im Inhaltsverzeichnis korrigiert.
+- Gesang Fortführung: Abschluss mit Rückblick und Buch der Fähigkeiten sowie eine Anatomie-Galerie ergänzt.
+- Gesang Fortführung: Glückwunschkarten mit Siegel und einheitlichem Layout korrigiert.
+- Gesang Fortführung: Gestaltung der Übungspanels an den Einführungskurs angeglichen.
+- Gesang Fortführung: Kurseinführung und eine Wiederholung zum weichen Gaumen im Stimmsitzkapitel ergänzt.
+- Gesang Fortführung: Kapitel „Register vergleichen“ umbenannt.
+- Gesang Fortführung: Kopfstimmtraining als Unterlektion in Kapitel 04 integriert und Registervergleich neu nummeriert.
+- Gesang Fortführung: Kapitel 04 in „Kopfstimme“ umbenannt.
+- Gesang Fortführung: Kapitel 02 in „Bruststimme bewegen“ umbenannt.
+- Gesang Fortführung: Intonation hinter die Bruststimmübungen verschoben und mit bestehenden Hör- und Nachsingübungen verlinkt.
+- Gesang Fortführung: Registerlektionen zu eigenen Kapiteln gemacht und das Inhaltsverzeichnis angepasst.
+- Gesang: Fortführung auf getrennte Registerkontrolle ausgerichtet, Vocal Fry in den bestehenden Mischstimmenkurs verschoben und Curriculum aktualisiert.
+- Gesang Fortführung: Bruststimm-Tonhöhenarbeit mit Grafiken, neun Übungen, transponierbaren Referenztönen und Lernzielen ergänzt.
+
+## 2026-12-07
+- Gesang: Sichere Kopfstimme als Voraussetzung für Mischstimme im Curriculum festgehalten.
+
 ## 2026-12-06
+- Gesang: Lernziele für Registerübergang und wiederholbar singbaren Tonumfang im Curriculum präzisiert.
+- Gesang: Ausklappbare Curriculum-Übersicht mit Inhaltsabgleich und Verweisen auf Kursstände ergänzt.
 - Gitarre 03: Typische Bundzahlen unter der Oktavgrafik ergänzt.
 - Gitarre 03: Wiederholung der Oktavmuster ab der tiefen E-Leersaite bis zum 24. Bund illustriert.
 - Gitarre 03: Klaviergrafik zu Vorzeichen zur Überarbeitung markiert.

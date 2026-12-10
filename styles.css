@@ -2172,6 +2172,8 @@ html.image-viewer-open{overflow:hidden}
 }
 .course-lesson-topics[hidden] { display: none; }
 .lesson-nav .course-lesson-topics > a { font-size: .82em; }
+#fortfuehrung-kursmenue a { padding-inline-start: 10px; }
+#fortfuehrung-kursmenue a[aria-current="location"] span { transform: none; }
 .voice-intro-content :is(h3, h4, .posture-step-copy > strong)[id] { scroll-margin-top: 40px; }
 .music-history-topic { scroll-margin-top: 28px; }
 @media (max-width: 680px) {
@@ -2756,6 +2758,16 @@ html.image-viewer-open{overflow:hidden}
 .mock-content .voice-lesson-card > :first-child { margin-top: 0; }
 .mock-content .voice-lesson-card > :last-child { margin-bottom: 0; }
 .mock-content .vocal-fold-exercise-intro { margin-top: 24px; }
+.mock-content #maske-strohhalmphonation > h5 {
+  margin: 24px 0 12px;
+  padding: 10px 12px;
+  border-inline-start: 4px solid #a46c27;
+  border-radius: 6px;
+  background: #f8ead2;
+  color: #624014;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
 .voice-lesson-card .muscle-explanation + .muscle-explanation {
   border-top: 1px solid #ebdfdd;
   padding-block-start: 12px;
@@ -5132,3 +5144,195 @@ html.image-viewer-open{overflow:hidden}
 
 .plain-fretboard-toggle { margin-block: 4px; }
 [data-plain-fretboard="true"] > svg > :not(.fretboard-fingering-route) { filter: grayscale(1); }
+
+/* Gesangscurriculum in der Kursübersicht */
+.singing-curriculum {
+  margin-block: 24px 8px;
+  border-top: 1px solid var(--line);
+}
+
+.singing-curriculum > summary {
+  width: fit-content;
+  padding: 12px 0;
+  color: var(--branch-color);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.singing-curriculum-content {
+  padding: 8px clamp(12px, 3vw, 28px) 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.singing-curriculum-content a {
+  color: var(--branch-color);
+  text-decoration: underline;
+}
+
+.curriculum-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.curriculum-status {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.curriculum-status.is-covered { background: #e0f0df; color: #235333; }
+.curriculum-status.is-partial { background: #fff0c2; color: #654700; }
+.curriculum-status.is-missing { background: #fbe0dc; color: #882e29; }
+.curriculum-status.is-open { background: #eaecef; color: #444b53; }
+
+.curriculum-area {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.curriculum-area h5 {
+  display: inline-block;
+  margin: 0 10px 6px 0;
+  font-size: 1rem;
+}
+
+.curriculum-area dl {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 6px 0 0;
+}
+
+.curriculum-area dt { font-weight: 650; }
+.curriculum-area dd { margin: 0; }
+
+@media (max-width: 560px) {
+  .curriculum-area dl { grid-template-columns: minmax(0, 1fr); }
+  .curriculum-area dd + dt { margin-top: 6px; }
+}
+
+.voice-pitch-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+}
+
+.voice-pitch-figures figure,
+.voice-pitch-reference {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.voice-pitch-figures svg,
+.voice-pitch-reference svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.voice-pitch-figures figcaption { font-size: .9rem; }
+.voice-pitch-axis { fill: none; stroke: #8d9996; }
+.voice-pitch-label, .voice-pitch-note, .voice-pitch-degree { fill: #283439; font-size: 15px; }
+.voice-pitch-line { fill: none; stroke: #8c4961; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.voice-pitch-marker { fill: #287950; stroke: #fff; stroke-width: 1.5; }
+
+.voice-pitch-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.voice-pitch-controls select {
+  margin-inline-start: 4px;
+  padding: 5px;
+  color: inherit;
+  font: inherit;
+}
+
+.voice-pitch-controls button:disabled { opacity: .5; }
+.voice-pitch-troubleshooting dt { font-weight: 700; }
+.voice-pitch-troubleshooting dd { margin: 0 0 10px; }
+
+.voice-pitch-figures figure > img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.sovt-details > summary {
+  color: #233e66;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.voice-pitch-figures.sovt-figure {
+  display: block;
+  max-width: 560px;
+  margin: 14px auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sovt-details[open] .sovt-folds { animation: sovt-pulse 3s ease-in-out infinite; }
+  .sovt-details[open] .sovt-flow { animation: sovt-pulse 3s .45s ease-in-out infinite; }
+  .sovt-details[open] .sovt-return { animation: sovt-pulse 3s .9s ease-in-out infinite; }
+
+  @keyframes sovt-pulse {
+    0%, 45%, 100% { opacity: .48; }
+    18% { opacity: 1; }
+  }
+}
+
+.voice-closure-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 10px;
+  max-width: 360px;
+  margin: 14px auto 0;
+}
+
+.voice-closure-controls .cockpit-dial { padding: 8px; }
+.voice-closure-controls .cockpit-knob { width: min(100%, 48px); }
+
+.voice-closure-figure {
+  position: relative;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid #d6c6bd;
+  border-radius: 12px;
+  background: #f5eeea;
+}
+
+.voice-closure-info > summary {
+  position: absolute;
+  inset: 12px auto auto 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  list-style: none;
+  border: 1px solid #287da1;
+  border-radius: 50%;
+  background: #e4eff5;
+  color: #233e66;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.voice-closure-info > summary::-webkit-details-marker { display: none; }
+.voice-closure-info[open] > summary { background: #233e66; color: #fff; }
+.voice-closure-info > ul { margin-block: 8px 12px; }
+.voice-closure-callouts { display: none; }
+.voice-closure-figure:has(.voice-closure-info[open]) .voice-closure-callouts { display: inline; }
