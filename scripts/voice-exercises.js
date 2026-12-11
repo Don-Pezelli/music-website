@@ -2,6 +2,60 @@ function formatVoiceTime(seconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+const exerciseFlip = document.querySelector('[data-voice-exercise-flip]');
+if (exerciseFlip) {
+  const button = exerciseFlip.querySelector('.voice-exercise-flip-button');
+  const front = exerciseFlip.querySelector('[data-voice-exercise-front]');
+  const back = document.getElementById(button.getAttribute('aria-controls'));
+  const lipRollHeading = exerciseFlip.querySelector('h4');
+  const lipRollTitle = lipRollHeading.textContent.trim();
+  lipRollHeading.dataset.warmupExerciseTitle = lipRollTitle;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let animation;
+
+  const showFace = (showAlternative) => {
+    lipRollHeading.textContent = showAlternative ? 'Übung 8 · Strohhalmphonation' : lipRollTitle;
+    front.hidden = showAlternative;
+    back.hidden = !showAlternative;
+    button.textContent = showAlternative ? 'Zurück zu Lip Rolls' : 'Alternative';
+    button.setAttribute('aria-expanded', String(showAlternative));
+  };
+
+  const showLinkedFace = () => {
+    const target = location.hash.slice(1);
+    if (target !== back.id && target !== lipRollHeading.id) return;
+    animation?.cancel();
+    animation = undefined;
+    showFace(target === back.id);
+    requestAnimationFrame(() => document.getElementById(target).scrollIntoView());
+  };
+
+  button.hidden = false;
+  showFace(false);
+  showLinkedFace();
+  window.addEventListener('hashchange', showLinkedFace);
+
+  button.addEventListener('click', () => {
+    if (animation) return;
+    const showAlternative = back.hidden;
+    if (!showAlternative && location.hash === '#' + back.id) {
+      history.replaceState(history.state, '', '#' + lipRollHeading.id);
+    }
+    if (motion.matches || !exerciseFlip.animate) {
+      showFace(showAlternative);
+      return;
+    }
+    const direction = showAlternative ? 1 : -1;
+    const rotation = (degrees) => ({ transform: `perspective(1200px) rotateY(${degrees}deg)` });
+    animation = exerciseFlip.animate([rotation(0), rotation(90 * direction)], { duration: 180, easing: 'ease-in' });
+    animation.onfinish = () => {
+      showFace(showAlternative);
+      animation = exerciseFlip.animate([rotation(-90 * direction), rotation(0)], { duration: 230, easing: 'ease-out' });
+      animation.onfinish = () => { animation = undefined; };
+    };
+  });
+}
+
 const warmupCheck = document.querySelector('[data-warmup-checklist]');
 if (warmupCheck) {
   const checklist = warmupCheck.querySelector('.warmup-checklist');
@@ -61,7 +115,7 @@ if (warmupCheck) {
     group.append(legend);
     const exerciseSelector = isPosture ? '#haltung-ausrichten > h3' : ':scope > .voice-lesson-card > :is(h4, h5):first-child';
     department.querySelectorAll(exerciseSelector).forEach(heading => {
-      const name = isPosture ? 'Haltung ausrichten' : heading.textContent.trim();
+      const name = isPosture ? 'Haltung ausrichten' : (heading.dataset.warmupExerciseTitle || heading.textContent.trim());
       if (!isPosture && !name.startsWith('Übung ')) return;
       const row = document.createElement('div');
       const link = document.createElement('a');

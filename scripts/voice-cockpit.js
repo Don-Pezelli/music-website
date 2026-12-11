@@ -78,6 +78,10 @@ if (closureDemo) {
   };
   closureDemo.addEventListener('input', updateClosureDemo);
   impulseDemo.addEventListener('input', updateClosureDemo);
+  const info = diagram.querySelector('.voice-closure-info');
+  info.addEventListener('toggle', () => {
+    if (!info.open) diagram.querySelectorAll('.voice-closure-tip:popover-open').forEach(tip => tip.hidePopover());
+  });
   updateClosureDemo();
 }
 

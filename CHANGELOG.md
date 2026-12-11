@@ -1,4 +1,50 @@
+## 2026-12-11
+- Gesang Einführung: Überschreibende Abstände bei der bündigen Ausrichtung der Druckgrafiken korrigiert.
+- Gesang Einführung: Säulenpanel mit „Druck“ beschriftet.
+- Gesang Einführung: Unterkanten von Säulendiagramm und Kopfgrafik bündig ausgerichtet.
+- Gesang Einführung: SOVT-Säulendiagramm in ein eigenes Panel eingefasst.
+- Gesang Einführung: Begleittext unter dem SOVT-Säulendiagramm entfernt.
+- Gesang Einführung: Säulendiagramm verkleinert und unter die SOVT-Stichpunkte gesetzt.
+- Gesang Einführung: Stichpunkte zu Pumpe, Stimmbox und Maske direkt über die Lippentriller-Anleitung gesetzt.
+- Gesang Einführung: Schematisches Säulendiagramm zum Druckgefälle beim Lippentriller ergänzt.
+- Gesang Einführung: Kopf im Lippentriller-Schaubild verkleinert und Hinweislinien angepasst.
+- Gesang Einführung: Durchgang zum Nasenraum in der Lippentriller-Grafik am weichen Gaumen geschlossen.
+- Gesang Einführung: Zusammenspiel der drei Abteilungen beim Lippentriller in Stichpunkte gefasst.
+- Gesang Einführung: Einblendbare Druckbeschriftungen mit deckenden Textflächen lesbarer gemacht.
+- Gesang Einführung: Druckerklärung zum Lippentriller in drei Stichpunkte gekürzt.
+- Gesang Einführung: Druckgrafik zum Lippentriller um einblendbare Beschriftungen ergänzt.
+- Gesang Einführung: SOVT-Absatz auf der Vorderseite von Übung 8 auf den Lippentriller fokussiert.
+- Gesang Einführung: Titel von Übung 8 wechselt mit der Strohhalm-Alternative.
+- Gesang Einführung: Strohhalm-Alternative in Übung 8 als umdrehbare Kartenrückseite gestaltet.
+- Gesang Einführung: Mundlippen in der SOVT-Druckgrafik mit einem schmalen Spalt dargestellt.
+- Gesang Einführung: Ursprüngliches Blau unter den Stimmlippen im SOVT-Druckbild wiederhergestellt.
+- Gesang Einführung: Mundraum in der kopierten Druckgrafik hellblau markiert.
+- Gesang Einführung: Mundlippen in der kopierten Druckgrafik geschlossen dargestellt.
+- Gesang Einführung: Beschriftung „Stimmlippen geschlossen“ aus der kopierten Druckgrafik entfernt.
+- Gesang Einführung: Druckgrafik rechts neben die SOVT-Erklärung gesetzt.
+- Gesang Einführung: Druckgrafik aus Übung 4 als Vergleich in die Lippentrillerübung kopiert.
+- Gesang Einführung: Übung zum Halten von Vokalen ans Ende der Stimmbox-Lektion verschoben und neu nummeriert.
+
 ## 2026-12-10
+- Gesang Einführung: Info-Linien durch animiert erscheinende blaue i-Knöpfe ersetzt.
+- Gesang Einführung: Startpunkte der Info-Linien präzisiert und Ausatemimpuls-Linie innerhalb der Panelecke verankert.
+- Gesang Einführung: Info-Linien an Ausatemimpuls und Stimmlippenschluss neu ausgerichtet.
+- Gesang Einführung: Info-Linie an den Luftpfeilen weiter nach rechts gerückt.
+- Gesang Einführung: Info-Linie oben rechts am Ausatemimpuls-Regler platziert.
+- Gesang Einführung: Info-Linie für Klangwelle und Luftstrom nach unten ausgerichtet.
+- Gesang Einführung: Drei anatomische Hinweise in einem Info-Punkt an der Stimmlippengrafik gebündelt.
+- Gesang Einführung: Info-Punkte von Übung 8 auf die Linien und Animationen des Sänger-Mischpults umgestellt.
+- Gesang Einführung: Animierte blaue Verbindungslinien für die Info-Punkte in Übung 8 ergänzt.
+- Gesang Einführung: Reglerbeschriftungen in Übung 8 etwas verkleinert.
+- Gesang Einführung: Reglerfeld in zwei gleich hohe Abschnitte aufgeteilt.
+- Gesang Einführung: Haupt-Info-Knopf oben rechts in die Fläche der Stimmlippengrafik gesetzt.
+- Gesang Einführung: Reglerfeld und Stimmlippengrafik auf dieselbe Panelhöhe gebracht.
+- Gesang Einführung: Regler und Stimmlippengrafik als einheitliches Bedienpanel gestaltet.
+- Gesang Einführung: Kompakte Drehregler übereinander links neben der Stimmlippengrafik angeordnet.
+- Gesang Einführung: Stimmlippengrafik am rechten Innenrand des Panels ausgerichtet.
+- Gesang Einführung: Skalenbeschriftungen unter den Reglern in Übung 8 schwarz gesetzt.
+- Gesang Einführung: Info-Punkte für Luftstrom und Klangwelle zusammengeführt.
+- Gesang Einführung: Einzelne Info-Punkte an Grafik und Reglern in Übung 8 ergänzt.
 - Gesang Einführung: Stimmlippengrafik und Regler in einem gemeinsamen Panel eingefasst.
 - Gesang Einführung: Regler im Stimmlippenschluss-Schaubild kompakter gestaltet.
 - Gesang Einführung: Ausatemimpuls-Regler und Skalenbeschriftung in Übung 8 ergänzt.

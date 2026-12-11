@@ -3676,11 +3676,38 @@ html.image-viewer-open{overflow:hidden}
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.voice-sovt-pressure-comparison > div {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.voice-sovt-pressure-comparison > .voice-subglottal-anatomy {
+  align-self: end;
+  margin-block-end: 0;
+}
+
+.voice-sovt-pressure-comparison > div > .voice-sovt-pressure-graph {
+  padding: clamp(8px, 2vw, 14px);
+  border: 1px solid #c8d6e0;
+  border-radius: 10px;
+  background: #f5f9fc;
+  width: 100%;
+  max-width: 350px;
+  margin: auto 0 0;
+  box-sizing: border-box;
+}
+@media (max-width: 680px) {
+  .voice-sovt-pressure-comparison { grid-template-columns: minmax(0, 1fr); }
+}
 .voice-subglottal-anatomy {
   width: min(100%, 440px);
   margin: 14px auto;
 }
 .voice-subglottal-anatomy svg { display: block; width: 100%; height: auto; }
+.voice-sovt-pressure-comparison > figure { position: relative; }
+.voice-sovt-pressure-labels { display: none; }
+.voice-sovt-pressure-comparison figure:has(details[open]) .voice-sovt-pressure-labels { display: inline; }
 .voice-subglottal-anatomy--wide {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -5297,27 +5324,62 @@ html.image-viewer-open{overflow:hidden}
 }
 
 .voice-closure-controls {
+  grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
-  gap: 10px;
-  max-width: 360px;
-  margin: 14px auto 0;
+  grid-template-rows: repeat(2, 1fr);
+  align-self: stretch;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #b7aca0;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #f8f2e9, #ded3c6);
+  box-shadow: inset 0 1px 0 #fff;
 }
 
-.voice-closure-controls .cockpit-dial { padding: 8px; }
-.voice-closure-controls .cockpit-knob { width: min(100%, 48px); }
+.voice-closure-controls > .voice-closure-control {
+  display: grid;
+  align-content: center;
+}
 
-.voice-closure-figure {
+.voice-closure-control + .voice-closure-control {
+  border-top: 1px solid #bfb3a6;
+}
+
+.voice-closure-controls .cockpit-dial {
+  grid-template-rows: auto auto auto;
+  gap: 7px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #392f2a;
+}
+
+.voice-closure-controls .cockpit-knob { width: min(100%, 38px); }
+.voice-closure-controls .cockpit-dial > span:first-child { font-size: .64rem; }
+.voice-closure-controls .cockpit-scale {
+  color: #000;
+  font-size: .53rem;
+}
+
+.voice-pitch-figures.voice-closure-figure {
   position: relative;
-  padding: clamp(14px, 3vw, 22px);
-  border: 1px solid #d6c6bd;
-  border-radius: 12px;
-  background: #f5eeea;
+  display: grid;
+  grid-template-columns: clamp(94px, 28%, 138px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(6px, 2vw, 12px);
+  padding: clamp(8px, 2.4vw, 16px);
+  border: 1px solid #b5a79a;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #e9e1d7, #cec2b4);
+  box-shadow: inset 0 1px 0 #fff9, 0 4px 10px #48382a14;
 }
+
+.voice-closure-info { position: absolute; inset: 0 0 auto auto; }
 
 .voice-closure-info > summary {
   position: absolute;
-  inset: 12px auto auto 12px;
+  inset: 10px 10px auto auto;
   display: grid;
   place-items: center;
   width: 30px;
@@ -5333,6 +5395,96 @@ html.image-viewer-open{overflow:hidden}
 
 .voice-closure-info > summary::-webkit-details-marker { display: none; }
 .voice-closure-info[open] > summary { background: #233e66; color: #fff; }
-.voice-closure-info > ul { margin-block: 8px 12px; }
 .voice-closure-callouts { display: none; }
 .voice-closure-figure:has(.voice-closure-info[open]) .voice-closure-callouts { display: inline; }
+
+.voice-closure-art,
+.voice-closure-control { position: relative; }
+.voice-closure-art {
+  grid-area: 1 / 2;
+  min-width: 0;
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  border: 1px solid #b7aca0;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #fffdfa, #f4ede7);
+  box-shadow: inset 0 1px 5px #48382a19;
+}
+
+.voice-closure-figure .voice-closure-point { display: none; }
+.voice-closure-info > summary { z-index: 2; }
+.voice-closure-figure:has(.voice-closure-info[open]) .voice-closure-point { display: block; }
+
+.voice-closure-art > .voice-closure-point {
+  inset: auto;
+  transform: translate(-50%, -50%);
+}
+.voice-closure-art > .voice-closure-point--wave { top: 22%; left: 88%; }
+.voice-closure-art > .voice-closure-point--folds {
+  top: 46%;
+  left: 75%;
+  --cockpit-info-delay: 160ms;
+}
+.voice-closure-control .voice-closure-point {
+  inset: 3px 0 auto auto;
+  --cockpit-info-delay: 200ms;
+}
+.voice-closure-control .voice-closure-point:has(> button[popovertarget="closure-tip-schluss"]) {
+  inset: auto auto -8px calc(50% - 13px);
+}
+.voice-closure-point button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #287da1;
+  border-radius: 50%;
+  background: #e4eff5;
+  color: #233e66;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.voice-closure-point button::before,
+.voice-closure-point button::after { display: none; }
+.voice-closure-point button:hover { color: #233e66; background: #d3effa; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cockpit-info-point.voice-closure-point:not([hidden])::before {
+    top: 50%;
+    right: 50%;
+  }
+
+  .voice-closure-figure:has(.voice-closure-info[open]) .voice-closure-point button {
+    animation: cockpit-info-dot .36s calc(var(--cockpit-info-delay, 0ms) + .16s) ease-out both;
+  }
+}
+
+.voice-closure-tip {
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid #287da1;
+  border-radius: 10px;
+  background: #fffaf8;
+  color: #263438;
+  box-shadow: 0 8px 26px rgb(34 61 45 / 22%);
+}
+.voice-closure-tip > button { float: right; margin-inline-start: 10px; cursor: pointer; }
+.voice-closure-tip > p { margin-bottom: 0; }
+
+.voice-exercise-flip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 12px;
+}
+
+.voice-exercise-flip > h4 { margin: 0; }
+.voice-exercise-flip > :is([data-voice-exercise-front], section) { grid-column: 1 / -1; }
+.voice-exercise-flip > [hidden] { display: none; }
+
+.voice-exercise-flip .voice-exercise-flip-button {
+  padding: 6px 10px;
+  min-height: 34px;
+  font-size: .78rem;
+}
+
+.mock-content .voice-exercise-flip #maske-strohhalmphonation > h5 { margin-top: 0; }

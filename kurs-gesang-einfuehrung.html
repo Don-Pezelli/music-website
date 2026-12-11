@@ -2140,24 +2140,7 @@
               </div>
             </div>
             <div class="voice-lesson-card">
-              <h4 id="stimmbox-stabiler-stimmlippenschluss">Übung 7 · Vokale mit stabilem Stimmlippenschluss halten</h4>
-              <dl class="exercise-guide">
-                <dt>Wofür?</dt>
-                <dd>Einen passenden Stimmlippenschluss beim Halten eines Tons finden.</dd>
-                <dt>Ziel</dt>
-                <dd>Jeden Vokal klar einsetzen, gleichmäßig halten und durch Entspannung sauber beenden.</dd>
-              </dl>
-              <div class="exercise-steps">
-                <strong>So geht’s</strong>
-                <ol>
-                  <li>Wähle einen bequemen Ton und eine mittlere Lautstärke.</li>
-                  <li>Singe A, E, I, O und U jeweils einmal. Setze jeden Vokal klar ein und halte den Ton einige Sekunden gleichmäßig.</li>
-                  <li>Lass am Ende die Spannung los, sodass der Ton sauber endet.</li>
-                </ol>
-              </div>
-            </div>
-            <div class="voice-lesson-card">
-              <h4 id="stimmbox-sovt-abstimmen">Übung 8 · Atemdruck und Stimmlippenschluss abstimmen</h4>
+              <h4 id="stimmbox-sovt-abstimmen">Übung 7 · Atemdruck und Stimmlippenschluss abstimmen</h4>
               <dl class="exercise-guide">
                 <dt>Wofür?</dt><dd>Spüren, wie Ausatemimpuls und Stimmlippenschluss zusammenwirken.</dd>
                 <dt>Ziel</dt><dd>Auf einem Ton eine Einstellung finden, die leicht und gleichmäßig klingt.</dd>
@@ -2165,6 +2148,10 @@
               <p>Der Ausatemimpuls hilft, die Stimmlippen in Schwingung zu versetzen. Wie dicht sie sich annähern, beeinflusst, wie viel Luft dabei entweicht. Kleine Änderungen an beiden können den Ton leichter oder anstrengender machen.</p>
               <p>Bei ähnlichem Ausatemimpuls kann der Ton mit etwas dichterem Schluss klarer und kräftiger wirken.</p>
               <figure class="voice-pitch-figures sovt-figure voice-closure-figure">
+                <div class="voice-closure-art">
+                  <details class="voice-closure-info">
+                    <summary aria-label="Info-Punkte zur Grafik ein- oder ausblenden">i</summary>
+                  </details>
                   <svg viewBox="0 0 290 206" role="img" aria-label="Etwas dichterer Stimmlippenschluss: Die Draufsicht reagiert auf den Stimmlippenschluss-Regler. Blaue Pfeile zeigen Luftstrom. Die rote Welle zeigt den Stimmklang.">
                     <g transform="translate(0 -116)">
                     <g fill="none" stroke="#287da1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
@@ -2206,30 +2193,60 @@
                       </g>
                     </svg>
                   </svg>
-                  <details class="voice-closure-info">
-                    <summary aria-label="Grafik erklären">i</summary>
-                    <ul>
-                      <li><strong>Stimmlippen und Stimmritze</strong> · Die hellen Stimmlippen begrenzen die Stimmritze. Mit dem Regler veränderst du die Größe dieser Öffnung.</li>
-                      <li><strong>Taschenfalten</strong> · Sie liegen oberhalb der Stimmlippen.</li>
-                      <li><strong>Ausatemimpuls</strong> · Steuert, wie stark die Luft im Modell angetrieben wird. Ohne Impuls bleiben Pfeile und Klangwelle aus.</li>
-                      <li><strong>Blaue Pfeile</strong> · Je weiter sich die Stimmritze öffnet, desto mehr Luft kann im Modell entweichen.</li>
-                      <li><strong>Rote Welle</strong> · Sie zeigt den Stimmklang. Bei weiter Öffnung wird er schwächer. Bei vollständigem Verschluss verstummen Klang und Luftstrom.</li>
-                    </ul>
-                  </details>
+                  <span class="cockpit-info-point voice-closure-point voice-closure-point--wave">
+                    <button type="button" popovertarget="closure-tip-klang" aria-label="Info zu Luftstrom und Stimmklang">i</button>
+                  </span>
+                  <span class="cockpit-info-point voice-closure-point voice-closure-point--folds">
+                    <button type="button" popovertarget="closure-tip-stimmlippen" aria-label="Info zu Stimmlippen, Stimmritze und Taschenfalten">i</button>
+                  </span>
+                </div>
                 <div class="voice-closure-controls">
-                  <label class="cockpit-dial" data-cockpit-dial>
+                  <div class="voice-closure-control">
+                    <span class="cockpit-info-point voice-closure-point">
+                      <button type="button" popovertarget="closure-tip-impuls" aria-label="Info zu Ausatemimpuls">i</button>
+                    </span>
+                    <label class="cockpit-dial" data-cockpit-dial>
                     <span>Ausatemimpuls</span>
                     <span class="cockpit-knob" aria-hidden="true"></span>
                     <input type="range" min="0" max="100" value="50" data-closure-demo-impulse>
                     <span class="cockpit-volume-ramp" data-volume-ramp aria-hidden="true"></span>
                     <span class="cockpit-scale" aria-hidden="true"><span>Kein Impuls</span><span>Stärker</span></span>
-                  </label>
-                  <label class="cockpit-dial" data-cockpit-dial>
+                    </label>
+                  </div>
+                  <div class="voice-closure-control">
+                    <span class="cockpit-info-point voice-closure-point">
+                      <button type="button" popovertarget="closure-tip-schluss" aria-label="Info zu Stimmlippenschluss">i</button>
+                    </span>
+                    <label class="cockpit-dial" data-cockpit-dial>
                     <span>Stimmlippenschluss</span>
                     <span class="cockpit-knob" aria-hidden="true"></span>
                     <input type="range" min="0" max="100" value="50" data-closure-demo>
                     <span class="cockpit-scale" aria-hidden="true"><span>Offen</span><span>Geschlossen</span></span>
-                  </label>
+                    </label>
+                  </div>
+                </div>
+                <div class="voice-closure-tip" id="closure-tip-klang" popover>
+                  <button type="button" popovertarget="closure-tip-klang" popovertargetaction="hide" aria-label="Erklärung schließen">×</button>
+                  <strong>Luftstrom und Stimmklang</strong>
+                  <p><strong>Blaue Pfeile</strong> · Je weiter sich die Stimmritze öffnet, desto mehr Luft kann im Modell entweichen.</p>
+                  <p><strong>Rote Welle</strong> · Sie zeigt den Stimmklang. Bei weiter Öffnung wird er schwächer. Bei vollständigem Verschluss verstummen Klang und Luftstrom.</p>
+                </div>
+                <div class="voice-closure-tip" id="closure-tip-stimmlippen" popover>
+                  <button type="button" popovertarget="closure-tip-stimmlippen" popovertargetaction="hide" aria-label="Erklärung schließen">×</button>
+                  <strong>Stimmlippen von oben</strong>
+                  <p><strong>Stimmlippen</strong> · Die hellen Falten können schwingen und so Stimmklang erzeugen.</p>
+                  <p><strong>Stimmritze</strong> · Die Öffnung zwischen den Stimmlippen. Der Regler verändert ihre Größe.</p>
+                  <p><strong>Taschenfalten</strong> · Sie liegen oberhalb der Stimmlippen.</p>
+                </div>
+                <div class="voice-closure-tip" id="closure-tip-impuls" popover>
+                  <button type="button" popovertarget="closure-tip-impuls" popovertargetaction="hide" aria-label="Erklärung schließen">×</button>
+                  <strong>Ausatemimpuls</strong>
+                  <p>Steuert, wie stark die Luft im Modell angetrieben wird. Ohne Impuls bleiben Pfeile und Klangwelle aus.</p>
+                </div>
+                <div class="voice-closure-tip" id="closure-tip-schluss" popover>
+                  <button type="button" popovertarget="closure-tip-schluss" popovertargetaction="hide" aria-label="Erklärung schließen">×</button>
+                  <strong>Stimmlippenschluss</strong>
+                  <p>Der Regler verändert den Abstand zwischen den Stimmlippen und damit die Größe der Stimmritze.</p>
                 </div>
               </figure>
               <div class="exercise-steps">
@@ -2243,27 +2260,118 @@
               </div>
               <p><strong>Worauf du achten solltest.</strong> Wenn viel Luft entweicht, beginne kürzer und etwas klarer. Wird der Ton eng oder laut, löse und setze leichter neu an. Bleib bei kleinen Änderungen, die sich bequem anfühlen.</p>
             </div>
-            <div class="voice-lesson-card">
-              <h4 id="maske-lip-rolls">Übung 9 · Lip Rolls kennenlernen</h4>
-              <dl class="exercise-guide">
-                <dt>Wofür?</dt>
-                <dd>Pumpe und Stimmbox aufeinander abstimmen und auf einem bequemen Bruststimmton gleichmäßig tönen.</dd>
-                <dt>Ziel</dt>
-                <dd>Einen einzelnen Bruststimmton im Lippentriller oder durch einen Strohhalm bequem und stabil halten.</dd>
-              </dl>
-              <p>Lippentriller und Strohhalmphonation sind zwei gleichwertige SOVT-Übungen (<em>Semi-Occluded Vocal Tract</em>). Der Luftweg ist am Ausgang teilweise verengt. Dadurch steigt der mittlere Druck oberhalb der Stimmlippen. Bleibt der Druck darunter gleich, sinkt die Druckdifferenz über der Stimmritze. Auch die schnellen akustischen Druckschwankungen im Vokaltrakt wirken auf die Stimmlippen zurück und können eine leichte Schwingung unterstützen.</p>
-              <p>Die Pumpe dosiert den Atemdruck, die Stimmbox stimmt den Stimmlippenschluss darauf ab. Die Maske formt den Vokaltrakt und verengt hier seinen Ausgang. Diese Koordinationshilfe funktioniert am besten bei einem leichten Ausatemimpuls und ohne unnötige Anpressung. Wie gut der Ton gelingt, hängt davon ab, wie du beides abstimmst.</p>
-              <p><a class="text-link" href="kurs-gesang-fortfuehrung.html#dreitonfolge-strohhalm">Druckvergleich und akustische Rückwirkung im Schaubild ↗</a></p>
-              <div class="exercise-steps">
-                <strong>So geht’s</strong>
-                <ol>
-                  <li>Lass die Lippen zunächst nur mit ausströmender Luft gleichmäßig flattern. Füge dann einen bequemen Bruststimmton auf „brrr“ hinzu.</li>
-                  <li>Lass die Lippen locker und vermeide Druck. Wenn der Triller stockt, lass dir vor dem nächsten
-                    Versuch Zeit.</li>
-                  <li>Wiederhole den Triller dreimal locker. Du kannst dieselbe Aufgabe mit der Strohhalmvariante lösen.</li>
-                </ol>
+            <div class="voice-lesson-card voice-exercise-flip" data-voice-exercise-flip>
+              <h4 id="maske-lip-rolls">Übung 8 · Lip Rolls kennenlernen</h4>
+              <button class="button secondary voice-exercise-flip-button" type="button" aria-controls="maske-strohhalmphonation" aria-expanded="false" hidden>Alternative</button>
+              <div data-voice-exercise-front>
+                <dl class="exercise-guide">
+                  <dt>Wofür?</dt>
+                  <dd>Pumpe und Stimmbox aufeinander abstimmen und auf einem bequemen Bruststimmton gleichmäßig tönen.</dd>
+                  <dt>Ziel</dt>
+                  <dd>Einen einzelnen Bruststimmton im Lippentriller oder durch einen Strohhalm bequem und stabil halten.</dd>
+                </dl>
+                <div class="voice-subglottal-hold-explanation voice-sovt-pressure-comparison">
+                  <div>
+                    <p>Der Lippentriller ist eine SOVT-Übung (<em>Semi-Occluded Vocal Tract</em>).</p>
+                    <ul>
+                      <li>Flatternde Lippen verengen den Luftausgang.</li>
+                      <li>Der Druck oberhalb der Stimmlippen steigt. Bleibt er darunter gleich, wird der Druckunterschied kleiner.</li>
+                      <li>Schnelle Druckschwankungen können die Stimmlippenschwingung unterstützen.</li>
+                    </ul>
+                    <figure class="voice-pitch-figures sovt-figure voice-sovt-pressure-graph">
+                      <figcaption><strong>Druck</strong></figcaption>
+                      <svg viewBox="0 0 420 252" role="img" aria-labelledby="liproll-pressure-title liproll-pressure-desc">
+                        <title id="liproll-pressure-title">Druckgefälle bei offenem und verengtem Luftausgang</title>
+                        <desc id="liproll-pressure-desc">Die dunkelblauen Säulen für den Druck unter den Stimmlippen sind gleich hoch. Die hellblaue Säule für den Druck oberhalb ist beim verengten Ausgang höher, bleibt aber unter der dunkelblauen Säule.</desc>
+                        <path d="M25 51V188H396" fill="none" stroke="#54615f" stroke-width="1.5"/>
+                        <path d="M209 50V188" stroke="#b7c5ce" stroke-dasharray="4 4"/>
+                        <g fill="#245ba8">
+                          <rect x="58" y="58" width="36" height="130" rx="3"/>
+                          <rect x="248" y="58" width="36" height="130" rx="3"/>
+                          <rect x="27" y="18" width="12" height="12" rx="2"/>
+                        </g>
+                        <g fill="#789ecb">
+                          <rect x="104" y="169" width="36" height="19" rx="3"/>
+                          <rect x="294" y="115" width="36" height="73" rx="3"/>
+                          <rect x="217" y="18" width="12" height="12" rx="2"/>
+                        </g>
+                        <path d="M143 58H150V169H143M333 58H340V115H333" fill="none" stroke="#465b6b" stroke-width="1.5"/>
+                        <g fill="#283439" font-family="system-ui, sans-serif" font-size="12">
+                          <text x="44" y="28">Unter den Stimmlippen</text>
+                          <text x="234" y="28">Oberhalb der Stimmlippen</text>
+                          <text x="155" y="109">Größeres<tspan x="155" dy="15">Gefälle</tspan></text>
+                          <text x="345" y="82">Kleineres<tspan x="345" dy="15">Gefälle</tspan></text>
+                          <text x="111" y="212" text-anchor="middle" font-weight="700">Offener Ausgang</text>
+                          <text x="303" y="212" text-anchor="middle" font-weight="700">Verengter Ausgang</text>
+                          <text x="303" y="231" text-anchor="middle">Flatternde Lippen oder Strohhalm</text>
+                        </g>
+                      </svg>
+                    </figure>
+                  </div>
+                  <figure class="anatomy-figure voice-subglottal-anatomy">
+                    <details class="voice-closure-info">
+                      <summary aria-label="Beschriftungen zum Lippentriller ein- oder ausblenden">i</summary>
+                    </details>
+                    <svg viewBox="0 0 378 400" role="img"
+                      aria-label="Seitenschnitt des Vokaltrakts mit leicht geöffneten Mundlippen und geschlossenen Stimmlippen. Der weiche Gaumen schließt den Durchgang zum Nasenraum. Der Mundraum ist hellblau, der Atemweg unter den Stimmlippen dunkler blau markiert.">
+                      <g transform="translate(34 40) scale(.82)">
+                        <path class="voice-subglottal-fill" d="M150 331H163Q174 331 183 324H204V389.8H150Z" />
+                        <image href="assets/gesang/vokaltrakt-tavin.svg" width="378" height="400" />
+                        <defs>
+                          <clipPath id="sovt-mundraum-druck"><path d="M0 0H378V324H183Q174 331 163 331H0Z" /></clipPath>
+                        </defs>
+                        <path fill="#789ecb" fill-opacity=".72" clip-path="url(#sovt-mundraum-druck)"
+                          d="M48 233Q54 232 58 230Q59 216 63 215Q67 215 66 229Q72 227 73 212Q85 208 92 200Q113 195 154 197Q166 197 174 209Q177 216 178 211Q178 198 171 188Q183 198 188 230Q196 259 197 301L196 389H188Q191 351 186 319Q187 291 182 294Q173 302 178 318Q182 339 184 389H161Q158 376 161 365Q166 355 160 349Q156 342 161 326Q158 318 168 303Q181 287 180 282Q177 282 170 293Q165 299 164 296Q178 278 180 257Q181 234 168 220Q156 204 141 207Q111 209 92 221Q84 226 78 227Q76 230 85 236Q96 244 85 249L79 252Q73 238 70 237L69 252Q63 236 57 237Q51 237 48 240Z" />
+                        <path d="M163 199Q172 199 177 193L181 184Q184 192 185 202Q182 207 178 207Q171 205 163 199Z" fill="#e9e9e9" stroke="#252525" stroke-width="1" stroke-linejoin="round" />
+                        <path class="voice-subglottal-closed-lips"
+                        d="M45 228Q51 233 59 228L61 240Q52 237 47 242Q44 239 47 235Q43 232 45 228Z" />
+                        <path d="M45 234Q51 233 59 234L59 236Q51 236 45 237Z" fill="#789ecb" stroke="#252525" stroke-width=".55" />
+                        <path class="voice-subglottal-lip-line" d="M163 331Q174 331 183 324" />
+                      </g>
+                      <g class="voice-sovt-pressure-labels" font-family="system-ui, sans-serif" font-size="15" font-weight="650">
+                        <g fill="#28517d">
+                          <path d="M133 207L210 161H226" fill="none" stroke="#28517d" stroke-width="1.5" />
+                          <circle cx="133" cy="207" r="3" />
+                          <rect x="226" y="126" width="151" height="75" rx="5" fill="#fffdfb" stroke="#b8cce1" />
+                          <text x="231" y="144">Druck oberhalb<tspan x="231" dy="18">der Stimmlippen</tspan><tspan x="231" dy="18" font-size="13">Im Mittel etwas niedriger</tspan><tspan x="231" dy="16" font-size="13">als darunter</tspan></text>
+                        </g>
+                        <g fill="#173c72">
+                          <path d="M176 333L220 349H227" fill="none" stroke="#173c72" stroke-width="1.5" />
+                          <circle cx="176" cy="333" r="3" />
+                          <rect x="227" y="331" width="150" height="44" rx="5" fill="#fffdfb" stroke="#b8cce1" />
+                          <text x="232" y="349">Subglottaler Druck<tspan x="232" dy="18" font-size="13">Unter den Stimmlippen</tspan></text>
+                        </g>
+                        <g fill="#654554">
+                          <path d="M74 233L24 258V274" fill="none" stroke="#654554" stroke-width="1.5" />
+                          <circle cx="74" cy="233" r="3" />
+                          <rect x="8" y="274" width="126" height="25" rx="5" fill="#fffdfb" stroke="#d7c1ca" />
+                          <text x="13" y="292">Lippen flattern</text>
+                        </g>
+                      </g>
+                    </svg>
+                    <figcaption><strong>Schematische Druckbereiche · Mundraum und unter den Stimmlippen</strong> Tavin, mit farbiger Druckmarkierung
+                      ·
+                      <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> ·
+                      <a href="https://commons.wikimedia.org/wiki/File:VocalTract.svg">Quelle ↗</a>
+                    </figcaption>
+                  </figure>
+                </div>
+                <ul>
+                  <li><strong>Pumpe</strong> · Atemdruck mit einem leichten Ausatemimpuls dosieren.</li>
+                  <li><strong>Stimmbox</strong> · Stimmlippenschluss auf den Atemdruck abstimmen, ohne zu pressen.</li>
+                  <li><strong>Maske</strong> · Den Ausgang des Vokaltrakts mit den flatternden Lippen verengen.</li>
+                </ul>
+                <div class="exercise-steps">
+                  <strong>So geht’s</strong>
+                  <ol>
+                    <li>Lass die Lippen zunächst nur mit ausströmender Luft gleichmäßig flattern. Füge dann einen bequemen Bruststimmton auf „brrr“ hinzu.</li>
+                    <li>Lass die Lippen locker und vermeide Druck. Wenn der Triller stockt, lass dir vor dem nächsten
+                      Versuch Zeit.</li>
+                    <li>Wiederhole den Triller dreimal locker. Du kannst dieselbe Aufgabe mit der Strohhalmvariante lösen.</li>
+                  </ol>
+                </div>
+                <p><strong>Worauf du achten solltest.</strong> Der Triller läuft gleichmäßig und der Ton setzt leicht ein. Stockt der Triller, löse den Kiefer, pausiere kurz und beginne erneut mit freiem Luftstrom. Der Halm eignet sich, wenn du die Lippenspannung beim Triller schwer dosieren kannst.</p>
               </div>
-              <p><strong>Worauf du achten solltest.</strong> Der Triller läuft gleichmäßig und der Ton setzt leicht ein. Stockt der Triller, löse den Kiefer, pausiere kurz und beginne erneut mit freiem Luftstrom. Der Halm eignet sich, wenn du die Lippenspannung beim Triller schwer dosieren kannst.</p>
               <section id="maske-strohhalmphonation">
                 <h5>Alternative · Durch einen Strohhalm tönen</h5>
                 <dl class="exercise-guide">
@@ -2301,7 +2409,7 @@
               </section>
             </div>
             <div class="voice-lesson-card">
-              <h4 id="stimmbox-sovt-vokal">Übung 10 · Den Ton auf einen offenen Vokal übertragen</h4>
+              <h4 id="stimmbox-sovt-vokal">Übung 9 · Den Ton auf einen offenen Vokal übertragen</h4>
               <dl class="exercise-guide">
                 <dt>Wofür?</dt><dd>Die leichte Tonerzeugung vom Lippentriller oder Strohhalm auf einen Vokal übertragen.</dd>
                 <dt>Ziel</dt><dd>Denselben Ton auf A bequem ansetzen, gleichmäßig halten und sauber lösen.</dd>
@@ -2319,7 +2427,24 @@
                   <li>Wiederhole drei Mal. Vergleiche Tonhöhe, Lautstärke und Leichtigkeit.</li>
                 </ol>
               </div>
-              <p><strong>Worauf du achten solltest.</strong> Wird das A laut, hauchig oder gepresst, geh zurück zum unterstützten Ton und versuche ein kürzeres A. Sobald der Wechsel sicher gelingt, kannst du die anderen Vokale aus <a href="#stimmbox-stabiler-stimmlippenschluss">Übung 7</a> dazunehmen.</p>
+              <p><strong>Worauf du achten solltest.</strong> Wird das A laut, hauchig oder gepresst, geh zurück zum unterstützten Ton und versuche ein kürzeres A. Sobald der Wechsel sicher gelingt, kannst du die anderen Vokale aus <a href="#stimmbox-stabiler-stimmlippenschluss">Übung 10</a> dazunehmen.</p>
+            </div>
+            <div class="voice-lesson-card">
+              <h4 id="stimmbox-stabiler-stimmlippenschluss">Übung 10 · Vokale mit stabilem Stimmlippenschluss halten</h4>
+              <dl class="exercise-guide">
+                <dt>Wofür?</dt>
+                <dd>Einen passenden Stimmlippenschluss beim Halten eines Tons finden.</dd>
+                <dt>Ziel</dt>
+                <dd>Jeden Vokal klar einsetzen, gleichmäßig halten und durch Entspannung sauber beenden.</dd>
+              </dl>
+              <div class="exercise-steps">
+                <strong>So geht’s</strong>
+                <ol>
+                  <li>Wähle einen bequemen Ton und eine mittlere Lautstärke.</li>
+                  <li>Singe A, E, I, O und U jeweils einmal. Setze jeden Vokal klar ein und halte den Ton einige Sekunden gleichmäßig.</li>
+                  <li>Lass am Ende die Spannung los, sodass der Ton sauber endet.</li>
+                </ol>
+              </div>
             </div>
             <p>Hier bleibst du auf einem Ton. Sobald er sicher gelingt, kannst du in der <a class="text-link" href="kurs-gesang-fortfuehrung.html#bruststimme-uebung-4">Fortführung mit Triller oder Halm gleiten ↗</a>.</p>
             <p class="lesson-callout"><strong>Zum Abschluss:</strong> Welche Stimmeinsätze, Vokale und Übungen kannst du
@@ -2711,7 +2836,7 @@
                     <ol>
                       <li>Trillere leise auf „brrr“ und halte einen bequemen Ton fünf Sekunden lang.</li>
                       <li>Wähle einen moderaten Stimmlippenschluss. Der Stimmton soll klar klingen, ohne hörbares Hauchen neben dem Triller.</li>
-                      <li><div>Hörst du überschüssige Luft, wiederhole <a href="#stimmbox-stabiler-stimmlippenschluss">Kapitel 2, Lektion 2, Übung 7 zum stabilen Stimmlippenschluss</a>. Stockt der Triller, geh zurück zu <a href="#maske-lip-rolls">Kapitel 2, Lektion 2, Übung 9 „Lip Rolls kennenlernen“</a>.</div></li>
+                      <li><div>Hörst du überschüssige Luft, wiederhole <a href="#stimmbox-stabiler-stimmlippenschluss">Kapitel 2, Lektion 2, Übung 10 zum stabilen Stimmlippenschluss</a>. Stockt der Triller, geh zurück zu <a href="#maske-lip-rolls">Kapitel 2, Lektion 2, Übung 8 „Lip Rolls kennenlernen“</a>.</div></li>
                     </ol>
                   </div>
                   <p><strong>Alternative mit Strohhalm</strong> · Halte denselben Ton fünf Sekunden lang. <a class="text-link" href="#maske-strohhalmphonation">Strohhalmphonation nachlesen ↑</a></p>
