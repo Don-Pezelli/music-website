@@ -1,3 +1,27 @@
+## 2026-12-15
+- Gehörbildung 1: Leise Töne und Zwischentöne sichtbar gemacht, Mikrofoneingang nach Freigabe stabilisiert und Hinweis bei fehlendem Signal ergänzt.
+
+## 2026-12-12
+- Gesang Einführung: SOVT-Erklärung direkt am Knopf positioniert.
+- Gesang Einführung: Vergleichsknopf nach der jeweils anderen Ansicht benannt.
+- Gesang Einführung: Abteilungspanel in die Drehung beim Vokalvergleich integriert und Maske-Text angepasst.
+- Gesang Einführung: Äußeren Rahmen des Lippentriller-Vergleichs entfernt.
+- Gesang Einführung: Proportionen, Innenabstände und Ausrichtung im Lippentriller-Vergleich verfeinert.
+- Gesang Einführung: Abteilungsliste und Säulenpanel gleich hoch neben der Kopfgrafik angeordnet.
+- Gesang Einführung: Abteilungsliste, Druckdiagramm und Kopfgrafik in einem gemeinsamen Rahmen verbunden.
+
+## 2026-12-11
+- Gesang Einführung: Stichpunkte zu Pumpe, Stimmbox und Maske in einem Panel zusammengefasst.
+- Gesang Einführung: Umbruch im Kopf der Lippentriller-Karte korrigiert.
+- Gesang Einführung: SOVT am Übungstitel und den kompakten Alternative-Knopf rechts ausgerichtet.
+- Gesang Einführung: SOVT als klickbare Kategorie mit kurzer Erklärung an Übung 8 ergänzt.
+- Gesang Einführung: Abteilungsnamen in der Lippentriller-Erklärung farblich markiert.
+- Gesang Einführung: Druckerklärung und Aufgaben der drei Abteilungen beim Lippentriller zusammengefasst.
+- Gesang Einführung: Vokalvergleich mit derselben Karten-Drehanimation wie die Strohhalm-Alternative versehen.
+- Gesang Einführung: Säulendiagramm und Kopfgrafik beim Vokalvergleich synchron umschaltbar gemacht.
+- Gesang Einführung: Vergleich mit einem offenen Vokal an der Lippentriller-Kopfgrafik ergänzt.
+- Gesang Einführung: Stichpunkt zu schnellen Druckschwankungen in der Lippentriller-Erklärung entfernt.
+
 ## 2026-12-11
 - Gesang Einführung: Überschreibende Abstände bei der bündigen Ausrichtung der Druckgrafiken korrigiert.
 - Gesang Einführung: Säulenpanel mit „Druck“ beschriftet.

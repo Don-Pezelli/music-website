@@ -63,6 +63,52 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
     if(context.state!=='running')throw Error('Tonausgabe pausiert. Tippe noch einmal auf die Wiedergabetaste.');
     return context;
   }
+  // Keep the input graph active without sending the microphone to the speakers.
+  const inputs = new WeakMap();
+  function connectInput(mic, button) {
+    const source = context.createMediaStreamSource(mic);
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 8192;
+    const silent = context.createGain();
+    silent.gain.value = 0;
+    source.connect(analyser);
+    analyser.connect(silent).connect(context.destination);
+    const warning = document.createElement('p');
+    warning.hidden = true;
+    warning.setAttribute('role', 'status');
+    button.closest('.intonation-panel').append(warning);
+    inputs.set(analyser, {silent, warning, track: mic.getAudioTracks()[0], lastSignal: performance.now()});
+    return {source, analyser};
+  }
+  function disconnectInput(analyser) {
+    if (!analyser) return;
+    analyser.disconnect();
+    const input = inputs.get(analyser);
+    input?.silent.disconnect();
+    input?.warning.remove();
+    inputs.delete(analyser);
+  }
+  function readPitch(analyser, options = {}) {
+    const buffer = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(buffer);
+    const input = inputs.get(analyser);
+    const now = performance.now();
+    if (buffer.some(value => Math.abs(value) > .0001)) input.lastSignal = now;
+    const paused = context.state !== 'running';
+    const missing = paused || input.track.muted || now - input.lastSignal > 2000;
+    if (missing && input.warning.hidden) {
+      input.warning.textContent = paused ? 'Audio pausiert. Schalte das Mikrofon aus und wieder ein.'
+        : 'Kein Eingangssignal von „' + (input.track.label || 'Mikrofon') + '“. Prüfe die Eingabequelle und den Mikrofonpegel im Browser und in den Systemeinstellungen.';
+    }
+    input.warning.hidden = !missing;
+    if (paused || input.track.muted) return null;
+    return pitch.detect(buffer, context.sampleRate, {minRms: .0012, ...options});
+  }
+  function intervalNote(midi) {
+    const nearest = Math.round(midi);
+    const cents = (midi - nearest) * 100;
+    return pitch.name(nearest) + (Math.abs(cents) <= 35 ? '' : cents > 0 ? ' ↑' : ' ↓');
+  }
   function playCelebrationJingle(delay=.9){
     if(!context||context.state!=='running')return;
     const notes=[523.25,659.25,783.99,1046.5],start=context.currentTime+delay,step=.085,duration=.13;
@@ -202,13 +248,12 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
     if(!intervalStream)return;
     const which=largeFirst===null?'first':'second',noteOutput=$(`large-interval-live-note-${which}`);
     if(!result){noteOutput.textContent='—';return;}
-    const midi=pitch.midi(result.hz),nearest=Math.round(midi),cents=Math.abs((midi-nearest)*100);
-    noteOutput.textContent=cents<=35?pitch.name(nearest):'—';
+    noteOutput.textContent=intervalNote(pitch.midi(result.hz));
   }
   function stopLargeIntervalMic(message='Mikrofon aus. Die Auswertung erfolgt auf deinem Gerät.'){
     if(intervalFrame)cancelAnimationFrame(intervalFrame);intervalFrame=0;
     if(intervalStream)intervalStream.getTracks().forEach(track=>track.stop());intervalStream=null;
-    if(intervalSource)intervalSource.disconnect();if(intervalAnalyser)intervalAnalyser.disconnect();intervalSource=intervalAnalyser=null;
+    if(intervalSource)intervalSource.disconnect();disconnectInput(intervalAnalyser);intervalSource=intervalAnalyser=null;
     intervalHistory=[];
     if(hasLargeInterval){const micButton=$('large-interval-mic-start'),indicator=$('large-interval-on-air');micButton.disabled=false;micButton.setAttribute('aria-pressed','false');micButton.setAttribute('aria-label','Mikrofon einschalten');micButton.title='Mikrofon einschalten';indicator.dataset.active='false';indicator.setAttribute('aria-label','Mikrofon aus');$('large-interval-capture-first').disabled=true;$('large-interval-capture-second').disabled=true;}
     intervalStatus(message);syncLargeIntervalLiveTuners();setIntervalFlowStep('large-interval-mic-start');
@@ -216,7 +261,7 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
   function listenLargeInterval(time){
     if(!intervalStream||!intervalAnalyser)return;intervalFrame=requestAnimationFrame(listenLargeInterval);if(time-intervalLastFrame<100)return;intervalLastFrame=time;
     if(context.currentTime<muteUntil){intervalHistory=[];return;}
-    const samples=new Float32Array(intervalAnalyser.fftSize);intervalAnalyser.getFloatTimeDomainData(samples);const result=pitch.detect(samples,context.sampleRate);
+    const result=readPitch(intervalAnalyser);
     if(!result){intervalHistory=[];updateLargeIntervalLiveTuner(null);return;}
     intervalHistory.push(pitch.midi(result.hz));if(intervalHistory.length>9)intervalHistory.shift();updateLargeIntervalLiveTuner(result);
   }
@@ -230,7 +275,7 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
       if(intervalStream){stopLargeIntervalMic();return;}
       if(!navigator.mediaDevices?.getUserMedia){intervalStatus('Mikrofon nicht verfügbar. Öffne die Seite über HTTPS oder localhost.');return;}
       $('large-interval-mic-start').disabled=true;intervalStatus('Bitte erlaube den Mikrofonzugriff im Browser.');
-      try{await audio();intervalStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});intervalSource=context.createMediaStreamSource(intervalStream);intervalAnalyser=context.createAnalyser();intervalAnalyser.fftSize=8192;intervalSource.connect(intervalAnalyser);intervalStream.getAudioTracks().forEach(track=>track.addEventListener('ended',()=>{if(intervalStream)stopLargeIntervalMic('Die Mikrofonverbindung wurde beendet.');}));intervalStatus('');const micButton=$('large-interval-mic-start'),indicator=$('large-interval-on-air');micButton.disabled=false;micButton.setAttribute('aria-pressed','true');micButton.setAttribute('aria-label','Mikrofon ausschalten');micButton.title='Mikrofon ausschalten';indicator.dataset.active='true';indicator.setAttribute('aria-label','Mikrofon aktiv');syncLargeIntervalLiveTuners();if(largeInterval?.heard){$('large-interval-prompt').textContent='Jetzt Ton 1 singen.';$('large-interval-capture-first').disabled=false;setIntervalFlowStep('large-interval-capture-first');}else{$('large-interval-prompt').textContent='Mikrofon aktiv. Spiele jetzt ein Intervall ab.';setIntervalFlowStep('large-interval-new');}intervalFrame=requestAnimationFrame(listenLargeInterval);}
+      try{await audio();intervalStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});await audio();({source:intervalSource,analyser:intervalAnalyser}=connectInput(intervalStream,$('large-interval-mic-start')));intervalStream.getAudioTracks().forEach(track=>track.addEventListener('ended',()=>{if(intervalStream)stopLargeIntervalMic('Die Mikrofonverbindung wurde beendet.');}));intervalStatus('');const micButton=$('large-interval-mic-start'),indicator=$('large-interval-on-air');micButton.disabled=false;micButton.setAttribute('aria-pressed','true');micButton.setAttribute('aria-label','Mikrofon ausschalten');micButton.title='Mikrofon ausschalten';indicator.dataset.active='true';indicator.setAttribute('aria-label','Mikrofon aktiv');syncLargeIntervalLiveTuners();if(largeInterval?.heard){$('large-interval-prompt').textContent='Jetzt Ton 1 singen.';$('large-interval-capture-first').disabled=false;setIntervalFlowStep('large-interval-capture-first');}else{$('large-interval-prompt').textContent='Mikrofon aktiv. Spiele jetzt ein Intervall ab.';setIntervalFlowStep('large-interval-new');}intervalFrame=requestAnimationFrame(listenLargeInterval);}
       catch(error){stopLargeIntervalMic(error.name==='NotAllowedError'?'Mikrofonzugriff nicht erlaubt. Erlaube ihn in den Website-Einstellungen.':'Das Mikrofon konnte nicht gestartet werden. Prüfe Verbindung und Mikrofon.');}
     });
     function captureLargeTone(){if(intervalHistory.length<3){$('large-interval-prompt').textContent='Ton noch nicht sicher erkannt. Singe ihn kurz und stabil, dann übernimm ihn.';return null;}const values=[...intervalHistory].sort((a,b)=>a-b),tone=values[Math.floor(values.length/2)],spread=values[values.length-1]-values[0];if(spread>1.2){$('large-interval-prompt').textContent='Dein Ton schwankt noch. Halte ihn kurz stabil und übernimm ihn erneut.';return null;}intervalHistory=[];return tone;}
@@ -302,13 +347,12 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
         if (!secondActive) noteSecond.textContent = '—';
         const activeNote = phase === 0 ? noteFirst : noteSecond;
         if (!mic || !detected) { activeNote.textContent = '—'; return; }
-        const midi = pitch.midi(detected.hz), nearest = Math.round(midi), cents = Math.abs((midi - nearest) * 100);
-        activeNote.textContent = cents <= 35 ? pitch.name(nearest) : '—';
+        activeNote.textContent = intervalNote(pitch.midi(detected.hz));
       };
       const stopMic = (message = 'Mikrofon aus.') => {
         if (micFrame) cancelAnimationFrame(micFrame); micFrame = 0;
         if (mic) mic.getTracks().forEach(track => track.stop()); mic = null;
-        if (micSource) micSource.disconnect(); if (micAnalyser) micAnalyser.disconnect(); micSource = micAnalyser = null; samples = [];
+        if (micSource) micSource.disconnect(); disconnectInput(micAnalyser); micSource = micAnalyser = null; samples = [];
         micButton.disabled = !range.value; micButton.setAttribute('aria-pressed', 'false'); micButton.setAttribute('aria-label', 'Mikrofon einschalten'); micButton.title = 'Mikrofon einschalten';
         onAir.dataset.active = 'false'; onAir.setAttribute('aria-label', 'Mikrofon aus');
         captureFirst.disabled = captureSecond.disabled = true; playButton.disabled = !range.value; noteStatus(firstTone === null ? 0 : 1); setPrompt(message); flowStep(micButton);
@@ -317,8 +361,7 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
         if (!mic || !micAnalyser) return;
         micFrame = requestAnimationFrame(listen); if (time - micLastFrame < 100) return; micLastFrame = time;
         if (context.currentTime < muteUntil) { samples = []; return; }
-        const buffer = new Float32Array(micAnalyser.fftSize); micAnalyser.getFloatTimeDomainData(buffer);
-        const detected = pitch.detect(buffer, context.sampleRate);
+        const detected = readPitch(micAnalyser);
         if (!detected) { samples = []; noteStatus(firstTone === null ? 0 : 1); return; }
         samples.push(pitch.midi(detected.hz)); if (samples.length > 9) samples.shift(); noteStatus(firstTone === null ? 0 : 1, detected);
       };
@@ -352,7 +395,8 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
         micButton.disabled = true; setPrompt('Bitte erlaube den Mikrofonzugriff im Browser.');
         try {
           await audio(); mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
-          micSource = context.createMediaStreamSource(mic); micAnalyser = context.createAnalyser(); micAnalyser.fftSize = 8192; micSource.connect(micAnalyser);
+          await audio();
+        ({source: micSource, analyser: micAnalyser} = connectInput(mic, micButton));
           mic.getAudioTracks().forEach(track => track.addEventListener('ended', () => { if (mic) stopMic('Die Mikrofonverbindung wurde beendet.'); }));
           micButton.disabled = false; micButton.setAttribute('aria-pressed', 'true'); micButton.setAttribute('aria-label', 'Mikrofon ausschalten'); micButton.title = 'Mikrofon ausschalten'; onAir.dataset.active = 'true'; onAir.setAttribute('aria-label', 'Mikrofon aktiv');
           playButton.disabled = false; setPrompt('Mikrofon aktiv. Spiele jetzt ein Intervall ab.'); flowStep(playButton); micFrame = requestAnimationFrame(listen);
@@ -641,11 +685,8 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
       if (time - micLastFrame < 100) return;
       micLastFrame = time;
       if (context.currentTime < muteUntil) { samples = []; if (melodyRecording) melodyFrames.push(null); return; }
-      const buffer = new Float32Array(micAnalyser.fftSize);
-      micAnalyser.getFloatTimeDomainData(buffer);
       const [melodyLow, melodyHigh] = ranges[melodyRangeSelect.value] || [60, 72];
-      const detected = pitch.detect(buffer, context.sampleRate, {
-        minRms: .0012,
+      const detected = readPitch(micAnalyser, {
         minFrequency: pitch.frequency(melodyLow - 1),
         maxFrequency: pitch.frequency(melodyHigh + 1)
       });
@@ -683,7 +724,8 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
           prompt('Mikrofon ist an. Spiele jetzt die Folge ab.');
           panel.dataset.melodyFlowStep = 'play'; panel._setMelodyFlowStep(playButton);
         }
-        micSource = context.createMediaStreamSource(mic); micAnalyser = context.createAnalyser(); micAnalyser.fftSize = 8192; micSource.connect(micAnalyser);
+        await audio();
+        ({source: micSource, analyser: micAnalyser} = connectInput(mic, $panel('[data-sequence-mic-start]')));
         mic.getAudioTracks().forEach(track => track.addEventListener('ended', () => stopMic('Mikrofonverbindung beendet.')));
         micStatus('');
         const micStopButton = $panel('[data-sequence-mic-stop]');
@@ -732,7 +774,7 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
       if (melodyRecording) finishMelodyRecording();
       if (micFrame) cancelAnimationFrame(micFrame); micFrame = 0;
       if (mic) mic.getTracks().forEach(track => track.stop()); mic = null;
-      if (micSource) micSource.disconnect(); if (micAnalyser) micAnalyser.disconnect(); micSource = micAnalyser = null; samples = [];
+      if (micSource) micSource.disconnect(); disconnectInput(micAnalyser); micSource = micAnalyser = null; samples = [];
       if (isMelody) {
         melodyMicButton.disabled = !melodyRangeSelect.value;
         melodyMicButton.setAttribute('aria-pressed', 'false');
@@ -825,23 +867,24 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
     if(centerSequenceActive)stopCenterRepetitions('Mikrofon ausgeschaltet. Starte die Aufgabe erneut.');
     request++;pending=false;cancelAnimationFrame(frame);frame=0;
     if(stream)stream.getTracks().forEach(track=>track.stop());stream=null;
-    if(source)source.disconnect();if(analyser)analyser.disconnect();source=analyser=null;
+    if(source)source.disconnect();disconnectInput(analyser);source=analyser=null;
     history=[];heldSince=0;setCenterSaveEnabled(false);if(singleToneMicToggle)setSingleToneMicButton('off');else{$('mic-start').disabled=false;$('mic-stop').disabled=true;}if(singleToneMicToggle&&!centerTrainer){$('target-play').disabled=true;setSingleToneFlowStep('mic-start');}$('mic-status').textContent=message;
     $('detected-note').textContent='—';$('pitch-pointer').hidden=true;$('voice-detail').textContent='';status(singleToneMicToggle&&!centerTrainer?'Schalte jetzt das Mikrofon ein.':singleToneMicToggle?'':'Mikrofon ausgeschaltet.');
   }
   function listen(time){
     if(!stream || !analyser)return;frame=requestAnimationFrame(listen);if(time-lastFrame<100)return;lastFrame=time;
-    if(singleToneAdvanceReady&&!centerTrainer){status(singleToneSuccessMessage,'hit');return;}
+    const completed=singleToneAdvanceReady&&!centerTrainer;
     if(centerIntervalActive||context.currentTime<muteUntil){history=[];heldSince=0;return;}
     if(context.state!=='running'){status('Audio pausiert. Schalte das Mikrofon erneut ein.');return;}
-    const samples=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(samples);const result=pitch.detect(samples,context.sampleRate);
-    if(!result){history=[];if(heldSince&&time-singleToneLastInRange>400){heldSince=0;singleToneLastInRange=0;}centerCents=null;setCenterSaveEnabled(centerTrainer&&singleToneAttemptActive&&!singleToneHitRecorded);$('detected-note').textContent='—';$('pitch-pointer').hidden=true;status(centerTrainer?'Ton noch nicht sicher erkannt. Singe etwas kräftiger und halte einen einzelnen Ton.':'Ton noch nicht sicher erkannt.');$('voice-detail').textContent='Singe einen einzelnen, ruhigen Ton.';return;}
+    const result=readPitch(analyser);
+    if(!result){history=[];if(heldSince&&time-singleToneLastInRange>400){heldSince=0;singleToneLastInRange=0;}centerCents=null;setCenterSaveEnabled(centerTrainer&&singleToneAttemptActive&&!singleToneHitRecorded);$('detected-note').textContent='—';$('pitch-pointer').hidden=true;if(completed){status(singleToneSuccessMessage,'hit');$('voice-detail').textContent='';return;}status(centerTrainer?'Ton noch nicht sicher erkannt. Singe etwas kräftiger und halte einen einzelnen Ton.':'Ton noch nicht sicher erkannt.');$('voice-detail').textContent='Singe einen einzelnen, ruhigen Ton.';return;}
     history.push(pitch.midi(result.hz));if(history.length>5)history.shift();
-    if(history.length<3){status('Ton wird erkannt …');return;}
+    if(history.length<3){if(!completed)status('Ton wird erkannt …');return;}
     const sorted=[...history].sort((a,b)=>a-b),note=sorted[Math.floor(sorted.length/2)],cents=100*(note-target)+calibrationCents(),adjustedNote=target+cents/100;centerCents=cents;if(centerTrainer){setCenterSaveEnabled(singleToneAttemptActive&&!singleToneHitRecorded);if(centerResponseWindow)centerResponseSamples.push(note);}
     $('detected-note').textContent=pitch.name(Math.round(adjustedNote));
     $('voice-detail').textContent=`${pitch.frequency(adjustedNote).toFixed(1).replace('.',',')} Hz · ${cents>0?'+':''}${Math.round(cents)} Cent zum Zielton`;
     $('pitch-pointer').hidden=false;$('pitch-pointer').style.left=`${50+Math.max(-100,Math.min(100,cents))/2}%`;
+    if(completed){status(singleToneSuccessMessage,'hit');return;}
     if(Math.abs(cents)<=40){if(!heldSince||time-singleToneLastInRange>400)heldSince=time;singleToneLastInRange=time;if(centerTrainer){const canSave=singleToneAttemptActive&&!singleToneHitRecorded,feedback=centerTrainer.querySelector('[data-center-result]');if(canSave&&feedback.dataset.state==='incorrect'){feedback.dataset.state='ready';feedback.textContent='Der Ton ist jetzt in der Mitte. Drücke „Treffer speichern“. ';}status(canSave?'Ton in der Mitte. Drücke „Treffer speichern“.':'Im Zielbereich – halte den Ton ruhig.','hit');}else{if(time-heldSince>=2000&&singleToneAttemptActive&&!singleToneHitRecorded){singleToneHitRecorded=true;singleToneAttemptActive=false;if(window.recordSingleToneHit)window.recordSingleToneHit();singleToneNeedsAdvance=true;singleToneAdvanceReady=true;singleToneSuccessMessage=`${nextSingleToneSuccessMessage()} Höre jetzt den nächsten Zielton an.`;$('target-play').textContent='▶ Neuen Zielton abspielen';status(singleToneSuccessMessage,'hit');setSingleToneFlowStep('target-play');}else status('Im Zielbereich – halte den Ton ruhig.');}}
     else{heldSince=0;singleToneLastInRange=0;setCenterSaveEnabled(centerTrainer&&singleToneAttemptActive&&!singleToneHitRecorded);status(cents<0?'Etwas höher singen ↑':'Etwas tiefer singen ↓');}
   }
@@ -855,7 +898,10 @@ let context, stream, source, analyser, frame=0, request=0, pending=false, histor
       await audio();if(token!==request)return;
       const acquired=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
       if(token!==request || document.hidden){acquired.getTracks().forEach(t=>t.stop());return;}
-      stream=acquired;source=context.createMediaStreamSource(stream);analyser=context.createAnalyser();analyser.fftSize=8192;source.connect(analyser);
+      stream=acquired;
+      await audio();
+      if(token!==request)return;
+      ({source, analyser}=connectInput(stream,$('mic-start')));
       // Deliberately do not connect microphone audio to speakers.
       stream.getAudioTracks().forEach(track=>track.addEventListener('ended',()=>{if(stream===acquired)stopMicImpl('Die Mikrofonverbindung wurde beendet.');}));
       pending=false;if(singleToneMicToggle)setSingleToneMicButton('on');else $('mic-start').disabled=true;if(!centerTrainer){$('target-play').disabled=false;status('Höre dir jetzt den Zielton an.');setSingleToneFlowStep('target-play');}$('mic-status').textContent='';history=[];heldSince=0;frame=requestAnimationFrame(listen);

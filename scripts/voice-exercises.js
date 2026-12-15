@@ -2,16 +2,46 @@ function formatVoiceTime(seconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+const reduceVoiceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function animateVoiceFlip(panels, direction, swap, complete) {
+  const rotation = (degrees) => ({ transform: `perspective(1200px) rotateY(${degrees}deg)` });
+  const turn = (from, to, options) => panels.map(panel => panel.animate([rotation(from), rotation(to)], options));
+  let animations = turn(0, 90 * direction, { duration: 180, easing: 'ease-in' });
+
+  animations[0].onfinish = () => {
+    swap();
+    animations = turn(-90 * direction, 0, { duration: 230, easing: 'ease-out' });
+    animations[0].onfinish = complete;
+  };
+  return () => animations.forEach(animation => animation.cancel());
+}
+
 const exerciseFlip = document.querySelector('[data-voice-exercise-flip]');
 if (exerciseFlip) {
   const button = exerciseFlip.querySelector('.voice-exercise-flip-button');
+  const sovtButton = exerciseFlip.querySelector('.voice-sovt-category');
+  const sovtExplanation = exerciseFlip.querySelector('.voice-sovt-explanation');
+  const placeSovtExplanation = () => {
+    const bounds = sovtButton.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth;
+    const panelWidth = Math.min(360, viewportWidth - 24);
+    const left = Math.max(12, Math.min(bounds.left, viewportWidth - panelWidth - 12));
+    sovtExplanation.style.left = `${left + window.scrollX}px`;
+    sovtExplanation.style.top = `${bounds.bottom + window.scrollY + 8}px`;
+  };
+  sovtExplanation.addEventListener('beforetoggle', event => {
+    if (event.newState === 'open') placeSovtExplanation();
+  });
+  window.addEventListener('resize', () => {
+    if (sovtExplanation.matches(':popover-open')) placeSovtExplanation();
+  });
   const front = exerciseFlip.querySelector('[data-voice-exercise-front]');
   const back = document.getElementById(button.getAttribute('aria-controls'));
   const lipRollHeading = exerciseFlip.querySelector('h4');
   const lipRollTitle = lipRollHeading.textContent.trim();
   lipRollHeading.dataset.warmupExerciseTitle = lipRollTitle;
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let animation;
+  let cancelFlip;
 
   const showFace = (showAlternative) => {
     lipRollHeading.textContent = showAlternative ? 'Übung 8 · Strohhalmphonation' : lipRollTitle;
@@ -24,8 +54,8 @@ if (exerciseFlip) {
   const showLinkedFace = () => {
     const target = location.hash.slice(1);
     if (target !== back.id && target !== lipRollHeading.id) return;
-    animation?.cancel();
-    animation = undefined;
+    cancelFlip?.();
+    cancelFlip = undefined;
     showFace(target === back.id);
     requestAnimationFrame(() => document.getElementById(target).scrollIntoView());
   };
@@ -36,23 +66,34 @@ if (exerciseFlip) {
   window.addEventListener('hashchange', showLinkedFace);
 
   button.addEventListener('click', () => {
-    if (animation) return;
+    if (cancelFlip) return;
     const showAlternative = back.hidden;
     if (!showAlternative && location.hash === '#' + back.id) {
       history.replaceState(history.state, '', '#' + lipRollHeading.id);
     }
-    if (motion.matches || !exerciseFlip.animate) {
+    if (reduceVoiceMotion.matches || !exerciseFlip.animate) {
       showFace(showAlternative);
       return;
     }
-    const direction = showAlternative ? 1 : -1;
-    const rotation = (degrees) => ({ transform: `perspective(1200px) rotateY(${degrees}deg)` });
-    animation = exerciseFlip.animate([rotation(0), rotation(90 * direction)], { duration: 180, easing: 'ease-in' });
-    animation.onfinish = () => {
-      showFace(showAlternative);
-      animation = exerciseFlip.animate([rotation(-90 * direction), rotation(0)], { duration: 230, easing: 'ease-out' });
-      animation.onfinish = () => { animation = undefined; };
-    };
+    cancelFlip = animateVoiceFlip([exerciseFlip], showAlternative ? 1 : -1,
+      () => showFace(showAlternative), () => { cancelFlip = undefined; });
+  });
+}
+
+const vowelComparison = document.querySelector('.voice-sovt-vowel');
+if (vowelComparison) {
+  const layout = vowelComparison.closest('.voice-sovt-pressure-comparison');
+  const panels = [...layout.querySelectorAll('.voice-sovt-departments, .voice-sovt-pressure-graph, .voice-subglottal-anatomy')];
+  let turning = false;
+
+  vowelComparison.querySelector('summary').addEventListener('click', event => {
+    if (reduceVoiceMotion.matches || !panels[0].animate) return;
+    event.preventDefault();
+    if (turning) return;
+    turning = true;
+    const showVowel = !vowelComparison.open;
+    animateVoiceFlip(panels, showVowel ? 1 : -1,
+      () => { vowelComparison.open = showVowel; }, () => { turning = false; });
   });
 }
 
@@ -113,7 +154,7 @@ if (warmupCheck) {
     const departmentName = legend.textContent.trim().replace(/\.$/, '');
     const chapterLabel = `Kapitel ${chapterNumber} · ${departmentName}`;
     group.append(legend);
-    const exerciseSelector = isPosture ? '#haltung-ausrichten > h3' : ':scope > .voice-lesson-card > :is(h4, h5):first-child';
+    const exerciseSelector = isPosture ? '#haltung-ausrichten > h3' : ':scope > .voice-lesson-card > :is(h4, h5):first-child, :scope > .voice-exercise-flip .voice-exercise-flip-title > h4';
     department.querySelectorAll(exerciseSelector).forEach(heading => {
       const name = isPosture ? 'Haltung ausrichten' : (heading.dataset.warmupExerciseTitle || heading.textContent.trim());
       if (!isPosture && !name.startsWith('Übung ')) return;

@@ -3676,29 +3676,90 @@ html.image-viewer-open{overflow:hidden}
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.mock-content .voice-sovt-departments {
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid #e0d8cf;
+  border-radius: 9px;
+  background: #fffdfa;
+  list-style: none;
+  line-height: 1.5;
+}
+
+.voice-sovt-department {
+  display: inline-block;
+  padding: .08em .4em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--anatomy-color) 45%, #fff);
+  color: #24292c;
+}
+
+.voice-sovt-pressure-comparison {
+  --sovt-panel-gap: clamp(8px, 1.5vw, 12px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--sovt-panel-gap);
+}
+
 .voice-sovt-pressure-comparison > div {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
   align-self: stretch;
+  gap: var(--sovt-panel-gap);
+  overflow-wrap: normal;
 }
 
 .voice-sovt-pressure-comparison > .voice-subglottal-anatomy {
-  align-self: end;
-  margin-block-end: 0;
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: clamp(10px, 2vw, 16px);
+  border: 1px solid #e0d8cf;
+  border-radius: 9px;
+  background: #fffdfa;
+}
+
+.voice-sovt-pressure-comparison > .voice-subglottal-anatomy > svg {
+  max-width: 350px;
+  margin-inline: auto;
+}
+
+.voice-sovt-pressure-comparison > .voice-subglottal-anatomy > figcaption {
+  padding-top: 8px;
+  border-top: 1px solid #ebe4dc;
+  color: #56514d;
+  font-size: .75rem;
+  line-height: 1.45;
 }
 
 .voice-sovt-pressure-comparison > div > .voice-sovt-pressure-graph {
-  padding: clamp(8px, 2vw, 14px);
-  border: 1px solid #c8d6e0;
-  border-radius: 10px;
-  background: #f5f9fc;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 4px;
   width: 100%;
-  max-width: 350px;
-  margin: auto 0 0;
+  max-width: none;
   box-sizing: border-box;
+  margin: 0;
+  padding: clamp(10px, 2vw, 16px);
+  border: 1px solid #d5e0e8;
+  border-radius: 9px;
+  background: #f8fbfd;
 }
+
+.voice-sovt-pressure-graph > figcaption { color: #283e52; }
+.voice-sovt-pressure-graph > svg { max-width: 300px; margin-inline: auto; }
+
 @media (max-width: 680px) {
   .voice-sovt-pressure-comparison { grid-template-columns: minmax(0, 1fr); }
+  .voice-sovt-pressure-comparison > div { grid-template-rows: auto auto; }
 }
 .voice-subglottal-anatomy {
   width: min(100%, 440px);
@@ -3706,8 +3767,21 @@ html.image-viewer-open{overflow:hidden}
 }
 .voice-subglottal-anatomy svg { display: block; width: 100%; height: auto; }
 .voice-sovt-pressure-comparison > figure { position: relative; }
+.voice-sovt-vowel > summary {
+  display: inline-flex;
+  min-height: 0;
+  padding: 6px 10px;
+  font-size: .75rem;
+  cursor: pointer;
+}
+.voice-sovt-vowel > summary::-webkit-details-marker { display: none; }
+.voice-sovt-vowel[open] > summary { background: #dceaf5; color: #233e66; }
+.voice-sovt-vowel-only,
+.voice-sovt-pressure-comparison:has(.voice-sovt-vowel[open]) .voice-sovt-trill-only { display: none; }
+.voice-sovt-pressure-comparison:has(.voice-sovt-vowel[open]) .voice-sovt-vowel-only { display: inline; }
+.voice-sovt-pressure-comparison:has(.voice-sovt-vowel[open]) .voice-sovt-mouth-pressure { fill-opacity: .16; }
 .voice-sovt-pressure-labels { display: none; }
-.voice-sovt-pressure-comparison figure:has(details[open]) .voice-sovt-pressure-labels { display: inline; }
+.voice-sovt-pressure-comparison figure:has(.voice-closure-info[open]) .voice-sovt-pressure-labels { display: inline; }
 .voice-subglottal-anatomy--wide {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -5470,21 +5544,54 @@ html.image-viewer-open{overflow:hidden}
 .voice-closure-tip > button { float: right; margin-inline-start: 10px; cursor: pointer; }
 .voice-closure-tip > p { margin-bottom: 0; }
 
-.voice-exercise-flip {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
+.voice-sovt-explanation {
+  position: absolute;
+  inset: auto;
+  width: min(360px, calc(100vw - 24px));
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.voice-exercise-flip-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 8px 12px;
 }
 
-.voice-exercise-flip > h4 { margin: 0; }
-.voice-exercise-flip > :is([data-voice-exercise-front], section) { grid-column: 1 / -1; }
+.voice-exercise-flip-title {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.voice-exercise-flip-title h4 {
+  display: inline;
+  margin: 0 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.voice-sovt-category {
+  vertical-align: middle;
+  padding: 4px 8px;
+  border: 1px solid #aebfce;
+  border-radius: 6px;
+  color: #233e66;
+  background: #e4eff5;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.voice-exercise-flip [hidden].voice-exercise-flip-button,
 .voice-exercise-flip > [hidden] { display: none; }
 
 .voice-exercise-flip .voice-exercise-flip-button {
-  padding: 6px 10px;
-  min-height: 34px;
-  font-size: .78rem;
+  max-width: 13ch;
+  min-height: 0;
+  margin: 0 0 0 auto;
+  padding: 4px 8px;
+  font-size: .72rem;
+  text-align: center;
 }
 
 .mock-content .voice-exercise-flip #maske-strohhalmphonation > h5 { margin-top: 0; }
