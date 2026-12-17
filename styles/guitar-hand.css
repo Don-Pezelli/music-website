@@ -1,0 +1,50 @@
+.grip-demo{margin:22px 0 26px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.grip-demo svg{display:block;width:100%;height:auto;background:#faf9f5;font-family:Arial,sans-serif}
+.grip-controls,.grip-steps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}
+.grip-start{text-align:center;padding:0 12px 12px;font-size:15px;line-height:1.45}
+.grip-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:12px}
+.grip-title{text-align:center;font-weight:600;margin-bottom:4px}
+.grip-title span{font-size:14px;font-weight:500;color:#52605c}
+.grip-controls{padding:14px 10px}
+.grip-demo button{line-height:1.35;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin:0;padding:10px 13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px}
+.grip-demo button:hover,.grip-demo button[aria-pressed=true]{background:var(--branch-tint);border-color:var(--branch-color)}
+.grip-demo [data-play],.grip-demo [data-play]:hover,.grip-steps button[aria-current=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.grip-steps button{width:37px;padding-inline:0}
+.grip-demo [data-grip-flip]{font-size:13px;padding:8px 10px}
+
+.grip-demo:not([data-spider]) output{display:none}
+.grip-demo output{display:block;text-align:center;font-size:16px;font-weight:600;padding:0 10px 14px}
+.mock-content .grip-demo .grip-tip{margin:0 auto;padding:0 18px;max-width:68ch;font-size:14px;line-height:1.55;color:#445452}
+@media(max-width:620px){.grip-toolbar{padding:8px}.grip-toolbar button,.grip-demo [data-grip-flip]{font-size:12px;padding:9px 7px}.grip-steps{flex-basis:100%}.grip-demo output{font-size:14px}}
+
+.grip-selectors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:8px 14px 14px}
+.grip-selectors label{display:grid;gap:4px;font-size:14px;font-weight:600;min-width:0}
+.grip-selectors select{font:inherit;background:white;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;max-width:100%}
+.grip-demo[data-spider] .grip-steps button{width:53px;padding:6px 0}
+.grip-steps small{display:block;font-weight:400;font-size:12px;color:inherit}
+.grip-demo[hidden]{display:none}
+
+.grip-demo:not([data-spider]){container-type:inline-size}
+.grip-toolbar:has(.grip-direction){justify-content:flex-end}
+.grip-toolbar .grip-title{margin:0 auto 0 0;text-align:left}
+.grip-demo:not([data-spider]) button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  font:600 12px/1 Arial,sans-serif;
+  letter-spacing:normal;
+  white-space:nowrap;
+  margin:0;
+  padding:0 10px;
+  min-height:32px;
+  height:32px;
+  border-radius:6px;
+}
+.grip-demo:not([data-spider]) .grip-steps button{width:32px;padding:0}
+.grip-demo:not([data-spider]) :is(.grip-controls,.grip-steps){gap:6px}
+@container(max-width:650px){
+  .grip-toolbar .grip-title{flex-basis:100%;margin-bottom:4px}
+  .grip-toolbar:has(.grip-direction){padding:8px;justify-content:center}
+  .grip-demo:not([data-spider]) .grip-toolbar button{padding-inline:5px}
+}

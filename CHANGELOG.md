@@ -1,3 +1,80 @@
+## 2026-12-17
+- Pentatonik – Einstieg: Bedienelemente in die Griffbrettgrafiken, Notenbeispiele und alle 16 Liedansichten integriert.
+- Zweite Oktave: Die rote Kontur spart in beiden Saitenansichten die Fingerbuchstaben aus. In der Punkteansicht bleibt sie durchgehend.
+- Einheitliche Knopfhöhen, Schrift und Abstände in der Pentatonik-Handanimation.
+- Pentatonik-Handanimation: Titel oben links und kompakter Knopf „Saiten ↕“ direkt vor „Abspielen“.
+- Pentatonik: Wechselnde Textanzeige über der animierten Greifhand ausgeblendet.
+- Greifhand: Einzelschritte und direkt ausgewählte Töne erklingen beim Aufsetzen des Fingers.
+- Pentatonik – Einstieg: Grüne Übungsfelder mit integrierten Überschriften und Buchstaben für Teilaufgaben in allen drei Kapiteln vereinheitlicht.
+- Pentatonik-Handanimation: Spielrichtung umschaltbar. Abwärts bereitet der kleine Finger bei A und E den nächsten Griff vor.
+- Übung 1.1: Großbuchstaben A bis D ohne Klammer in den grünen Kreisen zentriert.
+- Die Überschrift von Übung 1.1 steht im ersten grünen Aufgabenfeld über a).
+- Kapitel 1, Übung 1.1: Vier grüne Aufgabenzettel mit Buchstaben vom linierten Erklärungspapier abgesetzt.
+- Übung 1.1 a): Mittelfinger und 8. Bund im Rot des Grundtons C hervorgehoben.
+- Übung 1.1 a): Finger, Kürzel und Bünde in vier Zeilen angeordnet.
+- Kapitel 1, Lektion 1: Vier Lernzettel zur Greifhand und zur ersten Oktave ergänzt. Die kleinen Melodien sind jetzt Übung 1.2.
+- Bildunterschrift und wechselnden Hinweis unter der Tonstufengrafik entfernt.
+- „Die zweite Oktave ergänzen“: Saitenansicht und Punkteansicht im gleichen Stil wie in Lektion 1 oben rechts ins Griffbrett integriert.
+- Die drei Prinzipien des Übens einzeln nummeriert.
+- Die „Prinzipien des Übens“ stehen vor Aufgabe b) in einem eigenen goldenen Doppelrahmen.
+- Übung 1.1 „F und B ergänzen“ in vier Lernzettel aufgeteilt und um Viertelübungen in beiden Richtungen sowie einen Merksatz ergänzt.
+- F und B wechseln jetzt gemeinsam mit ihren Fingerbuchstaben M und R die Saitenansicht.
+- In der Punkteansicht bleiben Titel und Untertitel der Griffbrettgrafiken sichtbar.
+- Übung „F und B ergänzen“: Hinweis zur Ausgangsansicht entfernt.
+- Übung „F und B ergänzen“: Alle vier Knöpfe kompakt in der Grafik angeordnet.
+- Dur-Tonleiter: Erklärung der Halbtonschritte und Klaviaturgrafik samt Bildunterschrift entfernt.
+- C-Dur: Notennamen, Stufenzahlen und Intervalle zeilenweise angeordnet.
+- Dur-Tonleiter: Wiederholung der Tonfolge in beide Richtungen und Grenzen des Hörbereichs erklärt.
+- Einführung zur Dur-Tonleiter als eigenen Überblick vom linierten Lernblatt abgesetzt.
+
+## 2026-12-16
+- Absatz zu F und B unter dem Tonleitervergleich entfernt.
+- Doppelte Aufzählung der fünf Töne vor dem Tonleitervergleich entfernt.
+- C-Dur-Pentatonik und Dur-Tonleiter in sieben Spalten verglichen und die Lücken über F und B markiert.
+- Pentatonik – Einstieg: C-Dur in zwei Oktaven und Tonstufen über den Notennamen dargestellt. Den freiwilligen Theoriehinweis an den Lektionsanfang verschoben und die Grafikknöpfe für kleine Displays verkleinert.
+- Tonstufengrafik: Kompakte Knöpfe neben dem Titel ohne zusätzliche Zeile.
+- Pentatonik – Einstieg: Alle drei Ansichtsoptionen oben rechts in der Tonstufengrafik gebündelt.
+- Pentatonik – Einstieg: Saitenumschalter oben rechts in der ersten Griffmustergrafik platziert.
+- Pentatonik – Einstieg: In der Oktavgrafik unter der Handanimation sitzt der Punkteknopf oben rechts. Die Saitenansicht folgt dem Kurs.
+- Pentatonik – Einstieg: Zusammengehörige Erklärtexte als linierte Lernabschnitte gestaltet.
+- Pentatonik – Einstieg: Tonstufen und Intervalle zeilenweise angeordnet.
+- Pentatonik – Einstieg: Ohne gespeicherte Auswahl steht die tiefe E-Saite oben.
+- Pentatonik – Einstieg: Schlusspunkt bei „Dein erstes Griffmuster der Dur-Pentatonik“ entfernt.
+- Pentatonik – Einstieg: Grundlagenkurs als Voraussetzung an den Anfang der Einführung gestellt und den Absatz zur Fingerspinne entfernt.
+- Pentatonik – Einstieg: Hinweise zum Startton, zur Ausgangsposition und zum Saitenwechsel aus der Handgrafik entfernt.
+- Mechanische Grundlagen – Die Spinne: Animierte Greifhand für alle sieben Übungen mit Ton, Einzelschritten und wählbarer Saite oder Saitenpaar.
+- Greifhand: Bundnummern und ihre Hintergründe weiter verkleinert.
+- Pentatonik – Einstieg: Bundangaben verkleinert und die Steuerung und Spielhinweise über der Greifhand angeordnet.
+- Pentatonik – Einstieg: Alle 37 Umschalter steuern gemeinsam die Saitenansicht. Der Browser speichert die Auswahl für diesen Kurs.
+- Pentatonik – Einstieg: Über der Greifhand die Bünde 7–10 und den Startton C im 8. Bund angegeben.
+- Pentatonik – Einstieg: Vor dem ersten Ton ruhen alle vier Finger ohne Griffmarkierung auf der tiefen E-Saite.
+- Pentatonik – Einstieg: Während D und G erklingen, bereitet der Zeigefinger im 7. Bund den nächsten Saitenwechsel vor.
+- Pentatonik – Einstieg: Handrücken in der Animation weiter aus dem Bild gerückt und alle Fingerspitzen beim Saitenwechsel gemeinsam über ihren Bünden ausgerichtet.
+- Pentatonik – Einstieg: Auswahl „Nur kleiner Finger“ aus der Greifhand-Animation entfernt.
+- Pentatonik – Einstieg: Saitenansicht auch bei der animierten Greifhand und allen 16 Liedtabulaturen umschaltbar gemacht.
+- Pentatonik – Einstieg: Animierte Greifhand mit Gitarrenklang, Einzelschritten und einer Übung für den kleinen Finger im 10. Bund ergänzt.
+- Pentatonik – Einstieg: Erklärung zum Melodiefingersatz in Lektion 1 gekürzt.
+- Pentatonik – Einstieg: Übungshinweis zum Wiederfinden des Grundtons C aus der ersten Lektion entfernt.
+- Gitarrenkurse nach sichtbarer Kursnummer und Titel benannt, interne Links aktualisiert und die Lektionsübersicht für Kurs 04 berichtigt.
+- Pentatonik – Einstieg: Hinweis auf die fünf Positionen aus der ersten Lektion entfernt.
+- Pentatonik – Einstieg: In Texten und Grafiken die Anordnung der Töne einheitlich als Griffmuster bezeichnet.
+- Noten auf dem Griffbrett finden: In Kapitel 1, Lektion 2 den Grundton von C-Dur mit einer kurzen Geschichte und einer Singübung erklärt.
+- Pentatonik – Einstieg: In beiden Saitenansichten der ersten Grafik bleiben die Grundtöne rot, alle anderen Griffpunkte sind schwarz.
+- Pentatonik – Einstieg: „Nur schwarze Punkte“ für die erste Griffmuster-Grafik deaktiviert.
+- Pentatonik – Einstieg: Das Griffmuster der C-Dur-Pentatonik steht in Lektion 1 direkt nach dem ersten Satz, zunächst ohne Fingersatz und mit umkehrbarer Saitenansicht.
+- Pentatonik – Einstieg: Kapitelanfänge visuell hervorgehoben und Kapitel 1 in „Die Dur-Pentatonik“ umbenannt. In der Gehörbildung den fehlerhaften Sprunglink zum Hörtraining entfernt und doppelte Anker der weiteren Empfehlungen korrigiert.
+- Musikwebsite lokal unter „Website“, „Kursmaterialien“ und „Archiv“ zusammengeführt. Quellpfade der Rhythmus-Unterlagen aktualisiert.
+- Pentatonik – Einstieg: Einführung in vier Stichpunkte gegliedert, Lernziele verlinkt und Textlinks im Kurs farbig unterstrichen.
+- Pentatonik – Einstieg: Alle 16 Lieder öffnen sich standardmäßig ohne Tabulatur.
+- Pentatonik – Einstieg: Notenbilder passen sich dem verfügbaren Bildschirmplatz an. Die Tabulatur lässt sich pro Lied ausblenden.
+- Pentatonik – Einstieg: Tonstufenzahlen näher an die Notenlinien gerückt und den Abstand an hohe Noten angepasst.
+- Pentatonik – Einstieg: Bei allen 16 Liedern lassen sich die Tonstufen 1 bis 8 über den Noten einblenden.
+- Pentatonik – Einstieg: Alle 16 Lieder in Kapitel 2 mit vollständiger Strophenmelodie, ausgeschriebenen Wiederholungen und zeilenübergreifender Wiedergabe ergänzt.
+- Pentatonik – Einstieg: Alle 16 Melodieanfänge lassen sich mit Gitarrenklang und mitlaufender Markierung abspielen und stoppen.
+- Pentatonik – Einstieg: Alle 16 Liedtitel in Kapitel 2 zeigen beim Aufklappen den Melodieanfang mit Noten und Gitarrentabulatur.
+- Pentatonik – Einstieg: Melodie- und Harmoniefingersatz erklärt, zehn Kinderlieder und sechs Weihnachtslieder mit Melodieanfängen ergänzt und die Grundtonliste vor die Powerchordübungen in Kapitel 3 verschoben.
+- Gitarre 1: Prinzipien und mechanische Grundlagen in sieben Kapiteln zusammengeführt, Folgekurse neu nummeriert und alte Kurslinks weitergeleitet.
+
 ## 2026-12-15
 - Gehörbildung 1: Leise Töne und Zwischentöne sichtbar gemacht, Mikrofoneingang nach Freigabe stabilisiert und Hinweis bei fehlendem Signal ergänzt.
 

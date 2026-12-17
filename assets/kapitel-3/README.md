@@ -1,6 +1,6 @@
 # Kapitel 3 — Pausen
 
-Source: `Main/Deutsch/Kapitel 3/Rhythmus Kurs 1 Kapitel 3.pdf`, 22 pages.
+Source: `../../../Kursmaterialien/Rhythmus Kurs 1/Main/Deutsch/Kapitel 3/Rhythmus Kurs 1 Kapitel 3.pdf`, 22 pages.
 
 All five lessons, reading exercises, listening tasks, available solutions, final assignments and chapter goals are now part of `../../grundlagen.html` under Kapitel 03. The three course chapters are available on that single scrollable page.
 

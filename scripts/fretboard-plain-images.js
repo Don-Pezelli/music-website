@@ -19,10 +19,11 @@
         svg.querySelectorAll('text').forEach(text => {
           const x = Number(text.getAttribute('x'));
           const y = Number(text.getAttribute('y'));
-          if (y < 80 || (x >= 140 && y >= 104 && y <= 429 && !/Position/.test(text.textContent))) {
+          if (x >= 140 && y >= 104 && y <= 429 && !/Position/.test(text.textContent)) {
             text.remove();
           }
         });
+        svg.querySelector('[mask="url(#finger-clearance)"]')?.removeAttribute('mask');
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
       }).catch(error => {
         sources.delete(source);
@@ -34,6 +35,7 @@
   }
 
   document.querySelectorAll('.mock-content img[src^="assets/gitarre/"]').forEach(image => {
+    if (image.hasAttribute('data-no-plain-toggle')) return;
     const file = image.getAttribute('src').split('/').pop();
     if (!/^(?:pentatonik-|[acg]-dur-tonleiter-|powerchords?-)/.test(file) || /-score(?:[.-])/.test(file)) return;
 
@@ -50,7 +52,13 @@
     button.className = 'button plain-fretboard-toggle';
     button.textContent = 'Nur schwarze Punkte';
     button.setAttribute('aria-pressed', 'false');
-    figure.before(button);
+    const controls = figure.querySelector('.degree-controls');
+    if (controls) {
+      button.title = 'Zwischen schwarzen Punkten und farbigen Beschriftungen wechseln';
+      controls.append(button);
+    }
+    else if (figure.hasAttribute('data-inline-points')) figure.prepend(button);
+    else figure.before(button);
 
     let revision = 0;
     async function update() {

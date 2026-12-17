@@ -1,6 +1,6 @@
 # Kapitel 1 — Das Zeitgefühl
 
-Source: `Main/Deutsch/Kapitel 1/Rhythmus Kurs 1 Kapitel 1 - Das Zeitgefühl.pdf`, seven pages.
+Source: `../../../Kursmaterialien/Rhythmus Kurs 1/Main/Deutsch/Kapitel 1/Rhythmus Kurs 1 Kapitel 1 - Das Zeitgefühl.pdf`, seven pages.
 
 All prose, five exercises, fifteen learning goals, audible/silent patterns, and the conclusion are now part of `../../grundlagen.html` under Kapitel 01. Spelling and punctuation are lightly corrected. Repeated patterns in exercises 4 and 5 retain all five pairs of measures. Counts are accessible HTML/CSS; there are no rasterized text or notation diagrams.
 

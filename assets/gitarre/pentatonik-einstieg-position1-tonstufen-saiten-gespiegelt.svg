@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
 <style>:root{--pitch-0:hsl(0 78% 55%);--pitch-1:hsl(30 78% 55%);--pitch-2:hsl(60 78% 55%);--pitch-3:hsl(90 78% 55%);--pitch-4:hsl(120 78% 55%);--pitch-5:hsl(165 100% 25%);--pitch-6:hsl(180 78% 55%);--pitch-7:hsl(210 78% 55%);--pitch-8:hsl(240 78% 55%);--pitch-9:hsl(270 78% 55%);--pitch-10:hsl(300 78% 55%);--pitch-11:hsl(330 78% 55%);}</style>
-<title id="title">C-Dur-Pentatonik, Dur-Position 1, Griffweg 1 über eine Oktave auf dem ganzen Griffbrett</title>
+<title id="title">C-Dur-Pentatonik, Dur-Position 1, Griffmuster über eine Oktave auf dem ganzen Griffbrett</title>
 <desc id="desc">Das gesamte sechssaitige Griffbrett von Bund 0 bis 15. Die C-Dur-Pentatonik wird mit Tonstufen statt Notennamen gezeigt: 1, 2, 3, 5 und 6. Die Oktave bleibt 1.</desc>
 <rect width="1000" height="460" fill="#fff"/>
 <text x="30" y="35" fill="#202e31" font-family="Arial,sans-serif" font-size="22" font-weight="700">C-Dur-Pentatonik · Dur-Position 1 · Tonstufen</text>

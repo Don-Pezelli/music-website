@@ -334,44 +334,39 @@
   {
     "id": "gitarre-1",
     "branch": "gitarre",
-    "title": "Gitarre 1 · Prinzipien",
-    "description": "Spannung, Druck, Haltung, Greifen und Anschlagen. Koordination, Gedächtnis und eine klare Organisation des Übens.",
-    "url": "kurs-gitarre-1.html",
+    "title": "Gitarre 1 · Prinzipien und mechanische Grundlagen",
+    "description": "Du lernst, mit wenig Druck klare Töne zu spielen. Zuerst bewegst du jeden Finger einzeln, dann verbindest du Greifen und Anschlagen in der Fingerspinne.",
+    "url": "kurs-gitarre-01-prinzipien-und-mechanische-grundlagen.html",
     "status": "draft",
     "suggested_foundations": [],
     "modules": [
       [
         "Haltung und Bewegung",
-        "Beobachte deine Spielhaltung sowie Bewegungen von Händen und Armen."
+        "Beobachte beim Spielen, wo sich deine Schultern, Arme und Hände anspannen."
       ],
       [
-        "Greifen und Druck",
-        "Finde für einzelne Töne einen klaren Kontakt zur Saite und zum Bund."
+        "Prinzipien des Greifens",
+        "Finde die Position am Bundstäbchen, an der der Ton mit wenig Druck klar klingt."
       ],
       [
-        "Anschlag und Koordination",
-        "Verbinde beide Hände in einfachen, gleichmäßigen Bewegungsfolgen."
+        "Die Greifhand",
+        "Spiele nacheinander mit allen vier Fingern der Greifhand."
+      ],
+      [
+        "Die Anschlaghand",
+        "Triff eine ausgewählte Saite und wechsle gleichmäßig zur nächsten."
+      ],
+      [
+        "Koordination beider Hände",
+        "Verbinde Greifen und Anschlagen und spiele die Fingerspinne über mehrere Saiten."
       ],
       [
         "Üben und Erinnern",
-        "Teile Aufgaben in kleine Schritte, wiederhole gezielt und organisiere dein Üben."
-      ]
-    ]
-  },
-  {
-    "id": "gitarre-2",
-    "branch": "gitarre",
-    "title": "Gitarre 2 · Mechanische Grundlagen",
-    "description": "Spielprinzipien anwenden, Fingerkoordination entwickeln und die Spinne langsam aufbauen.",
-    "url": "kurs-gitarre-2.html",
-    "status": "ready",
-    "suggested_foundations": [
-      "gitarre-1"
-    ],
-    "modules": [
+        "Zerlege schwierige Übergänge und füge sie wieder in die Folge ein."
+      ],
       [
-        "Prinzipien und Spinne",
-        "Grundprinzipien des Greifens anwenden, Finger einzeln bewegen und das feste Finger-pro-Bund-Muster über die Saiten führen."
+        "Lernzielkontrolle",
+        "Prüfe Klang, Gleichmäßigkeit und Kraftaufwand an einer kurzen Tonfolge."
       ]
     ]
   },
@@ -380,10 +375,10 @@
     "branch": "gitarre",
     "title": "Gitarre 3 · Akkorde",
     "description": "Offene Dur- und Mollakkorde kennenlernen, ein Lied damit begleiten und die Formen später mit dem Zeigefinger verschieben.",
-    "url": "kurs-gitarre-4.html",
+    "url": "kurs-gitarre-03-akkorde.html",
     "status": "draft",
     "suggested_foundations": [
-      "gitarre-2",
+      "gitarre-1",
       "harmonie-1"
     ],
     "modules": [
@@ -404,12 +399,12 @@
   {
     "id": "gitarre-4",
     "branch": "gitarre",
-    "title": "Gitarre 4 · Die Pentatonik-Positionen",
+    "title": "Gitarre 6 · Die Pentatonik-Positionen",
     "description": "Die fünf Positionen der Dur- und Moll-Pentatonik finden und aus dem jeweiligen Grundton heraus benennen.",
-    "url": "kurs-gitarre-7.html",
+    "url": "kurs-gitarre-06-die-pentatonik-positionen.html",
     "status": "ready",
     "suggested_foundations": [
-      "gitarre-2",
+      "gitarre-1",
       "gitarre-7"
     ],
     "modules": [
@@ -432,10 +427,10 @@
     "branch": "gitarre",
     "title": "Gitarre 5 · Melodiespiel auf der Gitarre",
     "description": "Zwei selbst gewählte Songs als Melodien lernen. Rhythmus und Melodieverständnis direkt auf die Gitarre übertragen.",
-    "url": "kurs-gitarre-6.html",
+    "url": "kurs-gitarre-05-melodiespiel-auf-der-gitarre.html",
     "status": "draft",
     "suggested_foundations": [
-      "gitarre-2",
+      "gitarre-1",
       "gitarre-7",
       "rhythmus-1"
     ],
@@ -461,12 +456,12 @@
   {
     "id": "gitarre-6",
     "branch": "gitarre",
-    "title": "Gitarre 6 · Noten auf dem Griffbrett finden",
+    "title": "Gitarre 2 · Noten auf dem Griffbrett finden",
     "description": "Saitennamen, Notenfolge und Oktavmuster kennenlernen, um Töne auf verschiedenen Stellen des Gitarrenhalses zu finden.",
-    "url": "kurs-gitarre-3.html",
+    "url": "kurs-gitarre-02-noten-auf-dem-griffbrett-finden.html",
     "status": "draft",
     "suggested_foundations": [
-      "gitarre-2"
+      "gitarre-1"
     ],
     "modules": [
       [
@@ -482,12 +477,12 @@
   {
     "id": "gitarre-7",
     "branch": "gitarre",
-    "title": "Gitarre 7 · Pentatonik – Einstieg",
+    "title": "Gitarre 4 · Pentatonik – Einstieg",
     "description": "Die erste Position der Dur-Pentatonik über eine Oktave greifen und den Grundton C auf dem Griffbrett finden.",
-    "url": "kurs-gitarre-5.html",
+    "url": "kurs-gitarre-04-pentatonik-einstieg.html",
     "status": "ready",
     "suggested_foundations": [
-      "gitarre-2"
+      "gitarre-1"
     ],
     "modules": [
       [

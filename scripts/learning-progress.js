@@ -118,13 +118,13 @@
     return { attempts: score.attemptedTasks?.length || 0, correct: score.completedTasks?.length || 0, total };
   };
   const stages = [
-    { key: 'direction', label: 'Höher, tiefer oder gleich?', score: totalEar, minimum: 30, threshold: .8, href: 'kurs-gehoerbildung-1.html#course-chapter-01#hoertraining', details: ['7-11', '3-7', '2-4'].map(stage => { const score = progress.earTraining[stage]; return score?.attempts ? `${earLabels[stage]} ${score.correct}/${score.attempts}` : null; }).filter(Boolean).join(' · ') },
-    { key: 'singleTones', label: 'Einzelne Töne nachsingen', score: { attempts: progress.singleTones.attempts, correct: progress.singleTones.hits }, minimum: 5, threshold: .7, href: 'kurs-gehoerbildung-1.html#course-chapter-02#voice-trainer' },
-    { key: 'largeIntervals', label: 'Große Intervalle · Quinte bis Septime', score: progress.largeIntervals, minimum: 3, threshold: .75, href: 'kurs-gehoerbildung-1.html#course-chapter-02#large-interval-trainer' },
-    { key: 'middleIntervals', label: 'Mittlere Intervalle · Terz bis Quinte', score: progress.intervalStations.middleIntervals || progress.sequences.middleIntervals || { attempts: 0, correct: 0 }, minimum: 6, threshold: .7, href: 'kurs-gehoerbildung-1.html#course-chapter-02#sequence-middleIntervals' },
-    { key: 'smallIntervals', label: 'Kleine Intervalle · Sekunde bis Terz', score: progress.intervalStations.smallIntervals || progress.sequences.smallIntervals || { attempts: 0, correct: 0 }, minimum: 6, threshold: .7, href: 'kurs-gehoerbildung-1.html#course-chapter-02#sequence-smallIntervals' },
-    { key: 'simpleMelodies', label: 'Einfache Melodien', score: melodyTaskScore('simpleMelodies', 7), minimum: 7, threshold: .7, href: 'kurs-gehoerbildung-1.html#course-chapter-02#sequence-simpleMelodies' },
-    { key: 'advancedMelodies', label: 'Anspruchsvollere Melodien', score: melodyTaskScore('advancedMelodies', 6), minimum: 6, threshold: .7, href: 'kurs-gehoerbildung-1.html#course-chapter-02#sequence-advancedMelodies' }
+    { key: 'direction', label: 'Höher, tiefer oder gleich?', score: totalEar, minimum: 30, threshold: .8, details: ['7-11', '3-7', '2-4'].map(stage => { const score = progress.earTraining[stage]; return score?.attempts ? `${earLabels[stage]} ${score.correct}/${score.attempts}` : null; }).filter(Boolean).join(' · ') },
+    { key: 'singleTones', label: 'Einzelne Töne nachsingen', score: { attempts: progress.singleTones.attempts, correct: progress.singleTones.hits }, minimum: 5, threshold: .7, href: 'kurs-gehoerbildung-1.html#voice-trainer' },
+    { key: 'largeIntervals', label: 'Große Intervalle · Quinte bis Septime', score: progress.largeIntervals, minimum: 3, threshold: .75, href: 'kurs-gehoerbildung-1.html#large-interval-trainer' },
+    { key: 'middleIntervals', label: 'Mittlere Intervalle · Terz bis Quinte', score: progress.intervalStations.middleIntervals || progress.sequences.middleIntervals || { attempts: 0, correct: 0 }, minimum: 6, threshold: .7, href: 'kurs-gehoerbildung-1.html#sequence-middleIntervals' },
+    { key: 'smallIntervals', label: 'Kleine Intervalle · Sekunde bis Terz', score: progress.intervalStations.smallIntervals || progress.sequences.smallIntervals || { attempts: 0, correct: 0 }, minimum: 6, threshold: .7, href: 'kurs-gehoerbildung-1.html#sequence-smallIntervals' },
+    { key: 'simpleMelodies', label: 'Einfache Melodien', score: melodyTaskScore('simpleMelodies', 7), minimum: 7, threshold: .7, href: 'kurs-gehoerbildung-1.html#sequence-simpleMelodies' },
+    { key: 'advancedMelodies', label: 'Anspruchsvollere Melodien', score: melodyTaskScore('advancedMelodies', 6), minimum: 6, threshold: .7, href: 'kurs-gehoerbildung-1.html#sequence-advancedMelodies' }
   ];
   const addCell = (row, value) => { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); };
   stages.forEach(stage => {
@@ -152,6 +152,6 @@
     } else {
       summary.textContent = `Beginne mit „${next.label}“. Für diese Stufe liegen noch keine Ergebnisse vor; danach zeigt dir die Übersicht, ob du weitergehen oder hier üben solltest.`;
     }
-    if (recommendationLink) recommendationLink.innerHTML = `<a class="button" href="${next.href}">Zur empfohlenen Übung →</a>`;
+    if (recommendationLink) recommendationLink.innerHTML = next.href ? `<a class="button" href="${next.href}">Zur empfohlenen Übung →</a>` : '';
   }
 })();

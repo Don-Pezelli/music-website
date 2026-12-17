@@ -1,6 +1,6 @@
 # Kapitel 2 — Notenwerte
 
-Source: `Main/Deutsch/Kapitel 2/Rhythmus Kurs 1 Kapitel 2 - Notenwerte.pdf` (19 pages).
+Source: `../../../Kursmaterialien/Rhythmus Kurs 1/Main/Deutsch/Kapitel 2/Rhythmus Kurs 1 Kapitel 2 - Notenwerte.pdf` (19 pages).
 
 ## Content and navigation
 

@@ -1,6 +1,6 @@
 # Grundlagen assets
 
-Source: Main/Deutsch/Einführung/Rhythmus Kurs 1 Grundlagen.pdf (5 pages).
+Source: `../../../Kursmaterialien/Rhythmus Kurs 1/Main/Deutsch/Einführung/Rhythmus Kurs 1 Grundlagen.pdf` (5 pages).
 
 All 11 raster images were extracted directly from PDF image streams, without resizing or lossy recompression. Original RGB pixels, alpha masks and ICC profiles are preserved in PNG files. Every output pixel was verified against the source. The downloadable PDF is an identical copy (SHA-256 verified).
 

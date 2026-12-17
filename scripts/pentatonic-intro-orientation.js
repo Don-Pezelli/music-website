@@ -7,15 +7,16 @@ document.querySelectorAll('.mock-content :is(figure.notation, .pentatonic-intro-
   button.type = 'button';
   button.className = 'button fretboard-orientation';
   button.textContent = 'Saitenansicht umdrehen';
-  button.setAttribute('aria-pressed', 'false');
-  figure.before(button);
+  // The octave diagram follows the course setting without a separate control.
+  const controls = figure.querySelector('.degree-controls');
+  if (controls) controls.append(button);
+  else if (figure.hasAttribute('data-inline-orientation')) figure.prepend(button);
+  else if (!figure.hasAttribute('data-inline-points')) figure.before(button);
 
   const overlay = figure.querySelector('.pentatonic-intro-overlay');
-  const overlayNotes = [...(overlay?.querySelectorAll('circle, text[data-letter]') ?? [])].map(note => {
-    const attribute = note.localName === 'circle' ? 'cy' : 'y';
-    const position = Number(note.getAttribute(attribute));
-    const baseline = attribute === 'y' ? 5 : 0;
-    return { note, attribute, position, mirroredPosition: 515 - position + 2 * baseline };
+  const overlayNotes = [...(overlay?.querySelectorAll('[data-extra-note]') ?? [])].map(group => {
+    const y = Number(group.querySelector('circle').getAttribute('cy'));
+    return { group, shift: 515 - 2 * y };
   });
   let flipped = false;
 
@@ -28,12 +29,11 @@ document.querySelectorAll('.mock-content :is(figure.notation, .pentatonic-intro-
     if (link?.getAttribute('href') === current && source !== current) link.setAttribute('href', source);
   }
 
-  button.addEventListener('click', () => {
-    flipped = !flipped;
-    button.setAttribute('aria-pressed', String(flipped));
+  bindCourseOrientation(button, value => {
+    flipped = value;
     updateImage();
-    overlayNotes.forEach(({note, attribute, position, mirroredPosition}) => {
-      note.setAttribute(attribute, flipped ? mirroredPosition : position);
+    overlayNotes.forEach(({group, shift}) => {
+      group.setAttribute('transform', 'translate(0 ' + (flipped ? shift : 0) + ')');
     });
   });
   new MutationObserver(updateImage).observe(image, { attributes: true, attributeFilter: ['src'] });
