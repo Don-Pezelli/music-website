@@ -1,3 +1,16 @@
+## 2026-12-18
+- Kleine Melodien in beiden Oktaven: Doppelte Tonstufenfolgen aus sechs Aufgabentexten entfernt.
+- Pentatonik – Einstieg: Pergament mit Übeprinzipien in allen Übungsfeldern, Noten und Tabulatur mit synchroner Wiedergabe einschließlich Powerchords. Mittleres C der Kinderlied-Ausschnitte in der zweiten Oktave auf D 10 korrigiert.
+- Übung 1.2 A: Abspielen und Stoppen mit synchroner Markierung in Noten und Tabulatur.
+- Übung 1.2 A: Gleiche Taktbreiten und regulärer Ganznotenkopf für das Schluss-C in beiden Saitenansichten.
+- Übung 1.2 A: Zahlenfolge mit Noten und Tabulatur für beide Saitenansichten ergänzt.
+- In allen mehrteiligen Übungen führt „Zurück“ zur vorherigen Aufgabe, auch nach Abschluss.
+- Übung 1.1: Schwebende Pergamentrolle mit goldener Krone öffnet die drei Prinzipien des Übens im Goldrahmen.
+- Alle sieben mehrteiligen Übungen im Pentatonik-Einstieg haben einen eigenen Ablauf mit „Erledigt“, Konfetti und Wiederholung.
+- Übung 1.2: Aufgaben A bis E mit eigener Fortschrittsanzeige und Konfetti. Abschließendes Hinweispanel entfernt.
+- Kapitel 1, Übung 1.1: Aufgaben A bis D nacheinander mit Fortschrittsanzeige, „Erledigt“, grüner Animation und Wiederholungsoption.
+- Übung 1.1: Griffmustergrafik der C-Dur-Pentatonik direkt unter Aufgabe B verschoben.
+
 ## 2026-12-17
 - Pentatonik – Einstieg: Bedienelemente in die Griffbrettgrafiken, Notenbeispiele und alle 16 Liedansichten integriert.
 - Zweite Oktave: Die rote Kontur spart in beiden Saitenansichten die Fingerbuchstaben aus. In der Punkteansicht bleibt sie durchgehend.

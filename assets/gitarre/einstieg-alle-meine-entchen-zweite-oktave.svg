@@ -34,8 +34,8 @@
     </g>
     <g data-bar="1" data-onset="0" data-duration="1">
       <use href="#quarter" transform="translate(118 135.8) scale(-.48 .48)" fill="#263438"/>
-      <rect x="102" y="209" width="20" height="15" rx="3" fill="#fff"/>
-      <text x="112" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#263438">8</text>
+      <rect x="102" y="254" width="20" height="15" rx="3" fill="#fff"/>
+      <text x="112" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#263438">10</text>
     </g>
     <g data-bar="1" data-onset="1" data-duration="1">
       <use href="#quarter" transform="translate(156 130.8) scale(-.48 .48)" fill="#263438"/>

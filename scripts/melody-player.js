@@ -91,6 +91,25 @@
       render();
     });
 
+    bindPlayback(button, score, status, notes, positionMarker);
+  }
+
+  for (const exercise of document.querySelectorAll('.melody-step-score')) {
+    const button = exercise.querySelector('[data-step-play]');
+    const staff = exercise.querySelector('.step-staff');
+    const notes = JSON.parse(button.dataset.events);
+    const viewport = exercise.querySelector('.score-image-wrap');
+    bindPlayback(button, staff, exercise.querySelector('[role="status"]'), notes, (marker, index) => {
+      const offset = notes[index][2] / 760;
+      marker.style.left = (offset * 100) + '%';
+      const x = staff.offsetWidth * offset;
+      if (x < viewport.scrollLeft + 14 || x > viewport.scrollLeft + viewport.clientWidth - 14) {
+        viewport.scrollLeft = Math.max(0, x - viewport.clientWidth / 2);
+      }
+    });
+  }
+
+  function bindPlayback(button, score, status, notes, positionMarker) {
     button.addEventListener('click', async () => {
       const wasPlaying = current?.button === button;
       stop();
@@ -112,13 +131,15 @@
         let time = start;
         const ends = notes.map(([pitch, length]) => {
           const duration = length * eighth;
-          pluckGuitarString(audio, pitch, time, output, duration);
+          const pitches = Array.isArray(pitch) ? pitch : [pitch];
+          for (const tone of pitches) pluckGuitarString(audio, tone, time, output, duration);
           time += duration;
           return time;
         });
 
         let index = -1;
         function update() {
+          if (!button.isConnected) return stop();
           const now = audio.currentTime;
           if (now >= time) return stop();
           const next = ends.findIndex(end => now < end);
