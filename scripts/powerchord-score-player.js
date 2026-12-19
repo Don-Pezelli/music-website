@@ -23,6 +23,28 @@ function pluckGuitarString(audio, pitch, time, output, duration = .84) {
   source.start(time);
 }
 
+function guitarBeat(audio, time, accent, output) {
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+  oscillator.frequency.value = accent ? 1320 : 940;
+  gain.gain.setValueAtTime(accent ? .24 : .15, time);
+  gain.gain.exponentialRampToValueAtTime(.001, time + .035);
+  oscillator.connect(gain).connect(output);
+  oscillator.start(time);
+  oscillator.stop(time + .04);
+}
+
+function guitarCountIn(audio, output, beats, beatSeconds) {
+  const start = audio.currentTime + .08;
+  for (let i = 0; i < beats; i++) {
+    guitarBeat(audio, start + i * beatSeconds, i === 0, output);
+  }
+  return {
+    end: start + beats * beatSeconds,
+    beat: () => Math.floor((audio.currentTime - start) / beatSeconds) + 1
+  };
+}
+
 (() => {
   const player = document.querySelector('[data-powerchord-score-player]');
   if (!player) return;
@@ -32,7 +54,6 @@ function pluckGuitarString(audio, pitch, time, output, duration = .84) {
   const overlay = player.querySelector('.powerchord-score-highlight');
   const image = player.querySelector('img');
   const AudioContext = window.AudioContext || window.webkitAudioContext;
-  const beatSeconds = 1;
   const countIn = 4;
   const score = [
     {label: 'C5', x: 100, pitches: [48, 55], staff: [140, 120], tab: [290, 275]},
@@ -46,17 +67,6 @@ function pluckGuitarString(audio, pitch, time, output, duration = .84) {
   ];
   let audio;
   let playback;
-
-  function click(time, accent, output) {
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-    oscillator.frequency.value = accent ? 1320 : 940;
-    gain.gain.setValueAtTime(accent ? .24 : .15, time);
-    gain.gain.exponentialRampToValueAtTime(.001, time + .035);
-    oscillator.connect(gain).connect(output);
-    oscillator.start(time);
-    oscillator.stop(time + .04);
-  }
 
   function highlight(chord, mirrored) {
     overlay.replaceChildren();
@@ -85,6 +95,16 @@ function pluckGuitarString(audio, pitch, time, output, duration = .84) {
     status.textContent = message;
   }
 
+  // Only the Dur course contains this interactive score.
+  document.addEventListener('click', event => {
+    if (playback && event.target.closest('.metronome-toggle, [data-step-play], [data-melody], [data-scale-play]')) {
+      stop('4 Schläge Einzähler');
+    }
+  }, true);
+  player.addEventListener('change', event => {
+    if (event.target.matches('.melody-tempo') && playback) stop('4 Schläge Einzähler');
+  });
+
   button.addEventListener('click', async () => {
     if (playback) {
       stop('Wiedergabe gestoppt.');
@@ -101,12 +121,13 @@ function pluckGuitarString(audio, pitch, time, output, duration = .84) {
       run.output.gain.value = .23;
       run.output.connect(audio.destination);
       const start = audio.currentTime + .08;
+      const beatSeconds = 60 / Number(player.querySelector('.melody-tempo')?.value || 60);
       const total = countIn + score.length;
       for (let beat = 0; beat < total; beat++) {
         const time = start + beat * beatSeconds;
-        click(time, beat % 4 === 0, run.output);
+        guitarBeat(audio, time, beat % 4 === 0, run.output);
         score[beat - countIn]?.pitches?.forEach((pitch, string) => {
-          pluckGuitarString(audio, pitch, time + string * .017, run.output);
+          pluckGuitarString(audio, pitch, time + string * .017, run.output, Math.min(.84, beatSeconds - .02));
         });
       }
 

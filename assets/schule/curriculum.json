@@ -492,6 +492,31 @@
     ]
   },
   {
+    "id": "pentatonik-einstieg-moll",
+    "branch": "gitarre",
+    "title": "Gitarre 4.1 · Pentatonik Einstieg – Moll",
+    "description": "Mollmelodien nach Gehör erschließen, in zwei Positionen greifen und mit Grundtönen und Powerchords begleiten.",
+    "url": "kurs-gitarre-04-1-pentatonik-einstieg-moll.html",
+    "status": "draft",
+    "suggested_foundations": [
+      "gitarre-7"
+    ],
+    "modules": [
+      [
+        "Die Moll-Pentatonik",
+        "Erste Oktave · Zweite Oktave · Molltonarten finden"
+      ],
+      [
+        "Die natürliche Moll-Tonleiter",
+        "Zwei Töne ergänzen · Tonleitern verschieben · Lieder in Moll"
+      ],
+      [
+        "Begleiten und verbinden",
+        "Akkordgrundtöne · Powerchords · Zwei Positionen verbinden"
+      ]
+    ]
+  },
+  {
     "id": "philosophie-1",
     "branch": "philosophie",
     "title": "Philosophie 1 · Was ist Musik?",

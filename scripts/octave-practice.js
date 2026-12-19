@@ -73,9 +73,8 @@
 
   function setupPractice(cards) {
     const panel = cards[0];
-    const diagram = panel.dataset.practice === 'octave' && document.querySelector('[data-inline-points]');
-    const reminder = panel.dataset.practice === 'major-scale' && document.querySelector('aside.music-principles');
-    if (reminder) panel.before(reminder);
+    const solution = panel.dataset.reveal && document.getElementById(panel.dataset.reveal);
+    const diagram = solution || (panel.dataset.practice === 'octave' && document.querySelector('[data-inline-points]'));
     const heading = panel.querySelector('h3');
     const crown = createCrown();
     const steps = cards.map(card => [...card.children].filter(node => node !== heading));
@@ -95,6 +94,7 @@
     buttons.append(back, button);
     actions.append(progress, buttons);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const smoothReveal = panel.hasAttribute('data-smooth-reveal') && solution && panel.animate;
     let index = 0;
     let busy = false;
 
@@ -111,7 +111,6 @@
       back.disabled = index === 0;
       button.textContent = complete ? 'Wiederholen' : '✓ Erledigt';
       if (diagram) diagram.hidden = index === 0;
-      if (reminder) reminder.hidden = index !== 1;
     }
 
     function celebrate() {
@@ -136,10 +135,14 @@
       busy = true;
       if (index < steps.length) {
         celebrate();
-        await new Promise(resolve => setTimeout(resolve, reduce.matches ? 180 : 540));
+        const reveal = smoothReveal && index === 0 && !reduce.matches;
+        await new Promise(resolve => setTimeout(resolve, reduce.matches ? 180 : reveal ? 320 : 540));
+        if (reveal) {
+          await panel.animate([{opacity: 1}, {opacity: 0}], {duration: 160, easing: 'ease-in'}).finished;
+        }
         index++;
       } else index = 0;
-      showStep();
+      await showStep();
       busy = false;
     });
     back.addEventListener('click', () => {
@@ -149,11 +152,27 @@
     });
 
     function showStep() {
+      const reveal = smoothReveal && solution.hidden && index === 1 && !reduce.matches;
       render();
-      const first = panel.querySelector('p');
+      const first = panel.querySelector('p, .practice-steps');
       first.tabIndex = -1;
       first.focus({preventScroll: true});
-      const start = reminder && !reminder.hidden ? reminder : panel;
+      if (reveal) {
+        const top = solution.getBoundingClientRect().top;
+        if (top > 36 || top < 12) solution.scrollIntoView({block: 'start', behavior: 'smooth'});
+        const easing = 'cubic-bezier(.22, 1, .36, 1)';
+        solution.animate([
+          {opacity: 0, transform: 'translateY(12px)'},
+          {opacity: 1, transform: 'translateY(0)'}
+        ], {duration: 400, easing});
+        const next = panel.animate([
+          {opacity: 0, transform: 'translateY(16px)'},
+          {opacity: 1, transform: 'translateY(0)'}
+        ], {duration: 380, delay: 100, fill: 'backwards', easing});
+        return next.finished;
+      }
+      if (panel.dataset.practice === 'major-scale' || panel.dataset.practice === 'fill') return;
+      const start = solution && !solution.hidden ? solution : panel;
       if (start.getBoundingClientRect().top < 0) start.scrollIntoView({block: 'start', behavior: 'instant'});
     }
     render();

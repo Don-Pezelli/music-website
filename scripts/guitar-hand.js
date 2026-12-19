@@ -3,7 +3,8 @@
   if (!demo) return;
   const get = selector => demo.querySelector(selector);
   const spider = demo.hasAttribute('data-spider');
-  const firstFret = spider ? 8 : 7;
+  const minor = demo.hasAttribute("data-minor-hand");
+  const firstFret = minor ? 5 : spider ? 8 : 7;
   demo.insertAdjacentHTML('afterbegin',`<div class="grip-toolbar">
           <button type="button" class="button fretboard-orientation" data-grip-flip aria-pressed="false">Saitenansicht umdrehen</button>
           <button class="button" type="button" data-play>▶ Abspielen</button>
@@ -32,7 +33,8 @@
   let flipped = false;
   const y = string => 250 - 31 * (flipped ? 5-string : string);
   // Finger index, string index (low to high), note, sounding MIDI pitch.
-  let scale = [[1,0,'C',48],[3,0,'D',50],[0,1,'E',52],[3,1,'G',55],[0,2,'A',57],[3,2,'C',60]];
+  let scale = minor ? [[0,0,'A',45],[3,0,'C',48],[0,1,'D',50],[2,1,'E',52],[0,2,'G',55],[2,2,'A',57]]
+    : [[1,0,'C',48],[3,0,'D',50],[0,1,'E',52],[3,1,'G',55],[0,2,'A',57],[3,2,'C',60]];
   const neck = get('[data-neck]');
   const hand = get('[data-hand]');
   const contact = get('[data-contact]');
@@ -48,7 +50,7 @@
   for (const x of [120,230,340,450,560,670]) {
     board += `<rect x="${x-4}" y="75" width="8" height="196" fill="url(#grip-wire)"/>`;
   }
-  for (const x of (spider ? [285] : [175,395])) board += `<circle cx="${x}" cy="172.5" r="8" fill="#ece3ce"/>`;
+  for (const x of (spider ? [285] : minor ? [175,395,615] : [175,395])) board += `<circle cx="${x}" cy="172.5" r="8" fill="#ece3ce"/>`;
   strings.forEach((s,i) => {
     board += '<g data-string>'+text(33,y(i)+7,s,22,'#202e31');
     board += `<path d="M64 ${y(i)+2}H700" stroke="#120f09" opacity=".6" stroke-width="${5-i*.6}"/>
@@ -98,6 +100,7 @@
       creases.setAttribute('d',`M${x+bend-15} ${joint} q14 -6 30 0 m-27 5 q12 -4 23 0`);
     });
   }
+  const moveMs = 430, holdMs = 1150;
   let index=-1,timer,frame,audio,output,playing=false,poseState;
   const stringName = s => s===0?'tiefe E':s===5?'hohe e':strings[s];
   const exercise=get('[data-exercise]');
@@ -112,7 +115,7 @@
       const next=scale[n+1];
       const tips=xs.map(()=>y(string));
       // Arrive over the next string as the index finger sounds A or E.
-      if(descending && finger===0 && next?.[0]===3) tips[3]=y(next[1]);
+      if(descending && finger===0 && next && (minor ? next[1]!==string : next[0]===3)) tips[next[0]]=y(next[1]);
       return tips;
     }
     const tips=[];
@@ -137,11 +140,11 @@
     if(spider && index-index%4!==groupStart) selectGroup(index-index%4);
     const target=y(string),tips=tipsFor(index);
     const following=scale[index+1];
-    const prepare=!descending && !paired() && finger===3 && following?.[0]===0 && following[1]!==string;
+    const prepare=!descending && !paired() && (finger===3 || (minor && finger===2)) && following?.[0]===0 && following[1]!==string;
     const indexTarget=prepare ? y(following[1]) : target;
     const pressed=xs.map((_,i)=>Number(i===finger));
     const from=poseState || {top:target,tips,pressure:pressed};
-    const duration=!poseState||reduce.matches?0:430;
+    const duration=!poseState||reduce.matches?0:moveMs;
     const start=performance.now();
     contact.style.visibility='hidden';
     headers.forEach((el,i)=>el.firstElementChild.setAttribute('fill',i===finger?'#f0cd89':'#ebe8df'));
@@ -157,7 +160,7 @@
       if(t<1){frame=requestAnimationFrame(move);return}
       contact.setAttribute('transform',`translate(${xs[finger]} ${y(string)})`);
       contact.querySelector('text').textContent=tone;
-      contact.querySelectorAll('circle')[2].setAttribute('fill',tone==='C'?'#bc3b30':'#202e31');
+      contact.querySelectorAll('circle')[2].setAttribute('fill',tone===(minor?'A':'C')?'#bc3b30':'#202e31');
       contact.style.visibility='visible';
       if(sound&&output)pluckGuitarString(audio,pitch,audio.currentTime,output,1);
       // Move the unpressed index finger while the little finger sustains its note.
@@ -170,7 +173,7 @@
         }
         anticipate(now);
       }
-      if(playing)timer=setTimeout(()=>index+1<scale.length?show(index+1,true):stop(),1150);
+      if(playing)timer=setTimeout(()=>index+1<scale.length?show(index+1,true):stop(),holdMs);
     }
     move(start);
   }
@@ -181,6 +184,7 @@
     output=null;
     play.textContent='▶ Abspielen';
   }
+  if(minor) demo.addEventListener('stop-minor-hand',stop);
   function selectGroup(start){
     groupStart=start;
     if(spider)group.value=String(start);

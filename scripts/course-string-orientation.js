@@ -1,6 +1,6 @@
 // One orientation for all diagrams, the animated hand and every song in this course.
 const bindCourseOrientation = (() => {
-  const key = document.querySelector('[data-spider]') ? 'gitarre-grundlagen:saiten-gespiegelt' : 'pentatonik-einstieg:saiten-gespiegelt';
+  const key = document.documentElement.dataset.orientationKey || (document.querySelector('[data-spider]') ? 'gitarre-grundlagen:saiten-gespiegelt' : 'pentatonik-einstieg:saiten-gespiegelt');
   const views = new Map();
   let flipped = !document.querySelector('[data-spider]');
   try {

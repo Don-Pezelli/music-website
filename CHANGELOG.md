@@ -1,4 +1,41 @@
+## 2026-12-19
+- Moll-Einstieg mit Oktav-Link, getrennten Tonstufen und Notennamen, Hörvergleich, Suchaufgaben für G und D sowie einblendbaren Griffbildern. Beim Auf- und Abstieg erklingt das hohe A zweimal.
+- Tempoaufbau in A-, G- und D-Moll mit Metronom und 5-BPM-Schritten. Die drei Lieder lassen sich bis 90 BPM als Melodie und bis 120 BPM mit Powerchords üben, wahlweise mit einem oder vier Anschlägen pro Takt.
+- Pentatonik-Einstieg in Dur mit freiem Grifftraining, 5-BPM-Schritten und Übezielen für C-Dur (40–60), A-Dur (50–70) und G-Dur (60–80). Melodien führen bis 90, Powerchords bis 120 BPM.
+- Start- und Zieltempo stehen bei den Noten. Metronom und Wiedergabe berücksichtigen Vierteltempo, 6/8-Gruppierung und den Auftakt von „O Tannenbaum“. Die Powerchord-Partitur hat eine regelbare BPM-Auswahl.
+- Im Dur-Einstieg startet der Knopf neben der BPM-Auswahl ein eigenständiges Metronom mit Taktbetonung und laufender Tempoanpassung.
+- In Übung 1.1 a) „F und B ergänzen“ ersetzen fünf Übeschritte den bisherigen Absatz.
+- In „F und B ergänzen“ öffnen sich die Übeprinzipien nur über die Schriftrolle. Der Aufgabenwechsel löst kein automatisches Scrollen mehr aus.
+- Übung 1.1 c) lädt die aktualisierte Grafik mit 16 Vierteln auch bei zuvor zwischengespeicherter Notation neu.
+- Im Hörvergleich von C-Dur-Pentatonik und Dur-Tonleiter stehen die Tonstufen über den Notennamen.
+- In „F und B ergänzen“ entfällt die zweite Aufwärtsübung. Die drei Aufgaben sind nun mit a bis c beschriftet.
+- In der Höraufgabe zu den Stufen 4 und 7 stehen die Zahlen in Überschrift und Tonfolgen über den passenden Notennamen.
+- Übung 1.1 „F und B ergänzen“ endet mit dem Auf- und Abstieg in Teil d). Noten, Tabulatur und Wiedergabe wiederholen das hohe C zu Beginn von Takt 3.
+- Eine Höraufgabe vor der Griffbrettgrafik in Übung 1.1 führt F und B mit den Tonfolgen E–F–G und A–B–C ein.
+- Die Griffbrettgrafik zum Ergänzen von F und B steht direkt über Übung 1.1.
+- C-Dur-Pentatonik und Dur-Tonleiter lassen sich im direkten Vergleich abspielen. Der jeweils klingende Ton wird markiert.
+- In der Darstellung der beiden C-Dur-Oktaven entfällt die graue Hinterlegung von D, F und A.
+- In Übung 3.1 erscheinen das A-Dur-Griffbild und Teil b) nach „Erledigt“ weich nacheinander. Die Einstellung für reduzierte Bewegung wird berücksichtigt.
+- Übung 3.2 zeigt die G-Dur-Pentatonik erst nach „Erledigt“ zum Vergleichen an.
+- In Übung 3.1 suchen Schüler zuerst A und spielen die Dur-Pentatonik selbstständig. „Erledigt“ zeigt das Griffmuster zum Vergleichen und die Spielübung.
+- Alle Übungsnoten im Dur-Einstieg haben einen Tonstufen-Knopf mit kontrastreichem Aktivzustand. Bei Powerchords zeigt er die Stufe des Grundtons.
+- In Übung 3.1 zur A-Dur-Pentatonik lassen sich die Tonstufen über den Noten ein- und ausblenden.
+- In der A-Dur-Pentatonik-Grafik steht „Punkte“ statt „Nur Punkte“. Die Schaltflächen behalten beim Umschalten ihre Breite.
+- Die Griffbrettgrafik zur A-Dur-Pentatonik steht direkt vor Übung 3.1.
+- Übung 2.2 „Beide Oktaven verbinden“ trennt Aufwärts- und Abwärtsspiel in zwei Schritte mit „Erledigt“ und „Zurück“. Tonstufen und Notennamen stehen untereinander.
+- Im Dur-Einstieg lässt sich das Tempo von Melodieübungen und Liedern samt Einzähler zwischen 30 und 180 BPM wählen.
+- Im Dur-Einstieg stehen „Die Tonfolge“ und „C–D–E–G–A–C“ beim Übergang zur zweiten Oktave jeweils in einer eigenen Zeile.
+- Im Dur-Einstieg führt „Oktave ⓘ“ direkt zur Erklärung im Griffbrettkurs.
+- „Noten auf dem Griffbrett finden“ erklärt die Oktave am Beispiel von C und dem Abstand von zwölf Bünden.
+
 ## 2026-12-18
+- Die Handanimationen im Dur- und Moll-Einstieg starten ohne Einzähler.
+- „Pentatonik Einstieg – Moll“ mit Baustellentafel zwischen den beiden Pentatonik-Kursen eingeordnet. Neun Lektionen mit Handanimation, interaktiven Griffbrettern und drei Übungsliedern führen von der Moll-Pentatonik zur Begleitung mit Powerchords und zum Vergleich beider Griffpositionen.
+- Weihnachtslieder wie die Kinderlieder auf eine Spalte mit anklickbaren Titeln reduziert.
+- Beide Erklärabsätze zu Tonstufen und Bedienung vor den Kinderliedern entfernt.
+- Kinderlieder in C-Dur: Nur die anklickbaren Liedtitel in der Tabelle belassen.
+- Pentatonik – Einstieg: Bildunterschriften und graue Grafikhinweise entfernt. Wechselnde Hinweise sind für Screenreader weiterhin verfügbar.
+- Pentatonik – Einstieg: Hörbarer Einzähltakt mit sichtbaren Schlägen vor Übungen, Liedern und Handanimation.
 - Kleine Melodien in beiden Oktaven: Doppelte Tonstufenfolgen aus sechs Aufgabentexten entfernt.
 - Pentatonik – Einstieg: Pergament mit Übeprinzipien in allen Übungsfeldern, Noten und Tabulatur mit synchroner Wiedergabe einschließlich Powerchords. Mittleres C der Kinderlied-Ausschnitte in der zweiten Oktave auf D 10 korrigiert.
 - Übung 1.2 A: Abspielen und Stoppen mit synchroner Markierung in Noten und Tabulatur.

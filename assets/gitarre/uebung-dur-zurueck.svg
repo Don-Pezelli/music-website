@@ -63,34 +63,38 @@
 </g>
 <path d="M416 140v40 M416 218v75" stroke="#263438"/>
 <g fill="#263438">
-<use href="#quarter" transform="translate(440 140.8) scale(-0.48 0.48)"/>
-<rect x="424" y="255" width="20" height="15" rx="3" fill="white"/><text x="434" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">9</text>
+<use href="#quarter" transform="translate(440 135.8) scale(-0.48 0.48)"/>
+<rect x="424" y="255" width="20" height="15" rx="51" fill="white"/><text x="434" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">10</text>
 </g>
 <g fill="#263438">
-<use href="#quarter" transform="translate(464 184.2) scale(0.48 -0.48)"/>
-<rect x="460" y="255" width="20" height="15" rx="3" fill="white"/><text x="470" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">7</text>
+<use href="#quarter" transform="translate(476 140.8) scale(-0.48 0.48)"/>
+<rect x="460" y="255" width="20" height="15" rx="123" fill="white"/><text x="470" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">9</text>
 </g>
 <g fill="#263438">
-<use href="#quarter" transform="translate(500 189.2) scale(0.48 -0.48)"/>
-<rect x="496" y="270" width="20" height="15" rx="3" fill="white"/><text x="506" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">10</text>
+<use href="#quarter" transform="translate(500 184.2) scale(0.48 -0.48)"/>
+<rect x="496" y="255" width="20" height="15" rx="196" fill="white"/><text x="506" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">7</text>
 </g>
 <g fill="#263438">
-<use href="#quarter" transform="translate(537 194.2) scale(0.48 -0.48)"/>
-<rect x="533" y="270" width="20" height="15" rx="3" fill="white"/><text x="543" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">8</text>
+<use href="#quarter" transform="translate(537 189.2) scale(0.48 -0.48)"/>
+<rect x="533" y="270" width="20" height="15" rx="269" fill="white"/><text x="543" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">10</text>
 </g>
 <path d="M573 140v40 M573 218v75" stroke="#263438"/>
 <g fill="#263438">
-<use href="#quarter" transform="translate(585 199.2) scale(0.48 -0.48)"/>
-<rect x="581" y="270" width="20" height="15" rx="3" fill="white"/><text x="591" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">7</text>
+<use href="#quarter" transform="translate(585 194.2) scale(0.48 -0.48)"/>
+<rect x="581" y="270" width="20" height="15" rx="365" fill="white"/><text x="591" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">8</text>
 </g>
 <g fill="#263438">
-<use href="#quarter" transform="translate(621 204.2) scale(0.48 -0.48)"/>
-<rect x="617" y="285" width="20" height="15" rx="3" fill="white"/><text x="627" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">10</text>
+<use href="#quarter" transform="translate(621 199.2) scale(0.48 -0.48)"/>
+<rect x="617" y="270" width="20" height="15" rx="438" fill="white"/><text x="627" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">7</text>
 </g>
 <g fill="#263438">
-<path d="M652 190h24" stroke="#263438"/>
-<use href="#half" transform="translate(658 209.2) scale(0.48 -0.48)"/>
-<rect x="654" y="285" width="20" height="15" rx="3" fill="white"/><text x="664" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">8</text>
+<use href="#quarter" transform="translate(658 204.2) scale(0.48 -0.48)"/>
+<rect x="654" y="285" width="20" height="15" rx="511" fill="white"/><text x="664" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">10</text>
+</g>
+<g fill="#263438">
+<path d="M688 190h24" stroke="#263438"/>
+<use href="#quarter" transform="translate(694 209.2) scale(0.48 -0.48)"/>
+<rect x="690" y="285" width="20" height="15" rx="583" fill="white"/><text x="700" y="297" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700">8</text>
 </g>
 <path d="M724 140v40 M724 218v75" stroke="#263438"/>
 <path d="M730 140v40 M730 218v75" stroke="#263438" stroke-width="3"/></g></svg>

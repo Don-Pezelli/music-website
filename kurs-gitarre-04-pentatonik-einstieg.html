@@ -26,6 +26,7 @@
 .mock-content .score-figure img{display:block;width:100%;height:auto;max-width:100%;background:#fff}
 @media(max-width:680px){.mock-content .score-figure{overflow-x:auto}.mock-content .score-figure .score-image-wrap{min-width:720px}}
 .song-columns{display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:center;gap:12px;padding:12px 10px;font-size:14px;line-height:1.5}
+.song-title-only{grid-template-columns:1fr}
 div.song-columns{background:var(--green);font-weight:600}
 .song-example{border-bottom:1px solid var(--line);min-width:0}
 .song-example summary{cursor:pointer;list-style:none}
@@ -95,14 +96,26 @@ div.song-columns{background:var(--green);font-weight:600}
     .degree-controls .fretboard-orientation::before { content: "Saiten ↕"; }
     .degree-controls .plain-fretboard-toggle::before { content: "Nur Punkte"; }
     .degree-controls .plain-fretboard-toggle[aria-pressed="true"]::before { content: "Farben"; }
-    #fehlende-toene-status:empty { margin: 0; }
+    #fehlende-toene-status, #powerchord-position-status, #powerchord-octave-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      margin: 0;
+      white-space: nowrap;
+    }
     #toggle-fehlende-toene::before { content: "+ F/B"; }
     #toggle-fehlende-toene[aria-expanded="true"]::before { content: "− F/B"; }
     :is(#toggle-tonstufen, .pitch-label-toggle)::before { content: "Tonstufen"; }
     :is(#toggle-tonstufen, .pitch-label-toggle)[aria-pressed="true"]::before { content: "Notennamen"; }
     .pentatonic-intro-scale-diagram .degree-controls { gap: 3px; }
     .pentatonic-intro-scale-diagram .degree-controls .button { padding-inline: 5px; }
+    .pentatonic-solution-board .pitch-label-toggle { width: 96px; }
+    .pentatonic-solution-board .plain-fretboard-toggle { width: 62px; }
+    .pentatonic-solution-board .plain-fretboard-toggle::before { content: "Punkte"; }
     @container (max-width: 640px) {
+      .pentatonic-solution-board .pitch-label-toggle { width: 44px; }
       .pentatonic-intro-scale-diagram .degree-controls .button { padding-inline: 2px; min-width: 23px; }
       :is(#toggle-tonstufen, .pitch-label-toggle)::before { content: "123"; }
       :is(#toggle-tonstufen, .pitch-label-toggle)[aria-pressed="true"]::before { content: "ABC"; }
@@ -111,6 +124,7 @@ div.song-columns{background:var(--green);font-weight:600}
       .pentatonic-intro-scale-diagram .plain-fretboard-toggle[aria-pressed="true"]::before { content: "◉"; }
     }
     @container (max-width: 580px) {
+      .pentatonic-solution-board .plain-fretboard-toggle { width: 26px; }
       .degree-controls .button { padding: 0 5px; }
       #toggle-pentatonik-namen::before { content: "ABC"; }
       #toggle-pentatonik-namen[aria-pressed="true"]::before { content: "123"; }
@@ -148,8 +162,29 @@ div.song-columns{background:var(--green);font-weight:600}
     }
     .scale-rows:not(.scale-comparison) > span:nth-child(-n+7) { border-bottom: 1px solid #7497ac66; }
     .scale-rows:not(.scale-comparison) > span:nth-child(7n+1) { color: #a8392b; }
-    .scale-rows:not(.scale-comparison) > span:is(:nth-child(7n+2), :nth-child(7n+4), :nth-child(7n+6)) { background: #7497ac12; }
+    .scale-degrees > span:is(:nth-child(7n+2), :nth-child(7n+4), :nth-child(7n+6)) { background: #7497ac12; }
+    .scale-comparison > span { position: relative; }
+    .scale-comparison > span::before { content: attr(data-degree); display: block; }
+    .scale-comparison .playing-note {
+      position: absolute;
+      inset: 0;
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 2px #17533e;
+      background: #17533e15;
+    }
+    .scale-comparison [data-scale-play] {
+      margin: 0;
+      padding: 0 7px;
+      min-height: 28px;
+      min-width: 90px;
+      font: 600 12px/1 Arial, sans-serif;
+    }
     .scale-comparison > strong {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
       grid-column: 1 / -1;
       font: 600 15px/1.6 Georgia, serif;
       text-align: left;
@@ -277,6 +312,15 @@ div.song-columns{background:var(--green);font-weight:600}
       column-gap: var(--inset);
       padding-left: var(--inset);
     }
+    .practice-note .listening-pitches {
+      display: grid;
+      grid-template-columns: repeat(3, 2em);
+      width: max-content;
+      margin-top: 6px;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .practice-note h3 .listening-pitches { grid-template-columns: repeat(2, 2em); }
     .practice-note > h3 {
       grid-column: 1 / -1;
       margin: 0 0 16px;
@@ -286,6 +330,7 @@ div.song-columns{background:var(--green);font-weight:600}
       font: 700 clamp(18px, 1.7vw, 21px)/1.4 Manrope, sans-serif;
     }
     .practice-note > h3 + .practice-letter { position: static; grid-column: 1; }
+    .practice-note > .practice-steps { grid-column: 2; margin: 0; padding-left: 1.2em; list-style: disc; }
     .practice-note > h3 + .practice-letter ~ p { grid-column: 2; }
     .practice-note > .practice-letter {
       position: absolute;
@@ -386,9 +431,69 @@ div.song-columns{background:var(--green);font-weight:600}
       border-radius: 5px;
       pointer-events: none;
     }
-    .degree-controls [data-step-play] { font: 600 12px/1 Arial,sans-serif; }
+    .tempo-guide {
+      grid-column: 1 / -1;
+      margin: 12px 0 0;
+      padding: 8px 10px;
+      border-left: 3px solid #34725b;
+      background: #e6f0e9;
+      color: #204838;
+      font: 500 14px/1.45 Arial, sans-serif;
+    }
+    .tempo-guide .tempo-range { font-weight: 700; }
+    .tempo-guide .tempo-tip { display: block; margin-top: 3px; }
+    .practice-note > .tempo-guide + .melody-step-score { margin-top: 4px; }
+    .tempo-controls { display: inline-flex; align-items: center; gap: 4px; }
+    .tempo-controls .button.metronome-toggle {
+      width: 30px;
+      height: 26px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      color: #17533e;
+      background: white;
+      border: 1px solid #17533e;
+      border-radius: 6px;
+    }
+    .tempo-controls .button.metronome-toggle[aria-pressed="true"] {
+      background: #17533e;
+      color: white;
+    }
+    .melody-tempo {
+      align-self: center;
+      height: 26px;
+      padding: 0 4px;
+      border: 1px solid var(--branch-color);
+      border-radius: 6px;
+      background: white;
+      color: var(--branch-color);
+      font: 600 12px/1 Arial, sans-serif;
+      cursor: pointer;
+    }
+    .degree-controls .button[data-step-degrees],
+    .song-tools .button[data-melody-degrees] {
+      background: #fff;
+      border-color: #17533e;
+      color: #17533e;
+      transition: none;
+    }
+    .degree-controls .button[data-step-degrees][aria-pressed="true"],
+    .song-tools .button[data-melody-degrees][aria-pressed="true"] {
+      background: #17533e;
+      border-color: #17533e;
+      color: #fff;
+    }
+    .step-staff .step-degree, .powerchord-score-player .step-degree {
+      position: absolute;
+      top: var(--degree-top, 23%);
+      transform: translate(-50%, -50%);
+      font: 700 16px/1 Arial, sans-serif;
+      color: #263438;
+    }
+    .powerchord-score-player .score-image-wrap { position: relative; }
+    .degree-controls [data-step-degrees], .degree-controls [data-step-play] { font: 600 12px/1 Arial,sans-serif; }
     @container (max-width: 660px) {
-      .melody-step-score .degree-controls { position: static; justify-content: flex-end; padding: 4px; }
+      .melody-step-score .degree-controls { flex-wrap: wrap; position: static; justify-content: flex-end; padding: 4px; }
       .melody-step-score .score-image-wrap { overflow-x: auto; }
       .melody-step-score .step-staff { min-width: 500px; }
     }
@@ -433,7 +538,8 @@ div.song-columns{background:var(--green);font-weight:600}
       border-radius: 2px;
       pointer-events: none;
     }
-    .mock-content [data-inline-points][hidden] { display: none; }
+    #a-pentatonik-loesung { scroll-margin-top: 20px; }
+    .mock-content :is([data-inline-points], .pentatonic-solution-board)[hidden] { display: none; }
 </style><link rel="stylesheet" href="styles/guitar-hand.css"></head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt</a>
@@ -473,409 +579,432 @@ div.song-columns{background:var(--green);font-weight:600}
           <li>Die <a href="#kapitel-1">Dur-Pentatonik</a> spielen und zur <a href="#kapitel-2">Dur-Tonleiter</a> ergänzen</li>
           <li>Beide Griffmuster in andere Tonarten verschieben</li>
           <li>Lieder mit <a href="#lektion-7">einzelnen Akkordgrundtönen</a> und <a href="#lektion-10">Powerchords</a> begleiten</li>
+          <li>Am Kursende eine Melodie bei <strong>90 BPM</strong> und eine Powerchord-Begleitung bei <strong>120 BPM</strong> spielen. Beide Ziele beziehen sich auf Viertelnoten.</li>
         </ul>
       </section>
       <section id="kapitel-1" class="course-content-chapter pentatonic-chapter"><header class="chapter-heading"><p class="eyebrow">Kapitel 01</p><h2>Die Dur-Pentatonik</h2></header>
       <section id="lektion-1" class="course-content-chapter"><p class="eyebrow">Lektion 01</p><h2>Die erste Oktave in Dur-Position 1.</h2><div class="lesson-paper"><p>Wir nennen dieses Griffmuster Dur-Position 1, weil es auf dem Grundton auf der tiefen E-Saite beginnt.</p></div>
-      <figure class="notation" data-inline-orientation><span class="score-image-wrap"><img data-no-plain-toggle src="assets/gitarre/pentatonik-einstieg-position1-muster.svg" width="1000" height="435" alt="C-Dur-Pentatonik in Dur-Position 1. Auf der tiefen E-Saite liegen C und D, auf der A-Saite E und G und auf der D-Saite A und C."></span><figcaption>Beginne beim roten C im 8. Bund der tiefen E-Saite. Spiele die Tonfolge C–D–E–G–A–C bis zum roten C auf der D-Saite.</figcaption></figure>
+      <figure class="notation" data-inline-orientation><span class="score-image-wrap"><img data-no-plain-toggle src="assets/gitarre/pentatonik-einstieg-position1-muster.svg" width="1000" height="435" alt="C-Dur-Pentatonik in Dur-Position 1. Auf der tiefen E-Saite liegen C und D, auf der A-Saite E und G und auf der D-Saite A und C."></span></figure>
       <div class="lesson-paper"><p>Das Griffmuster bleibt in jeder Tonart gleich. Nur der Bund, in dem wir starten, ändert sich. Als Beispiel verwenden wir C-Dur.</p><p>Der erste Fingersatz, den du hier lernst, ist der <strong>Melodiefingersatz</strong>.</p><p>Jeder Finger bekommt einen Bund und behält diesen Bund bei; beim Spielen wechselt er nur die Saite.</p></div>
       <div class="lesson-paper practice-note" data-practice="octave">
         <h3>Übung 1.1 · Die erste Oktave der C-Dur-Pentatonik spielen</h3>
-        <strong class="practice-letter">a</strong><p>Lege deine vier Fingerspitzen wie in der Animation locker auf die tiefe E-Saite.</p><p><strong>Zeigefinger (Z)</strong> – 7. Bund<br><span style="color: hsl(0 78% 55%)"><strong>Mittelfinger (M)</strong> – 8. Bund</span><br><strong>Ringfinger (R)</strong> – 9. Bund<br><strong>Kleiner Finger (K)</strong> – 10. Bund</p><p>Drücke die Saite noch nicht herunter.</p><p class="score-example-label">Vorschau auf die Tonfolge ab Aufgabe B</p>
+        <strong class="practice-letter">a</strong><p>Lege deine vier Fingerspitzen wie in der Animation locker auf die tiefe E-Saite.</p><p><strong>Zeigefinger (Z)</strong> – 7. Bund<br><span style="color: hsl(0 78% 55%)"><strong>Mittelfinger (M)</strong> – 8. Bund</span><br><strong>Ringfinger (R)</strong> – 9. Bund<br><strong>Kleiner Finger (K)</strong> – 10. Bund</p><p>Lass das Metronom zunächst aus. Drücke die Saite noch nicht herunter.</p><p class="score-example-label">Vorschau auf die Tonfolge ab Aufgabe B</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C-Dur-Pentatonik · aufwärts"><button type="button" class="button" data-step-play="penta-c-auf" data-events="[[[48],2,120],[[50],2,221],[[52],2,321],[[55],2,434],[[57],2,535],[[60],2,635]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C-Dur-Pentatonik · aufwärts"><button type="button" class="button" data-meter="3/4" data-step-play="penta-c-auf" data-tempo="40 60" data-free-practice="true" data-tonic="48" data-events="[[[48],2,120],[[50],2,221],[[52],2,321],[[55],2,434],[[57],2,535],[[60],2,635]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-penta-c-auf.svg" width="760" height="255" loading="lazy" alt="C-Dur-Pentatonik · aufwärts · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <figure class="grip-demo" aria-label="Animierte Greifhand" hidden>
         <div class="grip-title">C-Dur-Pentatonik <span>· Bünde 7–10</span></div>
         </figure>
-      <div class="lesson-paper practice-note" data-practice="octave"><strong class="practice-letter">b</strong><p>Lerne zuerst den Griffweg. Spiele die C-Dur-Pentatonik sehr langsam und ohne festen Takt aufwärts und abwärts: <strong>C–D–E–G–A–C</strong>. Beginne mit dem Mittelfinger im 8. Bund der tiefen E-Saite.</p>
+      <div class="lesson-paper practice-note" data-practice="octave"><strong class="practice-letter">b</strong><p>Lerne zuerst den Griffweg ohne Metronom. Spiele die C-Dur-Pentatonik sehr langsam und ohne festen Takt aufwärts und abwärts: <strong>C–D–E–G–A–C</strong>. Beginne mit dem Mittelfinger im 8. Bund der tiefen E-Saite.</p>
       <p>Gehe die Animation mit „Einzelschritt“ Ton für Ton durch und ahme die Fingerbewegungen nach. Lass dir für jeden Saitenwechsel Zeit. Drücke nur so fest, dass der Ton sauber klingt.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Pentatonik · hin und zurück"><button type="button" class="button" data-step-play="penta-zurueck" data-events="[[[48],2,120],[[50],2,169],[[52],2,219],[[55],2,268],[[57],2,329],[[60],2,379],[[57],2,428],[[55],2,477],[[52],2,539],[[50],2,588],[[48],4,637]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Pentatonik · hin und zurück"><button type="button" class="button" data-step-play="penta-zurueck" data-tempo="40 60" data-free-practice="true" data-tonic="48" data-events="[[[48],2,120],[[50],2,169],[[52],2,219],[[55],2,268],[[57],2,329],[[60],2,379],[[57],2,428],[[55],2,477],[[52],2,539],[[50],2,588],[[48],4,637]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-penta-zurueck.svg" width="760" height="255" loading="lazy" alt="Pentatonik · hin und zurück · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-      <figure class="notation" data-inline-points><span class="score-image-wrap"><img src="assets/gitarre/pentatonik-einstieg-position1-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="Eine Oktave der C-Dur-Pentatonik in Dur-Position 1 auf dem gesamten Griffbrett, mit Fingersatz und ZMRK-Merksatz am unteren Rand."></span><figcaption>Die Folge C–D–E–G–A–C. Jeder Finger bleibt seinem Bund zugeordnet und wechselt nur die Saite.</figcaption></figure>
-      <div class="lesson-paper practice-note" data-practice="octave"><strong class="practice-letter">c</strong><p>Stampfe mit dem Fuß gleichmäßige Viertel. Spiele die Tonfolge <strong>C–D–E–G–A–C</strong> dreimal aufwärts, einen Ton pro Fußschlag. Wähle ein sehr langsames Tempo, in dem dir jeder Griff und jeder Saitenwechsel sauber gelingt.</p>
+      <figure class="notation" data-inline-points><span class="score-image-wrap"><img src="assets/gitarre/pentatonik-einstieg-position1-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="Eine Oktave der C-Dur-Pentatonik in Dur-Position 1 auf dem gesamten Griffbrett, mit Fingersatz und ZMRK-Merksatz am unteren Rand."></span></figure>
+      <div class="lesson-paper practice-note" data-practice="octave"><strong class="practice-letter">c</strong><p>Sobald du den Griffweg sicher kennst, starte das Metronom bei <strong>40 BPM</strong>. Das sind 40 Viertelschläge pro Minute. Tippe mit dem Fuß zu jedem Klick. Spiele die Tonfolge <strong>C–D–E–G–A–C</strong> dreimal aufwärts, einen Ton pro Fußschlag.</p>
+        <p><strong>Wann kannst du schneller spielen?</strong> Spiele die Folge dreimal hintereinander. Klingen alle Töne sauber und gleichmäßig im Takt? Bewegen sich die Finger flüssig, gelingen die Saitenwechsel sicher und bleibst du entspannt?</p>
+        <p>Wenn alles klappt, erhöhe um <strong>5 BPM</strong>. So kommst du von 40 über 45, 50 und 55 auf <strong>60 BPM</strong>. Sobald du dich verkrampfst, stockst oder unsauber spielst, gehe zum letzten sicheren Tempo zurück.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C-Dur-Pentatonik · aufwärts"><button type="button" class="button" data-step-play="penta-c-auf" data-events="[[[48],2,120],[[50],2,221],[[52],2,321],[[55],2,434],[[57],2,535],[[60],2,635]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C-Dur-Pentatonik · aufwärts"><button type="button" class="button" data-meter="3/4" data-step-play="penta-c-auf" data-tempo="40 60" data-tonic="48" data-events="[[[48],2,120],[[50],2,221],[[52],2,321],[[55],2,434],[[57],2,535],[[60],2,635]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-penta-c-auf.svg" width="760" height="255" loading="lazy" alt="C-Dur-Pentatonik · aufwärts · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="octave"><strong class="practice-letter">d</strong><p>Beginne beim hohen C auf der D-Saite und spiele die Tonfolge <strong>C–A–G–E–D–C</strong> dreimal abwärts. Stampfe weiter gleichmäßige Viertel und spiele pro Fußschlag einen Ton. Bleib auch auf dem Rückweg so langsam, dass jeder Ton sauber klingt.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C-Dur-Pentatonik · abwärts"><button type="button" class="button" data-step-play="penta-c-ab" data-events="[[[60],2,120],[[57],2,221],[[55],2,321],[[52],2,434],[[50],2,535],[[48],2,635]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C-Dur-Pentatonik · abwärts"><button type="button" class="button" data-meter="3/4" data-step-play="penta-c-ab" data-tempo="40 60" data-tonic="48" data-events="[[[60],2,120],[[57],2,221],[[55],2,321],[[52],2,434],[[50],2,535],[[48],2,635]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-penta-c-ab.svg" width="760" height="255" loading="lazy" alt="C-Dur-Pentatonik · abwärts · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-<div class="lesson-paper"><p>Du kannst dieselben Töne auch als Tonstufen und Intervalle benennen:</p><p><strong>C = 1 = Prime<br>D = 2 = große Sekunde<br>E = 3 = große Terz<br>G = 5 = Quinte<br>A = 6 = Sexte</strong></p><p>Die Zahl beschreibt die Stufe und den Abstand vom Grundton C.</p></div><figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Tonstufen"><button class="button" id="toggle-pentatonik-namen" type="button" aria-pressed="false">Notennamen einblenden</button></div><span class="score-image-wrap"><img id="pentatonik-tonstufen-image" src="assets/gitarre/pentatonik-einstieg-position1-tonstufen.svg" width="1000" height="460" loading="lazy" alt="C-Dur-Pentatonik in Dur-Position 1, mit Tonstufen 1, 2, 3, 5 und 6 beschriftet."></span></figure><div class="lesson-paper practice-note" data-practice="melodies"><h3>Übung 1.2 · Kleine Melodien in der ersten Oktave</h3><strong class="practice-letter">a</strong><p>Spiele C–D–E–D–C langsam aufwärts und zurück.</p>
+<div class="lesson-paper"><p>Du kannst dieselben Töne auch als Tonstufen und Intervalle benennen:</p><p><strong>C = 1 = Prime<br>D = 2 = große Sekunde<br>E = 3 = große Terz<br>G = 5 = Quinte<br>A = 6 = Sexte</strong></p><p>Die Zahl beschreibt die Stufe und den Abstand vom Grundton C.</p></div><figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Tonstufen"><button class="button" id="toggle-pentatonik-namen" type="button" aria-pressed="false">Notennamen einblenden</button></div><span class="score-image-wrap"><img id="pentatonik-tonstufen-image" src="assets/gitarre/pentatonik-einstieg-position1-tonstufen.svg" width="1000" height="460" loading="lazy" alt="C-Dur-Pentatonik in Dur-Position 1, mit Tonstufen 1, 2, 3, 5 und 6 beschriftet."></span></figure><div class="lesson-paper practice-note" data-practice="melodies"><h3>Übung 1.2 · Kleine Melodien in der ersten Oktave</h3><strong class="practice-letter">a</strong><p>Spiele C–D–E–D–C langsam aufwärts und zurück. Beginne mit 60 BPM. Die ersten vier Töne dauern je einen Schlag. Halte das letzte C als ganze Note vier Schläge lang. Zähle auch beim Halten weiter.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · C-Dur"><button type="button" class="button" data-step-play="einstieg-erste-melodie" data-events="[[[48],2,120],[[50],2,198],[[52],2,276],[[50],2,354],[[48],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · C-Dur"><button type="button" class="button" data-step-play="einstieg-erste-melodie" data-tempo="60 70" data-tonic="48" data-events="[[[48],2,120],[[50],2,198],[[52],2,276],[[50],2,354],[[48],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/einstieg-erste-melodie.svg" width="760" height="255" loading="lazy" alt="1–2–3–2–1 · C-Dur · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="melodies"><strong class="practice-letter">b</strong><p>Spiele C–E–G–E–C.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 1. Oktave"><button type="button" class="button" data-step-play="unten-13531" data-events="[[[48],2,120],[[52],2,196],[[55],2,271],[[52],2,346],[[48],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 1. Oktave"><button type="button" class="button" data-step-play="unten-13531" data-tempo="60 70" data-tonic="48" data-events="[[[48],2,120],[[52],2,196],[[55],2,271],[[52],2,346],[[48],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-unten-13531.svg" width="760" height="255" loading="lazy" alt="1–3–5–3–1 · 1. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="melodies"><strong class="practice-letter">c</strong><p>Spiele G–A–C–A–G.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 1. Oktave"><button type="button" class="button" data-step-play="unten-56865" data-events="[[[55],2,120],[[57],2,196],[[60],2,271],[[57],2,346],[[55],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 1. Oktave"><button type="button" class="button" data-step-play="unten-56865" data-tempo="60 70" data-tonic="48" data-events="[[[55],2,120],[[57],2,196],[[60],2,271],[[57],2,346],[[55],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-unten-56865.svg" width="760" height="255" loading="lazy" alt="5–6–8–6–5 · 1. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="melodies"><strong class="practice-letter">d</strong><p>Singe jede Melodie beim Spielen mit und präge dir ihren Klang ein.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · C-Dur"><button type="button" class="button" data-step-play="einstieg-erste-melodie" data-events="[[[48],2,120],[[50],2,198],[[52],2,276],[[50],2,354],[[48],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · C-Dur"><button type="button" class="button" data-step-play="einstieg-erste-melodie" data-tempo="60 70" data-tonic="48" data-events="[[[48],2,120],[[50],2,198],[[52],2,276],[[50],2,354],[[48],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/einstieg-erste-melodie.svg" width="760" height="255" loading="lazy" alt="1–2–3–2–1 · C-Dur · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 1. Oktave"><button type="button" class="button" data-step-play="unten-13531" data-events="[[[48],2,120],[[52],2,196],[[55],2,271],[[52],2,346],[[48],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 1. Oktave"><button type="button" class="button" data-step-play="unten-13531" data-tempo="60 70" data-tonic="48" data-events="[[[48],2,120],[[52],2,196],[[55],2,271],[[52],2,346],[[48],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-unten-13531.svg" width="760" height="255" loading="lazy" alt="1–3–5–3–1 · 1. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 1. Oktave"><button type="button" class="button" data-step-play="unten-56865" data-events="[[[55],2,120],[[57],2,196],[[60],2,271],[[57],2,346],[[55],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 1. Oktave"><button type="button" class="button" data-step-play="unten-56865" data-tempo="60 70" data-tonic="48" data-events="[[[55],2,120],[[57],2,196],[[60],2,271],[[57],2,346],[[55],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-unten-56865.svg" width="760" height="255" loading="lazy" alt="5–6–8–6–5 · 1. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="melodies"><strong class="practice-letter">e</strong><p>Spiele die Melodien aufwärts und abwärts gleichmäßig mit Metronom. Beginne langsam.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · C-Dur"><button type="button" class="button" data-step-play="einstieg-erste-melodie" data-events="[[[48],2,120],[[50],2,198],[[52],2,276],[[50],2,354],[[48],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · C-Dur"><button type="button" class="button" data-step-play="einstieg-erste-melodie" data-tempo="60 70" data-tonic="48" data-events="[[[48],2,120],[[50],2,198],[[52],2,276],[[50],2,354],[[48],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/einstieg-erste-melodie.svg" width="760" height="255" loading="lazy" alt="1–2–3–2–1 · C-Dur · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 1. Oktave"><button type="button" class="button" data-step-play="unten-13531" data-events="[[[48],2,120],[[52],2,196],[[55],2,271],[[52],2,346],[[48],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 1. Oktave"><button type="button" class="button" data-step-play="unten-13531" data-tempo="60 70" data-tonic="48" data-events="[[[48],2,120],[[52],2,196],[[55],2,271],[[52],2,346],[[48],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-unten-13531.svg" width="760" height="255" loading="lazy" alt="1–3–5–3–1 · 1. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 1. Oktave"><button type="button" class="button" data-step-play="unten-56865" data-events="[[[55],2,120],[[57],2,196],[[60],2,271],[[57],2,346],[[55],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 1. Oktave"><button type="button" class="button" data-step-play="unten-56865" data-tempo="60 70" data-tonic="48" data-events="[[[55],2,120],[[57],2,196],[[60],2,271],[[57],2,346],[[55],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-unten-56865.svg" width="760" height="255" loading="lazy" alt="5–6–8–6–5 · 1. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div></section>
-      <section id="lektion-2" class="course-content-chapter"><p class="eyebrow">Lektion 02</p><h2>Die zweite Oktave ergänzen.</h2><div class="lesson-paper"><p>In derselben Dur-Position 1 spielst du nun zwei Oktaven. Es sind dieselben Töne und dieselben Abstände: Die Tonfolge C–D–E–G–A–C wiederholt sich eine Oktave höher. Eine rote Kontur fasst das neue Griffmuster der zweiten Oktave zusammen.</p></div><figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Griffbrettansicht für beide Oktaven"></div><span class="score-image-wrap"><img src="assets/gitarre/pentatonik-einstieg-position1-zwei-oktaven.svg" width="1000" height="460" loading="lazy" alt="Zwei Oktaven der C-Dur-Pentatonik in Dur-Position 1. Neue Töne der oberen Oktave sind rot umrandet."></span><figcaption>Die einzelne rote Kontur umfasst das Griffmuster der zweiten Oktave, beginnend am gemeinsamen C auf der D-Saite und bis zum hohen C.</figcaption></figure><div class="lesson-paper practice-note" data-practice="upper-melodies"><h3>Übung 2.1 · Kleine Melodien in der zweiten Oktave</h3><strong class="practice-letter">a</strong><p>Spiele C–D–E–D–C eine Oktave höher.</p>
+      <section id="lektion-2" class="course-content-chapter"><p class="eyebrow">Lektion 02</p><h2>Die zweite Oktave ergänzen.</h2><div class="lesson-paper"><p>In derselben Dur-Position 1 spielst du nun zwei Oktaven.<br><strong>C–D–E–G–A–C</strong><br>wiederholt sich eine <a href="kurs-gitarre-02-noten-auf-dem-griffbrett-finden.html#zwoelf-toene" title="Was ist eine Oktave?" style="text-decoration:underline;text-underline-offset:.15em">Oktave<span aria-hidden="true">&nbsp;ⓘ</span></a> höher.</p></div><figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Griffbrettansicht für beide Oktaven"></div><span class="score-image-wrap"><img src="assets/gitarre/pentatonik-einstieg-position1-zwei-oktaven.svg" width="1000" height="460" loading="lazy" alt="Zwei Oktaven der C-Dur-Pentatonik in Dur-Position 1. Neue Töne der oberen Oktave sind rot umrandet."></span></figure><div class="lesson-paper practice-note" data-practice="upper-melodies"><h3>Übung 2.1 · Kleine Melodien in der zweiten Oktave</h3><strong class="practice-letter">a</strong><p>Spiele C–D–E–D–C eine Oktave höher.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-12321" data-events="[[[60],2,120],[[62],2,196],[[64],2,271],[[62],2,346],[[60],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-12321" data-tempo="70 80" data-tonic="60" data-events="[[[60],2,120],[[62],2,196],[[64],2,271],[[62],2,346],[[60],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oben-12321.svg" width="760" height="255" loading="lazy" alt="1–2–3–2–1 · 2. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="upper-melodies"><strong class="practice-letter">b</strong><p>Spiele C–E–G–E–C.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-13531" data-events="[[[60],2,120],[[64],2,196],[[67],2,271],[[64],2,346],[[60],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-13531" data-tempo="70 80" data-tonic="60" data-events="[[[60],2,120],[[64],2,196],[[67],2,271],[[64],2,346],[[60],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oben-13531.svg" width="760" height="255" loading="lazy" alt="1–3–5–3–1 · 2. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="upper-melodies"><strong class="practice-letter">c</strong><p>Spiele G–A–C–A–G.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 2. Oktave"><button type="button" class="button" data-step-play="oben-56865" data-events="[[[67],2,120],[[69],2,196],[[72],2,271],[[69],2,346],[[67],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 2. Oktave"><button type="button" class="button" data-step-play="oben-56865" data-tempo="70 80" data-tonic="60" data-events="[[[67],2,120],[[69],2,196],[[72],2,271],[[69],2,346],[[67],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oben-56865.svg" width="760" height="255" loading="lazy" alt="5–6–8–6–5 · 2. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="upper-melodies"><strong class="practice-letter">d</strong><p>Singe jede Melodie mit und präge dir die höhere Lage ein.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-12321" data-events="[[[60],2,120],[[62],2,196],[[64],2,271],[[62],2,346],[[60],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-12321" data-tempo="70 80" data-tonic="60" data-events="[[[60],2,120],[[62],2,196],[[64],2,271],[[62],2,346],[[60],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oben-12321.svg" width="760" height="255" loading="lazy" alt="1–2–3–2–1 · 2. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-13531" data-events="[[[60],2,120],[[64],2,196],[[67],2,271],[[64],2,346],[[60],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-13531" data-tempo="70 80" data-tonic="60" data-events="[[[60],2,120],[[64],2,196],[[67],2,271],[[64],2,346],[[60],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oben-13531.svg" width="760" height="255" loading="lazy" alt="1–3–5–3–1 · 2. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 2. Oktave"><button type="button" class="button" data-step-play="oben-56865" data-events="[[[67],2,120],[[69],2,196],[[72],2,271],[[69],2,346],[[67],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 2. Oktave"><button type="button" class="button" data-step-play="oben-56865" data-tempo="70 80" data-tonic="60" data-events="[[[67],2,120],[[69],2,196],[[72],2,271],[[69],2,346],[[67],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oben-56865.svg" width="760" height="255" loading="lazy" alt="5–6–8–6–5 · 2. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="upper-melodies"><strong class="practice-letter">e</strong><p>Spiele die Melodien aufwärts und abwärts mit Metronom.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-12321" data-events="[[[60],2,120],[[62],2,196],[[64],2,271],[[62],2,346],[[60],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–2–3–2–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-12321" data-tempo="70 80" data-tonic="60" data-events="[[[60],2,120],[[62],2,196],[[64],2,271],[[62],2,346],[[60],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oben-12321.svg" width="760" height="255" loading="lazy" alt="1–2–3–2–1 · 2. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-13531" data-events="[[[60],2,120],[[64],2,196],[[67],2,271],[[64],2,346],[[60],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="1–3–5–3–1 · 2. Oktave"><button type="button" class="button" data-step-play="oben-13531" data-tempo="70 80" data-tonic="60" data-events="[[[60],2,120],[[64],2,196],[[67],2,271],[[64],2,346],[[60],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oben-13531.svg" width="760" height="255" loading="lazy" alt="1–3–5–3–1 · 2. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 2. Oktave"><button type="button" class="button" data-step-play="oben-56865" data-events="[[[67],2,120],[[69],2,196],[[72],2,271],[[69],2,346],[[67],8,434]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="5–6–8–6–5 · 2. Oktave"><button type="button" class="button" data-step-play="oben-56865" data-tempo="70 80" data-tonic="60" data-events="[[[67],2,120],[[69],2,196],[[72],2,271],[[69],2,346],[[67],8,434]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oben-56865.svg" width="760" height="255" loading="lazy" alt="5–6–8–6–5 · 2. Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
-        </figure></div><div class="lesson-paper practice-note"><h3>Übung 2.2 · Beide Oktaven verbinden</h3><p>Spiele nun durchgehend aufwärts: 1–2–3–5–6–8–2–3–5–6–8 (C–D–E–G–A–C–D–E–G–A–C). Kehre anschließend auf demselben Weg zurück. Das C in der Mitte verbindet beide Oktaven. Singe die Folge zuerst mit und spiele sie dann gleichmäßig mit Metronom.</p>
+        </figure></div><div class="lesson-paper practice-note" data-practice="both-octaves"><h3>Übung 2.2 · Beide Oktaven verbinden</h3><strong class="practice-letter">a</strong><p>Spiele nun durchgehend aufwärts:<br><strong>1–2–3–5–6–8–2–3–5–6–8</strong><br><strong>C–D–E–G–A–C–D–E–G–A–C</strong><br>Singe die Folge zuerst mit und spiele sie dann gleichmäßig mit Metronom.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beide Oktaven · aufwärts"><button type="button" class="button" data-step-play="beide-auf" data-events="[[[48],2,120],[[50],2,169],[[52],2,219],[[55],2,268],[[57],2,329],[[60],2,379],[[62],2,428],[[64],2,477],[[67],2,539],[[69],2,588],[[72],4,637]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beide Oktaven · aufwärts"><button type="button" class="button" data-step-play="beide-auf" data-tempo="40 60" data-tonic="48" data-events="[[[48],2,120],[[50],2,169],[[52],2,219],[[55],2,268],[[57],2,329],[[60],2,379],[[62],2,428],[[64],2,477],[[67],2,539],[[69],2,588],[[72],4,637]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-beide-auf.svg" width="760" height="255" loading="lazy" alt="Beide Oktaven · aufwärts · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
+      </div>
+      <div class="lesson-paper practice-note" data-practice="both-octaves"><strong class="practice-letter">b</strong><p>Spiele nun durchgehend abwärts:<br><strong>8–6–5–3–2–8–6–5–3–2–1</strong><br><strong>C–A–G–E–D–C–A–G–E–D–C</strong><br>Singe die Folge zuerst mit und spiele sie dann gleichmäßig mit Metronom.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beide Oktaven · abwärts"><button type="button" class="button" data-step-play="beide-ab" data-events="[[[72],2,120],[[69],2,169],[[67],2,219],[[64],2,268],[[62],2,329],[[60],2,379],[[57],2,428],[[55],2,477],[[52],2,539],[[50],2,588],[[48],4,637]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beide Oktaven · abwärts"><button type="button" class="button" data-step-play="beide-ab" data-tempo="40 60" data-tonic="48" data-events="[[[72],2,120],[[69],2,169],[[67],2,219],[[64],2,268],[[62],2,329],[[60],2,379],[[57],2,428],[[55],2,477],[[52],2,539],[[50],2,588],[[48],4,637]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-beide-ab.svg" width="760" height="255" loading="lazy" alt="Beide Oktaven · abwärts · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div></section>
 
       <section id="lektion-9" class="course-content-chapter"><p class="eyebrow">Lektion 03</p><h2>Die Dur-Pentatonik in anderen Tonarten spielen.</h2>
-      <div class="lesson-paper"><p>Das Griffmuster bleibt gleich. Für eine andere Dur-Tonart verschiebst du es so, dass der Grundton auf der tiefen E-Saite den neuen Tonartnamen zeigt. Wir bleiben bei derselben Form und beginnen jetzt einmal auf A und einmal auf G.</p>
-      <p>Der <a href="kurs-gitarre-02-noten-auf-dem-griffbrett-finden.html">Grundkurs „Noten auf dem Griffbrett finden“</a> hilft dir, die neuen Grundtöne auf der E-Saite schnell zu finden. Das macht das Verschieben des Griffmusters deutlich leichter.</p></div>
-      <div class="lesson-paper practice-note"><h3>Übung 3.1 · A-Dur-Pentatonik</h3><p>Verschiebe das Griffmuster so, dass du auf der tiefen E-Saite mit A im fünften Bund beginnst. Spiele A–B–C#–E–F#–A aufwärts und zurück. Singe die Töne mit und präge dir den Klang von A als Grundton ein.</p>
+      <div class="lesson-paper"><p>Beim Verschieben bleibt der Fingersatz gleich. Du suchst einen neuen Grundton, festigst die vertrauten Bewegungen und wirst dabei schneller. Spiele pro Viertelschlag einen Ton. Halte die halbe Schlussnote zwei Schläge lang.</p><p>Beginne in jeder neuen Lage etwas langsamer. Nach drei sauberen, gleichmäßigen Durchgängen mit sicheren Saitenwechseln und lockerer Hand gehst du jeweils 5 BPM weiter.</p>
+      <p>Der <a href="kurs-gitarre-02-noten-auf-dem-griffbrett-finden.html">Grundkurs „Noten auf dem Griffbrett finden“</a> hilft dir, die neuen Grundtöne auf der E-Saite schnell zu finden.</p></div>
+      <figure class="notation degree-diagram pentatonic-solution-board" id="a-pentatonik-loesung" hidden><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"><button class="button pitch-label-toggle" type="button" title="Notennamen oder Tonstufen anzeigen" data-image="pentatonik-a-dur-position1-eine-oktave-image" data-names="assets/gitarre/pentatonik-a-dur-position1-eine-oktave.svg" data-degrees="assets/gitarre/pentatonik-a-dur-position1-eine-oktave-tonstufen.svg" aria-pressed="false" data-alt-names="A-Dur-Pentatonik auf dem Griffbrett, mit Notennamen A, B, C#, E, F# und A." data-alt-degrees="A-Dur-Pentatonik auf dem Griffbrett, mit Tonstufen 1, 2, 3, 5, 6 und 8.">Zahlen statt Notennamen</button></div><span class="score-image-wrap"><img id="pentatonik-a-dur-position1-eine-oktave-image" src="assets/gitarre/pentatonik-a-dur-position1-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="A-Dur-Pentatonik mit demselben Griffmuster wie die C-Dur-Pentatonik, eine Oktave von A bis A."></span></figure>
+      <div class="lesson-paper practice-note" data-practice="penta-a" data-reveal="a-pentatonik-loesung" data-smooth-reveal><h3>Übung 3.1 · A-Dur-Pentatonik</h3><strong class="practice-letter">a</strong><p>Finde A auf der tiefen E-Saite. Spiele von dort das Griffmuster der Dur-Pentatonik. Suche zuerst in Ruhe den Griffweg. Übe dann von <strong>50 bis 70 BPM</strong> in Vierteln.</p></div>
+      <div class="lesson-paper practice-note" data-practice="penta-a"><strong class="practice-letter">b</strong><p>Vergleiche dein Griffmuster mit der Grafik.<br>Singe die Töne mit und spüre den Ruhepunkt im Grundton.<br>Spiele danach die Übung, langsam und sauber. Erhöhe das Tempo erst, wenn du entspannt und sauber spielst.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="A-Dur-Pentatonik"><button type="button" class="button" data-step-play="penta-a-auf" data-events="[[[45],2,150],[[47],2,197],[[49],2,244],[[52],2,290],[[54],2,349],[[57],2,396],[[54],2,443],[[52],2,490],[[49],2,549],[[47],2,596],[[45],4,642]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="A-Dur-Pentatonik"><button type="button" class="button" data-step-play="penta-a-auf" data-tempo="50 70" data-tonic="45" data-events="[[[45],2,150],[[47],2,197],[[49],2,244],[[52],2,290],[[54],2,349],[[57],2,396],[[54],2,443],[[52],2,490],[[49],2,549],[[47],2,596],[[45],4,642]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-penta-a-auf.svg" width="760" height="255" loading="lazy" alt="A-Dur-Pentatonik · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-      <figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"><button class="button pitch-label-toggle" type="button" title="Notennamen oder Tonstufen anzeigen" data-image="pentatonik-a-dur-position1-eine-oktave-image" data-names="assets/gitarre/pentatonik-a-dur-position1-eine-oktave.svg" data-degrees="assets/gitarre/pentatonik-a-dur-position1-eine-oktave-tonstufen.svg" aria-pressed="false" data-alt-names="A-Dur-Pentatonik auf dem Griffbrett, mit Notennamen A, B, C#, E, F# und A." data-alt-degrees="A-Dur-Pentatonik auf dem Griffbrett, mit Tonstufen 1, 2, 3, 5, 6 und 8.">Zahlen statt Notennamen</button></div><span class="score-image-wrap"><img id="pentatonik-a-dur-position1-eine-oktave-image" src="assets/gitarre/pentatonik-a-dur-position1-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="A-Dur-Pentatonik mit demselben Griffmuster wie die C-Dur-Pentatonik, eine Oktave von A bis A."></span><p class="figure-hint">Ansicht: Notennamen oder Tonstufen.</p><figcaption>Gleiches Griffmuster, drei Bünde tiefer. Schalte zwischen Notennamen und Tonstufen um.</figcaption></figure>
-      <div class="lesson-paper practice-note"><h3>Übung 3.2 · G-Dur-Pentatonik</h3><p>Verschiebe dasselbe Griffmuster so, dass du auf der tiefen E-Saite mit G im dritten Bund beginnst. Spiele G–A–B–D–E–G aufwärts und zurück. Singe wieder mit und achte darauf, dass G jetzt der Ruhepunkt ist.</p>
+      <figure class="notation degree-diagram pentatonic-solution-board" id="g-pentatonik-loesung" hidden><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"><button class="button pitch-label-toggle" type="button" title="Notennamen oder Tonstufen anzeigen" data-image="pentatonik-g-dur-position1-eine-oktave-image" data-names="assets/gitarre/pentatonik-g-dur-position1-eine-oktave.svg" data-degrees="assets/gitarre/pentatonik-g-dur-position1-eine-oktave-tonstufen.svg" aria-pressed="false" data-alt-names="G-Dur-Pentatonik auf dem Griffbrett, mit Notennamen G, A, B, D, E und G." data-alt-degrees="G-Dur-Pentatonik auf dem Griffbrett, mit Tonstufen 1, 2, 3, 5, 6 und 8.">Zahlen statt Notennamen</button></div><span class="score-image-wrap"><img id="pentatonik-g-dur-position1-eine-oktave-image" src="assets/gitarre/pentatonik-g-dur-position1-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="G-Dur-Pentatonik mit demselben Griffmuster wie die C-Dur-Pentatonik, eine Oktave von G bis G."></span></figure>
+      <div class="lesson-paper practice-note" data-practice="penta-g" data-reveal="g-pentatonik-loesung"><h3>Übung 3.2 · G-Dur-Pentatonik</h3><strong class="practice-letter">a</strong><p>Finde G auf der tiefen E-Saite. Spiele von dort das Griffmuster der Dur-Pentatonik. Suche zuerst in Ruhe den Griffweg. Übe dann von <strong>60 bis 80 BPM</strong> in Vierteln.</p></div>
+      <div class="lesson-paper practice-note" data-practice="penta-g"><strong class="practice-letter">b</strong><p>Vergleiche dein Griffmuster mit der Grafik.<br>Spiele G–A–B–D–E–G aufwärts und zurück. Singe mit und spüre, wie die Melodie auf G zur Ruhe kommt.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="G-Dur-Pentatonik"><button type="button" class="button" data-step-play="penta-g-auf" data-events="[[[43],2,150],[[45],2,197],[[47],2,244],[[50],2,290],[[52],2,349],[[55],2,396],[[52],2,443],[[50],2,490],[[47],2,549],[[45],2,596],[[43],4,642]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="G-Dur-Pentatonik"><button type="button" class="button" data-step-play="penta-g-auf" data-tempo="60 80" data-tonic="43" data-events="[[[43],2,150],[[45],2,197],[[47],2,244],[[50],2,290],[[52],2,349],[[55],2,396],[[52],2,443],[[50],2,490],[[47],2,549],[[45],2,596],[[43],4,642]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-penta-g-auf.svg" width="760" height="255" loading="lazy" alt="G-Dur-Pentatonik · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-      <figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"><button class="button pitch-label-toggle" type="button" title="Notennamen oder Tonstufen anzeigen" data-image="pentatonik-g-dur-position1-eine-oktave-image" data-names="assets/gitarre/pentatonik-g-dur-position1-eine-oktave.svg" data-degrees="assets/gitarre/pentatonik-g-dur-position1-eine-oktave-tonstufen.svg" aria-pressed="false" data-alt-names="G-Dur-Pentatonik auf dem Griffbrett, mit Notennamen G, A, B, D, E und G." data-alt-degrees="G-Dur-Pentatonik auf dem Griffbrett, mit Tonstufen 1, 2, 3, 5, 6 und 8.">Zahlen statt Notennamen</button></div><span class="score-image-wrap"><img id="pentatonik-g-dur-position1-eine-oktave-image" src="assets/gitarre/pentatonik-g-dur-position1-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="G-Dur-Pentatonik mit demselben Griffmuster wie die C-Dur-Pentatonik, eine Oktave von G bis G."></span><p class="figure-hint">Ansicht: Notennamen oder Tonstufen.</p><figcaption>Gleiches Griffmuster, fünf Bünde tiefer. Schalte zwischen Notennamen und Tonstufen um.</figcaption></figure>
       </section></section>
       <section id="kapitel-2" class="course-content-chapter pentatonic-chapter"><header class="chapter-heading"><p class="eyebrow">Kapitel 02</p><h2>Dur-Tonleiter kennenlernen</h2></header>
       <section id="lektion-3" class="course-content-chapter"><p class="eyebrow">Lektion 01</p><h2>Von der Pentatonik zur Dur-Tonleiter.</h2><div class="scale-lesson-intro">
 <strong>Überblick</strong>
-<p>In dieser Lektion lernst du die Dur-Tonleiter direkt auf der Gitarre kennen. Du übst den Fingersatz und hörst, wie die Tonleiter klingt. Dafür brauchst du hier kein tieferes theoretisches Vorwissen.</p>
+<p>In dieser Lektion lernst du die Dur-Tonleiter direkt auf der Gitarre kennen. Du übst den Fingersatz und hörst, wie die Tonleiter klingt. Dafür brauchst du kein tieferes theoretisches Vorwissen.</p>
 <p>Wenn du genauer verstehen möchtest, wie Tonleitern aufgebaut sind, findest du die Hintergründe im Kurs <a href="kurs-melodie-1.html">Tonleitern und melodischer Aufbau</a>.</p>
 </div>
-<div class="lesson-paper"><p>Eine Dur-Tonleiter hat sieben verschiedene Töne. Danach beginnt die Folge in der nächsten Oktave wieder von vorn. In Gedanken kannst du die Tonfolge nach oben und unten unendlich weit fortsetzen. Irgendwann sind die Töne aber zu hoch oder zu tief, um sie noch zu hören.</p>
+<div class="lesson-paper"><p>Eine Dur-Tonleiter hat sieben verschiedene Töne. Danach beginnt die Folge in der nächsten Oktave wieder von vorn. In Gedanken kannst du die Tonfolge nach oben und unten unendlich weit fortsetzen. Irgendwann sind die Töne aber zu hoch bzw. zu tief, um sie noch zu hören.</p>
 <p><strong>C-Dur in zwei aufeinanderfolgenden Oktaven</strong></p>
 <div class="scale-rows"><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>A</span><span>B</span></div>
 <p>Du kannst die Reihe auch als <strong>1–2–3–4–5–6–7–1</strong> lesen. Beim nächsten C beginnt die Zählung wieder mit 1.</p>
-<div class="scale-rows"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>A</span><span>B</span></div>
+<div class="scale-rows scale-degrees"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>A</span><span>B</span></div>
 <p>Die Intervalle vom Grundton C aus</p><p><strong>C = 1 = Prime<br>D = 2 = Sekunde<br>E = 3 = große Terz<br>F = 4 = Quarte<br>G = 5 = Quinte<br>A = 6 = Sexte<br>B = 7 = Septime</strong></p>
 <p>Die Zahl benennt die Tonstufe und den Abstand vom Grundton.</p></div><div class="lesson-paper"><p>Die Dur-Pentatonik nutzt fünf der sieben Töne der Dur-Tonleiter.</p>
 <div class="scale-rows scale-comparison">
-  <strong>C-Dur-Pentatonik</strong>
-  <span>C</span><span>D</span><span>E</span><span class="gap">–</span><span>G</span><span>A</span><span class="gap">–</span>
-  <strong>C-Dur-Tonleiter</strong>
-  <span>C</span><span>D</span><span>E</span><span class="added">F</span><span>G</span><span>A</span><span class="added">B</span>
+  <strong>C-Dur-Pentatonik<button type="button" class="button" data-scale-play title="C-Dur-Pentatonik anhören">▶ Abspielen</button></strong>
+  <span data-degree="1">C</span><span data-degree="2">D</span><span data-degree="3">E</span><span class="gap" data-degree="–">–</span><span data-degree="5">G</span><span data-degree="6">A</span><span class="gap" data-degree="–">–</span>
+  <strong>C-Dur-Tonleiter<button type="button" class="button" data-scale-play title="C-Dur-Tonleiter anhören">▶ Abspielen</button></strong>
+  <span data-degree="1">C</span><span data-degree="2">D</span><span data-degree="3">E</span><span class="added" data-degree="4">F</span><span data-degree="5">G</span><span data-degree="6">A</span><span class="added" data-degree="7">B</span>
+</div><span role="status" data-scale-status></span>
 </div>
-</div><div class="lesson-paper practice-note" data-practice="major-scale"><h3>Übung 1.1 · F und B ergänzen</h3><strong class="practice-letter">a</strong><p>Wähle „+ F/B“, um die zwei fehlenden Töne in derselben Griffbrettgrafik zu sehen. Wir ergänzen zunächst nur die tiefe Oktave. Der Melodiefingersatz folgt weiter der Regel: Jeder Finger hat seinen Bund und wechselt nur die Saite.</p>
+<div class="lesson-paper practice-note">
+  <h3>Neue Tonstufen hören und greifen
+    <span class="listening-pitches"><span>4</span><span>7</span><span>F</span><span>B</span></span>
+  </h3>
+  <p>Blende die beiden Töne mit „+ F/B“ ein. Schau dir den Fingersatz an und greife beide Töne ein paarmal langsam.</p>
+  <p><strong>Hör genau hin.</strong> Spiele zuerst diese Folge:
+    <strong class="listening-pitches"><span>3</span><span>4</span><span>5</span><span>E</span><span>F</span><span>G</span></strong>
+  </p>
+  <p>Spiele danach diese Folge:
+    <strong class="listening-pitches"><span>6</span><span>7</span><span>8</span><span>A</span><span>B</span><span>C</span></strong>
+  </p>
+  <p>Wie klingt der neue Ton jeweils zwischen den beiden vertrauten Tönen?</p>
+</div>
+<div class="pentatonic-intro-scale-diagram degree-diagram"><div class="degree-controls" role="group" aria-label="Griffbrettansicht"><button class="button" id="toggle-fehlende-toene" title="F und B ein- oder ausblenden" type="button" aria-expanded="false">F und B einblenden</button> <button class="button" id="toggle-tonstufen" title="Zwischen Tonstufen und Notennamen wechseln" type="button" aria-pressed="false">Zahlen statt Notennamen</button></div><img class="pentatonic-intro-base" src="assets/gitarre/pentatonik-einstieg-position1-eine-oktave.svg" width="1000" height="460" alt="C-Dur-Pentatonik-Griffbrett in Dur-Position 1; die neuen Töne F und B erscheinen auf Knopfdruck."><svg class="pentatonic-intro-overlay" viewBox="0 0 1000 460" aria-hidden="true"><g font-family="Arial,sans-serif" text-anchor="middle" font-size="14" font-weight="700"><g data-extra-note><circle cx="565" cy="340" r="17" fill="hsl(165 100% 25%)" stroke="#657c67" stroke-width="1.5"/><text data-letter="F" data-degree="4" x="565" y="345" fill="#fff">F</text><text x="565" y="372" font-size="12" fill="#202e31">M</text></g><g data-extra-note><circle cx="615" cy="285" r="17" fill="hsl(330 78% 55%)" stroke="#657c67" stroke-width="1.5"/><text data-letter="B" data-degree="7" x="615" y="290" fill="#fff">B</text><text x="615" y="317" font-size="12" fill="#202e31">R</text></g></g></svg></div><p id="fehlende-toene-status" aria-live="polite"></p>
+<div class="lesson-paper practice-note" data-practice="major-scale"><h3>Übung 1.1 · F und B ergänzen</h3><strong class="practice-letter">a</strong><ul class="practice-steps">
+  <li>Anhören</li>
+  <li>Nachsingen</li>
+  <li>Griffweg finden</li>
+  <li>F und B erst ohne Metronom einbauen, dann mit 40 BPM starten</li>
+  <li>Entspannt und sauber spielen</li>
+</ul>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C-Dur · aufwärts"><button type="button" class="button" data-step-play="dur-c-auf" data-events="[[[48],2,120],[[50],2,196],[[52],2,271],[[53],2,346],[[55],2,434],[[57],2,510],[[59],2,585],[[60],2,660]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C-Dur · aufwärts"><button type="button" class="button" data-step-play="dur-c-auf" data-tempo="40 60" data-tonic="48" data-events="[[[48],2,120],[[50],2,196],[[52],2,271],[[53],2,346],[[55],2,434],[[57],2,510],[[59],2,585],[[60],2,660]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-dur-c-auf.svg" width="760" height="255" loading="lazy" alt="C-Dur · aufwärts · Noten und Tabulatur"></span></span><span role="status"></span>
-        </figure></div><div class="pentatonic-intro-scale-diagram degree-diagram"><div class="degree-controls" role="group" aria-label="Griffbrettansicht"><button class="button" id="toggle-fehlende-toene" title="F und B ein- oder ausblenden" type="button" aria-expanded="false">F und B einblenden</button> <button class="button" id="toggle-tonstufen" title="Zwischen Tonstufen und Notennamen wechseln" type="button" aria-pressed="false">Zahlen statt Notennamen</button></div><img class="pentatonic-intro-base" src="assets/gitarre/pentatonik-einstieg-position1-eine-oktave.svg" width="1000" height="460" alt="C-Dur-Pentatonik-Griffbrett in Dur-Position 1; die neuen Töne F und B erscheinen auf Knopfdruck."><svg class="pentatonic-intro-overlay" viewBox="0 0 1000 460" aria-hidden="true"><g font-family="Arial,sans-serif" text-anchor="middle" font-size="14" font-weight="700"><g data-extra-note><circle cx="565" cy="340" r="17" fill="hsl(165 100% 25%)" stroke="#657c67" stroke-width="1.5"/><text data-letter="F" data-degree="4" x="565" y="345" fill="#fff">F</text><text x="565" y="372" font-size="12" fill="#202e31">M</text></g><g data-extra-note><circle cx="615" cy="285" r="17" fill="hsl(330 78% 55%)" stroke="#657c67" stroke-width="1.5"/><text data-letter="B" data-degree="7" x="615" y="290" fill="#fff">B</text><text x="615" y="317" font-size="12" fill="#202e31">R</text></g></g></svg></div><p id="fehlende-toene-status" aria-live="polite"></p>
-<aside class="music-principles" aria-labelledby="principles-heading">
+        </figure></div>
+<aside class="music-principles" hidden aria-labelledby="principles-heading">
   <div class="principles-ornament" aria-hidden="true">✦</div>
   <p id="principles-heading"><strong>Prinzipien des Übens</strong></p>
   <ol>
     <li>Wenn ich etwas nicht spielen kann, habe ich entweder den Griffweg noch nicht verstanden oder ich spiele zu schnell.</li>
     <li>Ich gehe den Griffweg Ton für Ton durch und wähle ein Tempo, in dem mir die Bewegung gelingt.</li>
     <li>Ich drücke nur so fest wie nötig und spanne keine Körperteile unnötig an.</li>
+    <li>Ich erhöhe um 5 BPM, wenn mir drei Durchgänge in Folge gelingen. Jeder Ton klingt sauber und sitzt im Takt. Meine Finger bewegen sich flüssig, die Saitenwechsel sind sicher und ich bleibe entspannt.</li>
+    <li>Geht etwas davon verloren, kehre ich zum letzten sicheren Tempo zurück.</li>
   </ol>
 </aside>
-<div class="lesson-paper practice-note" data-practice="major-scale"><strong class="practice-letter">b</strong><p>Spiele C–D–E–F–G–A–B–C zunächst ohne festes Timing aufwärts und abwärts. Achte auf den Fingersatz, eine entspannte Hand und gleichmäßigen Druck.</p>
+<div class="lesson-paper practice-note" data-practice="major-scale"><strong class="practice-letter">b</strong><p>Beginne beim hohen C und spiele die Tonleiter dreimal langsam und sauber abwärts: <strong>C–B–A–G–F–E–D–C</strong>. Stampfe weiter gleichmäßige Viertel und spiele pro Fußschlag einen Ton.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Dur-Tonleiter · hin und zurück"><button type="button" class="button" data-step-play="dur-zurueck" data-events="[[[48],2,120],[[50],2,156],[[52],2,192],[[53],2,229],[[55],2,277],[[57],2,313],[[59],2,350],[[60],2,386],[[59],2,434],[[57],2,470],[[55],2,506],[[53],2,543],[[52],2,591],[[50],2,627],[[48],4,664]]">▶ Abspielen</button></div>
-          <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-dur-zurueck.svg" width="760" height="255" loading="lazy" alt="Dur-Tonleiter · hin und zurück · Noten und Tabulatur"></span></span><span role="status"></span>
-        </figure></div>
-<div class="lesson-paper practice-note" data-practice="major-scale"><strong class="practice-letter">c</strong><p>Stampfe mit dem Fuß gleichmäßige Viertel. Spiele bei jedem Fußschlag einen Ton. Spiele die Tonleiter dreimal langsam und sauber aufwärts: <strong>C–D–E–F–G–A–B–C</strong>.</p>
-<p>Wähle das Tempo so, dass du jeden Ton sauber greifen kannst und dein Fuß im Takt bleibt.</p>
-        <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C-Dur · aufwärts"><button type="button" class="button" data-step-play="dur-c-auf" data-events="[[[48],2,120],[[50],2,196],[[52],2,271],[[53],2,346],[[55],2,434],[[57],2,510],[[59],2,585],[[60],2,660]]">▶ Abspielen</button></div>
-          <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-dur-c-auf.svg" width="760" height="255" loading="lazy" alt="C-Dur · aufwärts · Noten und Tabulatur"></span></span><span role="status"></span>
-        </figure></div>
-<div class="lesson-paper practice-note" data-practice="major-scale"><strong class="practice-letter">d</strong><p>Beginne beim hohen C und spiele die Tonleiter dreimal langsam und sauber abwärts: <strong>C–B–A–G–F–E–D–C</strong>. Stampfe weiter gleichmäßige Viertel und spiele pro Fußschlag einen Ton.</p>
-        <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C-Dur · abwärts"><button type="button" class="button" data-step-play="dur-c-ab" data-events="[[[60],2,120],[[59],2,196],[[57],2,271],[[55],2,346],[[53],2,434],[[52],2,510],[[50],2,585],[[48],2,660]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C-Dur · abwärts"><button type="button" class="button" data-step-play="dur-c-ab" data-tempo="40 60" data-tonic="48" data-events="[[[60],2,120],[[59],2,196],[[57],2,271],[[55],2,346],[[53],2,434],[[52],2,510],[[50],2,585],[[48],2,660]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-dur-c-ab.svg" width="760" height="255" loading="lazy" alt="C-Dur · abwärts · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-<div class="lesson-paper practice-note"><h3>Übung 1.2 · Kinderlied-Melodien in der ersten Oktave</h3><p>Spiele die kurzen Melodieausschnitte und singe sie danach mit. Jedes Beispiel zeigt die Noten im Violinschlüssel und darunter die passende Tabulatur. Auf der Gitarre klingt die notierte Melodie eine Oktave tiefer.</p></div>
+<div class="lesson-paper practice-note" data-practice="major-scale"><strong class="practice-letter">c</strong><p>Spiele die Tonleiter aufwärts und abwärts. Schlage das hohe C am Anfang von Takt 3 noch einmal an (D-Saite, 10. Bund). Höre bewusst auf den Grundton, bevor du abwärts spielst.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Hänschen klein · erste Oktave"><button type="button" class="button" data-step-play="einstieg-haenschen-klein-erste-oktave" data-events="[[[55],2,112],[[52],2,150],[[52],4,188],[[53],2,269],[[50],2,307],[[50],4,345],[[48],2,426],[[50],2,464],[[52],2,502],[[53],2,540],[[55],2,583],[[55],2,621],[[55],4,659]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Dur-Tonleiter · hin und zurück"><button type="button" class="button" data-step-play="dur-zurueck" data-tempo="40 60" data-tonic="48" data-events="[[[48],2,120],[[50],2,156],[[52],2,192],[[53],2,229],[[55],2,277],[[57],2,313],[[59],2,350],[[60],2,386],[[60],2,434],[[59],2,470],[[57],2,506],[[55],2,543],[[53],2,591],[[52],2,627],[[50],2,664],[[48],2,700]]">▶ Abspielen</button></div>
+          <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-dur-zurueck.svg?v=16-viertel" width="760" height="255" loading="lazy" alt="Dur-Tonleiter · hin und zurück · Noten und Tabulatur"></span></span><span role="status"></span>
+        </figure></div>
+<div class="lesson-paper practice-note"><h3>Übung 1.2 · Kinderlied-Melodien in der ersten Oktave</h3><p>Spiele die kurzen Melodieausschnitte und singe sie danach mit. Starte bei 60 BPM und arbeite dich bis 70 BPM vor. Zähle für eine Viertelnote einen Schlag, für eine halbe zwei und für eine ganze vier. Jedes Beispiel zeigt die Noten im Violinschlüssel und darunter die passende Tabulatur. Auf der Gitarre klingt die notierte Melodie eine Oktave tiefer.</p></div>
+        <figure class="notation degree-diagram melody-step-score">
+          <div class="degree-controls" role="group" aria-label="Hänschen klein · erste Oktave"><button type="button" class="button" data-step-play="einstieg-haenschen-klein-erste-oktave" data-tempo="60 70" data-tonic="48" data-events="[[[55],2,112],[[52],2,150],[[52],4,188],[[53],2,269],[[50],2,307],[[50],4,345],[[48],2,426],[[50],2,464],[[52],2,502],[[53],2,540],[[55],2,583],[[55],2,621],[[55],4,659]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/einstieg-haenschen-klein-erste-oktave.svg" width="760" height="255" loading="lazy" alt="Hänschen klein · erste Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
-        <figcaption>Hänschen klein · erste Oktave · Notation und Tabulatur</figcaption></figure>
+        </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · erste Oktave"><button type="button" class="button" data-step-play="einstieg-alle-meine-entchen-erste-oktave" data-events="[[[48],2,112],[[50],2,150],[[52],2,188],[[53],2,226],[[55],4,269],[[55],4,345],[[57],2,426],[[57],2,464],[[57],2,502],[[57],2,540],[[55],8,583]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · erste Oktave"><button type="button" class="button" data-step-play="einstieg-alle-meine-entchen-erste-oktave" data-tempo="60 70" data-tonic="48" data-events="[[[48],2,112],[[50],2,150],[[52],2,188],[[53],2,226],[[55],4,269],[[55],4,345],[[57],2,426],[[57],2,464],[[57],2,502],[[57],2,540],[[55],8,583]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/einstieg-alle-meine-entchen-erste-oktave.svg" width="760" height="255" loading="lazy" alt="Alle meine Entchen · erste Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
-        <figcaption>Alle meine Entchen · erste Oktave · Notation und Tabulatur</figcaption></figure>
+        </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Bruder Jakob · erste Oktave"><button type="button" class="button" data-step-play="einstieg-bruder-jakob-erste-oktave" data-events="[[[48],2,112],[[50],2,188],[[52],2,264],[[48],2,340],[[48],2,426],[[50],2,502],[[52],2,578],[[48],2,654]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Bruder Jakob · erste Oktave"><button type="button" class="button" data-step-play="einstieg-bruder-jakob-erste-oktave" data-tempo="60 70" data-tonic="48" data-events="[[[48],2,112],[[50],2,188],[[52],2,264],[[48],2,340],[[48],2,426],[[50],2,502],[[52],2,578],[[48],2,654]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/einstieg-bruder-jakob-erste-oktave.svg" width="760" height="255" loading="lazy" alt="Bruder Jakob · erste Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
-        <figcaption>Bruder Jakob · erste Oktave · Notation und Tabulatur</figcaption></figure><div class="lesson-paper practice-note"><h3>Übung 1.3 · F und B in der zweiten Oktave</h3><p>Nun sind auch die fehlenden Töne in der zweiten Oktave ergänzt. F und B sind wieder rot umrandet.</p>
+        </figure><div class="lesson-paper practice-note"><h3>Übung 1.3 · F und B in der zweiten Oktave</h3><p>Nun sind auch die fehlenden Töne in der zweiten Oktave ergänzt. F und B sind wieder rot umrandet.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C-Dur · zweite Oktave"><button type="button" class="button" data-step-play="dur-oben" data-events="[[[60],2,120],[[62],2,196],[[64],2,271],[[65],2,346],[[67],2,434],[[69],2,510],[[71],2,585],[[72],2,660]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C-Dur · zweite Oktave"><button type="button" class="button" data-step-play="dur-oben" data-tempo="40 60" data-tonic="60" data-events="[[[60],2,120],[[62],2,196],[[64],2,271],[[65],2,346],[[67],2,434],[[69],2,510],[[71],2,585],[[72],2,660]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-dur-oben.svg" width="760" height="255" loading="lazy" alt="C-Dur · zweite Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
-        </figure></div><figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"></div><span class="score-image-wrap"><img src="assets/gitarre/c-dur-tonleiter-einstieg-zwei-oktaven.svg" width="1000" height="460" loading="lazy" alt="C-Dur-Tonleiter in Dur-Position 1 über zwei Oktaven. Die ergänzten Töne F und B sind rot umrandet."></span><figcaption>Die Dur-Tonleiter über zwei Oktaven; F und B ergänzen die Pentatonik.</figcaption></figure><div class="lesson-paper practice-note"><h3>Übung 1.4 · Dieselben Melodien in der zweiten Oktave</h3><p>Spiele und singe dieselben Ausschnitte nun eine Oktave höher. Lies die Notation und vergleiche sie mit den Griffen in der Tabulatur.</p></div>
+        </figure></div><figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"></div><span class="score-image-wrap"><img src="assets/gitarre/c-dur-tonleiter-einstieg-zwei-oktaven.svg" width="1000" height="460" loading="lazy" alt="C-Dur-Tonleiter in Dur-Position 1 über zwei Oktaven. Die ergänzten Töne F und B sind rot umrandet."></span></figure><div class="lesson-paper practice-note"><h3>Übung 1.4 · Dieselben Melodien in der zweiten Oktave</h3><p>Spiele und singe dieselben Ausschnitte nun eine Oktave höher. Beginne bei 70 BPM. Bleiben die Saitenwechsel auch in der höheren Lage sicher, steigere dich über 75 auf 80 BPM. Lies die Notation und vergleiche sie mit den Griffen in der Tabulatur.</p></div>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Hänschen klein · zweite Oktave"><button type="button" class="button" data-step-play="einstieg-haenschen-klein-zweite-oktave" data-events="[[[67],2,112],[[64],2,150],[[64],4,188],[[65],2,269],[[62],2,307],[[62],4,345],[[60],2,426],[[62],2,464],[[64],2,502],[[65],2,540],[[67],2,583],[[67],2,621],[[67],4,659]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Hänschen klein · zweite Oktave"><button type="button" class="button" data-step-play="einstieg-haenschen-klein-zweite-oktave" data-tempo="70 80" data-tonic="60" data-events="[[[67],2,112],[[64],2,150],[[64],4,188],[[65],2,269],[[62],2,307],[[62],4,345],[[60],2,426],[[62],2,464],[[64],2,502],[[65],2,540],[[67],2,583],[[67],2,621],[[67],4,659]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/einstieg-haenschen-klein-zweite-oktave.svg" width="760" height="255" loading="lazy" alt="Hänschen klein · zweite Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
-        <figcaption>Hänschen klein · zweite Oktave · Notation und Tabulatur</figcaption></figure>
+        </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · zweite Oktave"><button type="button" class="button" data-step-play="einstieg-alle-meine-entchen-zweite-oktave" data-events="[[[60],2,112],[[62],2,150],[[64],2,188],[[65],2,226],[[67],4,269],[[67],4,345],[[69],2,426],[[69],2,464],[[69],2,502],[[69],2,540],[[67],8,583]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · zweite Oktave"><button type="button" class="button" data-step-play="einstieg-alle-meine-entchen-zweite-oktave" data-tempo="70 80" data-tonic="60" data-events="[[[60],2,112],[[62],2,150],[[64],2,188],[[65],2,226],[[67],4,269],[[67],4,345],[[69],2,426],[[69],2,464],[[69],2,502],[[69],2,540],[[67],8,583]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/einstieg-alle-meine-entchen-zweite-oktave.svg" width="760" height="255" loading="lazy" alt="Alle meine Entchen · zweite Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
-        <figcaption>Alle meine Entchen · zweite Oktave · Notation und Tabulatur</figcaption></figure>
+        </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Bruder Jakob · zweite Oktave"><button type="button" class="button" data-step-play="einstieg-bruder-jakob-zweite-oktave" data-events="[[[60],2,112],[[62],2,188],[[64],2,264],[[60],2,340],[[60],2,426],[[62],2,502],[[64],2,578],[[60],2,654]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Bruder Jakob · zweite Oktave"><button type="button" class="button" data-step-play="einstieg-bruder-jakob-zweite-oktave" data-tempo="70 80" data-tonic="60" data-events="[[[60],2,112],[[62],2,188],[[64],2,264],[[60],2,340],[[60],2,426],[[62],2,502],[[64],2,578],[[60],2,654]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/einstieg-bruder-jakob-zweite-oktave.svg" width="760" height="255" loading="lazy" alt="Bruder Jakob · zweite Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
-        <figcaption>Bruder Jakob · zweite Oktave · Notation und Tabulatur</figcaption></figure></section>
+        </figure></section>
 
 
       <section id="lektion-8" class="course-content-chapter"><p class="eyebrow">Lektion 02</p><h2>Die Dur-Tonleiter in anderen Tonarten spielen.</h2>
-      <div class="lesson-paper"><p>Auch bei der vollständigen Dur-Tonleiter bleibt das Griffmuster gleich. Verschiebe das Griffmuster so, dass der Grundton auf der tiefen E-Saite zum gewünschten Tonartnamen passt. Die zusätzlichen Töne der Dur-Tonleiter rücken mit dem Griffmuster mit.</p></div>
+      <div class="lesson-paper"><p>Auch bei der vollständigen Dur-Tonleiter bleibt das Griffmuster gleich. Verschiebe das Griffmuster so, dass der Grundton auf der tiefen E-Saite zum gewünschten Tonartnamen passt. Die zusätzlichen Töne der Dur-Tonleiter rücken mit dem Griffmuster mit. Nutze dieselben Tempostufen wie bei der Pentatonik. Spiele in C-Dur von 40 bis 60 BPM, in A-Dur von 50 bis 70 BPM und in G-Dur von 60 bis 80 BPM. Spiele die Viertel mit je einem Anschlag pro Klick und halte die halbe Schlussnote in A- und G-Dur zwei Klicks lang.</p></div>
       <div class="lesson-paper practice-note"><h3>Übung 2.1 · A-Dur-Tonleiter</h3><p>Beginne mit A im fünften Bund der tiefen E-Saite. Spiele A–B–C#–D–E–F#–G#–A aufwärts und zurück. Achte auf die beiden Halbtonschritte zwischen C#–D und G#–A.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="A-Dur"><button type="button" class="button" data-step-play="dur-a-auf" data-events="[[[45],2,150],[[47],2,184],[[49],2,219],[[50],2,253],[[52],2,300],[[54],2,334],[[56],2,368],[[57],2,403],[[56],2,449],[[54],2,483],[[52],2,518],[[50],2,552],[[49],2,598],[[47],2,633],[[45],4,667]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="A-Dur"><button type="button" class="button" data-step-play="dur-a-auf" data-tempo="50 70" data-tonic="45" data-events="[[[45],2,150],[[47],2,184],[[49],2,219],[[50],2,253],[[52],2,300],[[54],2,334],[[56],2,368],[[57],2,403],[[56],2,449],[[54],2,483],[[52],2,518],[[50],2,552],[[49],2,598],[[47],2,633],[[45],4,667]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-dur-a-auf.svg" width="760" height="255" loading="lazy" alt="A-Dur · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-      <figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"><button class="button pitch-label-toggle" type="button" title="Notennamen oder Tonstufen anzeigen" data-image="a-dur-tonleiter-eine-oktave-image" data-names="assets/gitarre/a-dur-tonleiter-eine-oktave.svg" data-degrees="assets/gitarre/a-dur-tonleiter-eine-oktave-tonstufen.svg" aria-pressed="false" data-alt-names="A-Dur-Tonleiter auf dem Griffbrett, mit Notennamen A, B, C#, D, E, F#, G# und A." data-alt-degrees="A-Dur-Tonleiter auf dem Griffbrett, mit Tonstufen 1 bis 8.">Zahlen statt Notennamen</button></div><span class="score-image-wrap"><img id="a-dur-tonleiter-eine-oktave-image" src="assets/gitarre/a-dur-tonleiter-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="A-Dur-Tonleiter von A bis A mit demselben verschobenen Griffmuster wie C-Dur."></span><p class="figure-hint">Ansicht: Notennamen oder Tonstufen.</p><figcaption>A-Dur · Schalte zwischen Notennamen und Tonstufen um.</figcaption></figure>
+      <figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"><button class="button pitch-label-toggle" type="button" title="Notennamen oder Tonstufen anzeigen" data-image="a-dur-tonleiter-eine-oktave-image" data-names="assets/gitarre/a-dur-tonleiter-eine-oktave.svg" data-degrees="assets/gitarre/a-dur-tonleiter-eine-oktave-tonstufen.svg" aria-pressed="false" data-alt-names="A-Dur-Tonleiter auf dem Griffbrett, mit Notennamen A, B, C#, D, E, F#, G# und A." data-alt-degrees="A-Dur-Tonleiter auf dem Griffbrett, mit Tonstufen 1 bis 8.">Zahlen statt Notennamen</button></div><span class="score-image-wrap"><img id="a-dur-tonleiter-eine-oktave-image" src="assets/gitarre/a-dur-tonleiter-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="A-Dur-Tonleiter von A bis A mit demselben verschobenen Griffmuster wie C-Dur."></span></figure>
       <div class="lesson-paper practice-note"><h3>Übung 2.2 · G-Dur-Tonleiter</h3><p>Beginne mit G im dritten Bund der tiefen E-Saite. Spiele G–A–B–C–D–E–F#–G aufwärts und zurück. Achte auf die Halbtonschritte zwischen B–C und F#–G.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="G-Dur"><button type="button" class="button" data-step-play="dur-g-auf" data-events="[[[43],2,150],[[45],2,184],[[47],2,219],[[48],2,253],[[50],2,300],[[52],2,334],[[54],2,368],[[55],2,403],[[54],2,449],[[52],2,483],[[50],2,518],[[48],2,552],[[47],2,598],[[45],2,633],[[43],4,667]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="G-Dur"><button type="button" class="button" data-step-play="dur-g-auf" data-tempo="60 80" data-tonic="43" data-events="[[[43],2,150],[[45],2,184],[[47],2,219],[[48],2,253],[[50],2,300],[[52],2,334],[[54],2,368],[[55],2,403],[[54],2,449],[[52],2,483],[[50],2,518],[[48],2,552],[[47],2,598],[[45],2,633],[[43],4,667]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-dur-g-auf.svg" width="760" height="255" loading="lazy" alt="G-Dur · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-      <figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"><button class="button pitch-label-toggle" type="button" title="Notennamen oder Tonstufen anzeigen" data-image="g-dur-tonleiter-eine-oktave-image" data-names="assets/gitarre/g-dur-tonleiter-eine-oktave.svg" data-degrees="assets/gitarre/g-dur-tonleiter-eine-oktave-tonstufen.svg" aria-pressed="false" data-alt-names="G-Dur-Tonleiter auf dem Griffbrett, mit Notennamen G, A, B, C, D, E, F# und G." data-alt-degrees="G-Dur-Tonleiter auf dem Griffbrett, mit Tonstufen 1 bis 8.">Zahlen statt Notennamen</button></div><span class="score-image-wrap"><img id="g-dur-tonleiter-eine-oktave-image" src="assets/gitarre/g-dur-tonleiter-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="G-Dur-Tonleiter von G bis G mit demselben verschobenen Griffmuster wie C-Dur."></span><p class="figure-hint">Ansicht: Notennamen oder Tonstufen.</p><figcaption>G-Dur · Schalte zwischen Notennamen und Tonstufen um.</figcaption></figure>
+      <figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"><button class="button pitch-label-toggle" type="button" title="Notennamen oder Tonstufen anzeigen" data-image="g-dur-tonleiter-eine-oktave-image" data-names="assets/gitarre/g-dur-tonleiter-eine-oktave.svg" data-degrees="assets/gitarre/g-dur-tonleiter-eine-oktave-tonstufen.svg" aria-pressed="false" data-alt-names="G-Dur-Tonleiter auf dem Griffbrett, mit Notennamen G, A, B, C, D, E, F# und G." data-alt-degrees="G-Dur-Tonleiter auf dem Griffbrett, mit Tonstufen 1 bis 8.">Zahlen statt Notennamen</button></div><span class="score-image-wrap"><img id="g-dur-tonleiter-eine-oktave-image" src="assets/gitarre/g-dur-tonleiter-eine-oktave.svg" width="1000" height="460" loading="lazy" alt="G-Dur-Tonleiter von G bis G mit demselben verschobenen Griffmuster wie C-Dur."></span></figure>
       <div class="lesson-paper practice-note"><p>Präge dir für jede Tonart zuerst den Grundton auf der tiefen E-Saite ein. Dann verschiebst du das gelernte Griffmuster und spielst die Tonleiter langsam aufwärts und abwärts.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C-Dur · aufwärts"><button type="button" class="button" data-step-play="dur-c-auf" data-events="[[[48],2,120],[[50],2,196],[[52],2,271],[[53],2,346],[[55],2,434],[[57],2,510],[[59],2,585],[[60],2,660]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C-Dur · aufwärts"><button type="button" class="button" data-step-play="dur-c-auf" data-tempo="40 60" data-tonic="48" data-events="[[[48],2,120],[[50],2,196],[[52],2,271],[[53],2,346],[[55],2,434],[[57],2,510],[[59],2,585],[[60],2,660]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-dur-c-auf.svg" width="760" height="255" loading="lazy" alt="C-Dur · aufwärts · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       </section>
       <section id="lektion-12" class="course-content-chapter"><p class="eyebrow">Lektion 03</p><h2>Kinder- und Weihnachtslieder in Dur spielen.</h2>
-      <div class="lesson-paper practice-note"><p>Wähle ein Lied, das du singen kannst. Singe die erste Zeile und spiele sie Ton für Ton mit dem <strong>Melodiefingersatz</strong> nach. Jeder Finger bleibt seinem Bund zugeordnet.</p><p class="score-example-label">Beispiel für einen Liedanfang</p>
+      <div class="lesson-paper practice-note"><p>Wähle ein Lied, das du singen kannst. Übe erst eine Zeile, dann das ganze Lied. Die BPM-Zahl bezieht sich immer auf die Viertelnote. Zwei Achtel passen auf einen Viertelschlag. Sprich dazu „eins und, zwei und“. Bei punktierten Vierteln hältst du den Ton drei Achtel lang.</p>
+      <p>Beginne schwierige Stellen bei 60 BPM. Gehe in 5er-Schritten über 70 und 80 BPM weiter. Dein Ziel ist eine vollständige Melodie bei <strong>90 BPM</strong>. Wähle dafür zuerst ein Lied mit wenigen schnellen Noten, etwa „Alle meine Entchen“. Bei einem neuen Rhythmus darfst du wieder langsamer beginnen.</p><p>Singe die erste Zeile und spiele sie Ton für Ton mit dem <strong>Melodiefingersatz</strong> nach. Jeder Finger bleibt seinem Bund zugeordnet.</p><p class="score-example-label">Beispiel für einen Liedanfang</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · C-Dur"><button type="button" class="button" data-step-play="entchen-c" data-events="[[[48],2,120],[[50],2,196],[[52],2,271],[[53],2,346],[[55],4,434],[[55],4,585]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · C-Dur"><button type="button" class="button" data-step-play="entchen-c" data-tempo="70 80" data-tonic="48" data-events="[[[48],2,120],[[50],2,196],[[52],2,271],[[53],2,346],[[55],4,434],[[55],4,585]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-entchen-c.svg" width="760" height="255" loading="lazy" alt="Alle meine Entchen · C-Dur · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-      <div class="lesson-paper"><p>Mit „Tonstufen einblenden“ siehst du über jeder Note ihre Zahl in C-Dur. <strong>C–D–E–F–G–A–B–C</strong> entspricht <strong>1–2–3–4–5–6–7–8</strong>. Die 8 steht für das hohe C. Bei „Bruder Jakob“, „Jingle Bells“, „Ihr Kinderlein, kommet“ und „O Tannenbaum“ liegt die Stufe 1 in der zweiten Oktave. So erreichst du auch die tieferen Töne.</p>
-      <p>Klappe einen Titel auf und spiele das ganze Lied mit Noten und Gitarrentabulatur. Mit „Tabulatur einblenden“ siehst du die passenden Saiten und Bünde unter den Noten. Tippe auf das Notenbild, um es zu vergrößern. Die Markierung zeigt dir beim Hören, wo du bist. Wiederholungen sind ausgeschrieben. Bei Liedern mit gleicher Melodie für alle Strophen spielst du die Noten für jede Strophe erneut.</p></div>
       <h3>Kinderlieder in C-Dur</h3>
-      <div class="song-columns" aria-hidden="true"><span>Lied</span><span>Erste Töne</span><span>Tonstufen</span></div>
+      <div class="song-columns song-title-only" aria-hidden="true"><span>Lied</span></div>
       <details class="song-example">
-        <summary class="song-columns"><strong>Alle meine Entchen</strong><span>C–D–E–F–G–G</span><span>1–2–3–4–5–5</span></summary>
-        <div class="score-scroll" role="region" aria-label="Alle meine Entchen – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="48:2:111:0 50:2:136:0 52:2:162:0 53:2:187:0 55:4:242:0 55:4:275:0 57:2:338:0 57:2:363:0 57:2:388:0 57:2:413:0 55:8:468:0 57:2:540:0 57:2:565:0 57:2:590:0 57:2:615:0 55:8:670:0 53:2:88:1 53:2:130:1 53:2:172:1 53:2:215:1 52:4:287:1 52:4:346:1 50:2:434:1 50:2:476:1 50:2:518:1 50:2:561:1 48:8:633:1">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Alle meine Entchen</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Alle meine Entchen – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="80 90" data-melody="48:2:111:0 50:2:136:0 52:2:162:0 53:2:187:0 55:4:242:0 55:4:275:0 57:2:338:0 57:2:363:0 57:2:388:0 57:2:413:0 55:8:468:0 57:2:540:0 57:2:565:0 57:2:590:0 57:2:615:0 55:8:670:0 53:2:88:1 53:2:130:1 53:2:172:1 53:2:215:1 52:4:287:1 52:4:346:1 50:2:434:1 50:2:476:1 50:2:518:1 50:2:561:1 48:8:633:1">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-alle-meine-entchen-noten.svg" aria-label="Alle meine Entchen groß anzeigen"><img src="assets/gitarre/einstieg-alle-meine-entchen-noten.svg" loading="lazy" alt="Alle meine Entchen – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Bruder Jakob</strong><span>C–D–E–C</span><span>1–2–3–1</span></summary>
-        <div class="score-scroll" role="region" aria-label="Bruder Jakob – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="60:2:111:0 62:2:146:0 64:2:180:0 60:2:215:0 60:2:280:0 62:2:315:0 64:2:350:0 60:2:384:0 64:2:449:0 65:2:483:0 67:4:517:0 64:2:595:0 65:2:629:0 67:4:664:0 67:1:88:1 69:1:111:1 67:1:135:1 65:1:158:1 64:2:181:1 60:2:214:1 67:1:277:1 69:1:300:1 67:1:324:1 65:1:347:1 64:2:370:1 60:2:403:1 60:2:466:1 55:2:498:1 60:4:529:1 60:2:604:1 55:2:636:1 60:4:667:1">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Bruder Jakob</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Bruder Jakob – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="60 90" data-melody="60:2:111:0 62:2:146:0 64:2:180:0 60:2:215:0 60:2:280:0 62:2:315:0 64:2:350:0 60:2:384:0 64:2:449:0 65:2:483:0 67:4:517:0 64:2:595:0 65:2:629:0 67:4:664:0 67:1:88:1 69:1:111:1 67:1:135:1 65:1:158:1 64:2:181:1 60:2:214:1 67:1:277:1 69:1:300:1 67:1:324:1 65:1:347:1 64:2:370:1 60:2:403:1 60:2:466:1 55:2:498:1 60:4:529:1 60:2:604:1 55:2:636:1 60:4:667:1">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-bruder-jakob-noten.svg" aria-label="Bruder Jakob groß anzeigen"><img src="assets/gitarre/einstieg-bruder-jakob-noten.svg" loading="lazy" alt="Bruder Jakob – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Hänschen klein</strong><span>G–E–E–F–D–D</span><span>5–3–3–4–2–2</span></summary>
-        <div class="score-scroll" role="region" aria-label="Hänschen klein – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="55:2:111:0 52:2:147:0 52:4:182:0 53:2:263:0 50:2:299:0 50:4:334:0 48:2:415:0 50:2:451:0 52:2:488:0 53:2:524:0 55:2:590:0 55:2:626:0 55:4:661:0 55:2:88:1 52:2:130:1 52:4:172:1 53:2:261:1 50:2:303:1 50:4:345:1 48:2:434:1 52:2:476:1 55:2:518:1 55:2:561:1 48:8:633:1 50:2:88:2 50:2:124:2 50:2:160:2 50:2:197:2 50:2:263:2 52:2:299:2 53:4:334:2 52:2:415:2 52:2:451:2 52:2:488:2 52:2:524:2 52:2:590:2 53:2:626:2 55:4:661:2 55:2:88:3 52:2:130:3 52:4:172:3 53:2:261:3 50:2:303:3 50:4:345:3 48:2:434:3 52:2:476:3 55:2:518:3 55:2:561:3 48:8:633:3">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Hänschen klein</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Hänschen klein – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="80 90" data-melody="55:2:111:0 52:2:147:0 52:4:182:0 53:2:263:0 50:2:299:0 50:4:334:0 48:2:415:0 50:2:451:0 52:2:488:0 53:2:524:0 55:2:590:0 55:2:626:0 55:4:661:0 55:2:88:1 52:2:130:1 52:4:172:1 53:2:261:1 50:2:303:1 50:4:345:1 48:2:434:1 52:2:476:1 55:2:518:1 55:2:561:1 48:8:633:1 50:2:88:2 50:2:124:2 50:2:160:2 50:2:197:2 50:2:263:2 52:2:299:2 53:4:334:2 52:2:415:2 52:2:451:2 52:2:488:2 52:2:524:2 52:2:590:2 53:2:626:2 55:4:661:2 55:2:88:3 52:2:130:3 52:4:172:3 53:2:261:3 50:2:303:3 50:4:345:3 48:2:434:3 52:2:476:3 55:2:518:3 55:2:561:3 48:8:633:3">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-haenschen-klein-noten.svg" aria-label="Hänschen klein groß anzeigen"><img src="assets/gitarre/einstieg-haenschen-klein-noten.svg" loading="lazy" alt="Hänschen klein – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Summ, summ, summ</strong><span>G–F–E</span><span>5–4–3</span></summary>
-        <div class="score-scroll" role="region" aria-label="Summ, summ, summ – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="55:2:111:0 53:2:169:0 52:4:226:0 50:2:338:0 52:2:396:0 53:2:454:0 50:2:511:0 48:8:599:0 52:2:88:1 53:2:122:1 55:2:155:1 52:2:188:1 50:2:252:1 52:2:285:1 53:2:318:1 50:2:352:1 52:2:415:1 53:2:448:1 55:2:482:1 52:2:515:1 50:2:578:1 52:2:612:1 53:2:645:1 50:2:678:1 55:2:88:2 53:2:148:2 52:4:208:2 50:2:323:2 52:2:383:2 53:2:444:2 50:2:504:2 48:8:594:2">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Summ, summ, summ</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Summ, summ, summ – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="80 90" data-melody="55:2:111:0 53:2:169:0 52:4:226:0 50:2:338:0 52:2:396:0 53:2:454:0 50:2:511:0 48:8:599:0 52:2:88:1 53:2:122:1 55:2:155:1 52:2:188:1 50:2:252:1 52:2:285:1 53:2:318:1 50:2:352:1 52:2:415:1 53:2:448:1 55:2:482:1 52:2:515:1 50:2:578:1 52:2:612:1 53:2:645:1 50:2:678:1 55:2:88:2 53:2:148:2 52:4:208:2 50:2:323:2 52:2:383:2 53:2:444:2 50:2:504:2 48:8:594:2">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-summ-noten.svg" aria-label="Summ, summ, summ groß anzeigen"><img src="assets/gitarre/einstieg-summ-noten.svg" loading="lazy" alt="Summ, summ, summ – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Kuckuck, Kuckuck, ruft’s aus dem Wald</strong><span>G–E–G–E</span><span>5–3–5–3</span></summary>
-        <div class="score-scroll" role="region" aria-label="Kuckuck, Kuckuck, ruft’s aus dem Wald – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="55:2:111:0 52:4:164:0 55:2:270:0 52:4:323:0 50:2:429:0 48:2:483:0 50:2:537:0 48:6:621:0 50:2:88:1 50:2:138:1 52:2:187:1 53:4:267:1 50:2:336:1 52:2:415:1 52:2:465:1 53:2:514:1 55:4:594:1 52:2:663:1 55:4:88:2 52:2:167:2 55:4:253:2 52:2:332:2 53:2:418:2 52:2:474:2 50:2:531:2 48:6:617:2">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Kuckuck, Kuckuck, ruft’s aus dem Wald</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Kuckuck, Kuckuck, ruft’s aus dem Wald – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-meter="3/4" data-tempo="70 90" data-melody="55:2:111:0 52:4:164:0 55:2:270:0 52:4:323:0 50:2:429:0 48:2:483:0 50:2:537:0 48:6:621:0 50:2:88:1 50:2:138:1 52:2:187:1 53:4:267:1 50:2:336:1 52:2:415:1 52:2:465:1 53:2:514:1 55:4:594:1 52:2:663:1 55:4:88:2 52:2:167:2 55:4:253:2 52:2:332:2 53:2:418:2 52:2:474:2 50:2:531:2 48:6:617:2">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-kuckuck-noten.svg" aria-label="Kuckuck, Kuckuck, ruft’s aus dem Wald groß anzeigen"><img src="assets/gitarre/einstieg-kuckuck-noten.svg" loading="lazy" alt="Kuckuck, Kuckuck, ruft’s aus dem Wald – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Fuchs, du hast die Gans gestohlen</strong><span>C–D–E–F–G–G</span><span>1–2–3–4–5–5</span></summary>
-        <div class="score-scroll" role="region" aria-label="Fuchs, du hast die Gans gestohlen – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="48:2:111:0 50:2:134:0 52:2:158:0 53:2:182:0 55:2:235:0 55:2:258:0 55:2:282:0 55:2:306:0 57:2:359:0 53:2:382:0 60:2:406:0 57:2:429:0 55:8:482:0 57:2:550:0 53:2:574:0 60:2:597:0 57:2:620:0 55:8:674:0 55:2:88:1 53:2:124:1 53:2:159:1 53:2:194:1 53:2:260:1 52:2:296:1 52:2:331:1 52:2:366:1 52:2:432:1 50:2:467:1 52:2:502:1 50:2:538:1 48:1:603:1 52:1:627:1 55:6:652:1 55:2:88:2 53:2:126:2 53:2:165:2 53:2:204:2 53:2:272:2 52:2:311:2 52:2:350:2 52:2:388:2 52:2:457:2 50:2:496:2 52:2:534:2 50:2:572:2 48:8:641:2">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Fuchs, du hast die Gans gestohlen</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Fuchs, du hast die Gans gestohlen – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="60 90" data-melody="48:2:111:0 50:2:134:0 52:2:158:0 53:2:182:0 55:2:235:0 55:2:258:0 55:2:282:0 55:2:306:0 57:2:359:0 53:2:382:0 60:2:406:0 57:2:429:0 55:8:482:0 57:2:550:0 53:2:574:0 60:2:597:0 57:2:620:0 55:8:674:0 55:2:88:1 53:2:124:1 53:2:159:1 53:2:194:1 53:2:260:1 52:2:296:1 52:2:331:1 52:2:366:1 52:2:432:1 50:2:467:1 52:2:502:1 50:2:538:1 48:1:603:1 52:1:627:1 55:6:652:1 55:2:88:2 53:2:126:2 53:2:165:2 53:2:204:2 53:2:272:2 52:2:311:2 52:2:350:2 52:2:388:2 52:2:457:2 50:2:496:2 52:2:534:2 50:2:572:2 48:8:641:2">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-fuchs-noten.svg" aria-label="Fuchs, du hast die Gans gestohlen groß anzeigen"><img src="assets/gitarre/einstieg-fuchs-noten.svg" loading="lazy" alt="Fuchs, du hast die Gans gestohlen – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Alle Vögel sind schon da</strong><span>C–E–G–C</span><span>1–3–5–8</span></summary>
-        <div class="score-scroll" role="region" aria-label="Alle Vögel sind schon da – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="48:3:111:0 52:1:154:0 55:2:179:0 60:2:215:0 57:2:280:0 60:1:316:0 57:1:341:0 55:4:366:0 53:3:446:0 55:1:489:0 53:2:514:0 50:2:550:0 52:4:615:0 48:4:664:0 55:2:88:1 55:2:122:1 53:2:156:1 53:2:191:1 52:2:255:1 55:1:289:1 52:1:313:1 50:4:337:1 55:2:415:1 55:2:449:1 53:2:484:1 53:2:518:1 52:2:582:1 55:1:616:1 52:1:640:1 50:4:664:1 48:3:88:2 52:1:133:2 55:2:160:2 60:2:197:2 57:2:264:2 60:1:301:2 57:1:327:2 55:4:353:2 53:3:435:2 55:1:480:2 53:2:507:2 50:2:544:2 52:4:611:2 48:4:662:2">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Alle Vögel sind schon da</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Alle Vögel sind schon da – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="60 90" data-melody="48:3:111:0 52:1:154:0 55:2:179:0 60:2:215:0 57:2:280:0 60:1:316:0 57:1:341:0 55:4:366:0 53:3:446:0 55:1:489:0 53:2:514:0 50:2:550:0 52:4:615:0 48:4:664:0 55:2:88:1 55:2:122:1 53:2:156:1 53:2:191:1 52:2:255:1 55:1:289:1 52:1:313:1 50:4:337:1 55:2:415:1 55:2:449:1 53:2:484:1 53:2:518:1 52:2:582:1 55:1:616:1 52:1:640:1 50:4:664:1 48:3:88:2 52:1:133:2 55:2:160:2 60:2:197:2 57:2:264:2 60:1:301:2 57:1:327:2 55:4:353:2 53:3:435:2 55:1:480:2 53:2:507:2 50:2:544:2 52:4:611:2 48:4:662:2">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-alle-voegel-noten.svg" aria-label="Alle Vögel sind schon da groß anzeigen"><img src="assets/gitarre/einstieg-alle-voegel-noten.svg" loading="lazy" alt="Alle Vögel sind schon da – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Mary Had a Little Lamb</strong><span>E–D–C–D–E–E–E</span><span>3–2–1–2–3–3–3</span></summary>
-        <div class="score-scroll" role="region" aria-label="Mary Had a Little Lamb – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="52:2:111:0 50:2:147:0 48:2:184:0 50:2:220:0 52:2:286:0 52:2:322:0 52:4:357:0 50:2:438:0 50:2:474:0 50:4:509:0 52:2:590:0 55:2:626:0 55:4:661:0 52:2:88:1 50:2:126:1 48:2:165:1 50:2:204:1 52:2:272:1 52:2:311:1 52:2:350:1 52:2:388:1 50:2:457:1 50:2:496:1 52:2:534:1 50:2:572:1 48:8:641:1">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Mary Had a Little Lamb</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Mary Had a Little Lamb – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="80 90" data-melody="52:2:111:0 50:2:147:0 48:2:184:0 50:2:220:0 52:2:286:0 52:2:322:0 52:4:357:0 50:2:438:0 50:2:474:0 50:4:509:0 52:2:590:0 55:2:626:0 55:4:661:0 52:2:88:1 50:2:126:1 48:2:165:1 50:2:204:1 52:2:272:1 52:2:311:1 52:2:350:1 52:2:388:1 50:2:457:1 50:2:496:1 52:2:534:1 50:2:572:1 48:8:641:1">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-mary-noten.svg" aria-label="Mary Had a Little Lamb groß anzeigen"><img src="assets/gitarre/einstieg-mary-noten.svg" loading="lazy" alt="Mary Had a Little Lamb – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>London Bridge Is Falling Down</strong><span>G–A–G–F–E–F–G</span><span>5–6–5–4–3–4–5</span></summary>
-        <div class="score-scroll" role="region" aria-label="London Bridge Is Falling Down – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="55:3:111:0 57:1:156:0 55:2:181:0 53:2:218:0 52:2:284:0 53:2:320:0 55:4:356:0 50:2:437:0 52:2:473:0 53:4:508:0 52:2:589:0 53:2:625:0 55:4:661:0 55:3:88:1 57:1:139:1 55:2:169:1 53:2:211:1 52:2:283:1 53:2:325:1 55:4:366:1 50:4:455:1 55:4:513:1 52:2:601:1 48:6:642:1">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>London Bridge Is Falling Down</strong></summary>
+        <div class="score-scroll" role="region" aria-label="London Bridge Is Falling Down – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="60 90" data-melody="55:3:111:0 57:1:156:0 55:2:181:0 53:2:218:0 52:2:284:0 53:2:320:0 55:4:356:0 50:2:437:0 52:2:473:0 53:4:508:0 52:2:589:0 53:2:625:0 55:4:661:0 55:3:88:1 57:1:139:1 55:2:169:1 53:2:211:1 52:2:283:1 53:2:325:1 55:4:366:1 50:4:455:1 55:4:513:1 52:2:601:1 48:6:642:1">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-london-bridge-noten.svg" aria-label="London Bridge Is Falling Down groß anzeigen"><img src="assets/gitarre/einstieg-london-bridge-noten.svg" loading="lazy" alt="London Bridge Is Falling Down – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Row, Row, Row Your Boat</strong><span>C–C–C–D–E</span><span>1–1–1–2–3</span></summary>
-        <div class="score-scroll" role="region" aria-label="Row, Row, Row Your Boat – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="48:3:111:0 48:3:170:0 48:2:259:0 50:1:308:0 52:3:343:0 52:2:433:0 50:1:482:0 52:2:517:0 53:1:566:0 55:6:631:0 60:1:88:1 60:1:116:1 60:1:144:1 55:1:172:1 55:1:201:1 55:1:229:1 52:1:287:1 52:1:315:1 52:1:343:1 48:1:372:1 48:1:400:1 48:1:428:1 55:2:486:1 53:1:525:1 52:2:553:1 50:1:592:1 48:6:650:1">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Row, Row, Row Your Boat</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Row, Row, Row Your Boat – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-meter="6/8" data-tempo="60 90" data-melody="48:3:111:0 48:3:170:0 48:2:259:0 50:1:308:0 52:3:343:0 52:2:433:0 50:1:482:0 52:2:517:0 53:1:566:0 55:6:631:0 60:1:88:1 60:1:116:1 60:1:144:1 55:1:172:1 55:1:201:1 55:1:229:1 52:1:287:1 52:1:315:1 52:1:343:1 48:1:372:1 48:1:400:1 48:1:428:1 55:2:486:1 53:1:525:1 52:2:553:1 50:1:592:1 48:6:650:1">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-row-noten.svg" aria-label="Row, Row, Row Your Boat groß anzeigen"><img src="assets/gitarre/einstieg-row-noten.svg" loading="lazy" alt="Row, Row, Row Your Boat – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <h3>Weihnachtslieder in C-Dur</h3>
-      <div class="song-columns" aria-hidden="true"><span>Lied</span><span>Erste Töne</span><span>Tonstufen</span></div>
+      <div class="song-columns song-title-only" aria-hidden="true"><span>Lied</span></div>
       <details class="song-example">
-        <summary class="song-columns"><strong>Morgen kommt der Weihnachtsmann</strong><span>C–C–G–G–A–A–G</span><span>1–1–5–5–6–6–5</span></summary>
-        <div class="score-scroll" role="region" aria-label="Morgen kommt der Weihnachtsmann – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="48:2:111:0 48:2:146:0 55:2:180:0 55:2:215:0 57:2:280:0 57:2:314:0 55:4:348:0 53:2:426:0 53:2:461:0 52:2:496:0 52:2:530:0 50:2:595:0 50:2:629:0 48:4:664:0 55:2:88:1 55:2:124:1 53:2:160:1 53:2:197:1 52:2:263:1 52:2:299:1 50:4:334:1 55:2:415:1 55:2:451:1 53:2:488:1 53:2:524:1 52:2:590:1 52:2:626:1 50:4:661:1 48:2:88:2 48:2:124:2 55:2:160:2 55:2:197:2 57:2:263:2 57:2:299:2 55:4:334:2 53:2:415:2 53:2:451:2 52:2:488:2 52:2:524:2 50:2:590:2 50:2:626:2 48:4:661:2">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Morgen kommt der Weihnachtsmann</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Morgen kommt der Weihnachtsmann – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="80 90" data-melody="48:2:111:0 48:2:146:0 55:2:180:0 55:2:215:0 57:2:280:0 57:2:314:0 55:4:348:0 53:2:426:0 53:2:461:0 52:2:496:0 52:2:530:0 50:2:595:0 50:2:629:0 48:4:664:0 55:2:88:1 55:2:124:1 53:2:160:1 53:2:197:1 52:2:263:1 52:2:299:1 50:4:334:1 55:2:415:1 55:2:451:1 53:2:488:1 53:2:524:1 52:2:590:1 52:2:626:1 50:4:661:1 48:2:88:2 48:2:124:2 55:2:160:2 55:2:197:2 57:2:263:2 57:2:299:2 55:4:334:2 53:2:415:2 53:2:451:2 52:2:488:2 52:2:524:2 50:2:590:2 50:2:626:2 48:4:661:2">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-weihnachtsmann-noten.svg" aria-label="Morgen kommt der Weihnachtsmann groß anzeigen"><img src="assets/gitarre/einstieg-weihnachtsmann-noten.svg" loading="lazy" alt="Morgen kommt der Weihnachtsmann – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Jingle Bells</strong><span>G–E–D–C–G</span><span>5–3–2–1–5</span></summary>
-        <div class="score-scroll" role="region" aria-label="Jingle Bells – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="55:2:111:0 64:2:150:0 62:2:190:0 60:2:230:0 55:6:299:0 55:1:366:0 55:1:394:0 55:2:451:0 64:2:490:0 62:2:530:0 60:2:570:0 57:8:639:0 57:2:88:1 65:2:131:1 64:2:174:1 62:2:216:1 59:6:289:1 64:2:361:1 67:2:432:1 65:2:474:1 62:2:517:1 59:2:560:1 60:8:632:1 55:2:88:2 64:2:128:2 62:2:168:2 60:2:209:2 55:6:279:2 55:2:346:2 55:2:415:2 64:2:455:2 62:2:496:2 60:2:536:2 57:6:606:2 57:2:673:2 57:2:88:3 65:2:127:3 64:2:166:3 62:2:204:3 67:2:273:3 67:2:312:3 67:3:350:3 67:1:398:3 69:2:455:3 67:2:494:3 65:2:533:3 62:2:572:3 60:8:641:3 64:2:88:4 64:2:130:4 64:4:172:4 64:2:261:4 64:2:303:4 64:4:345:4 64:2:434:4 67:2:476:4 60:2:518:4 62:2:561:4 64:8:633:4 65:2:88:5 65:2:123:5 65:2:158:5 65:2:194:5 65:2:259:5 64:2:295:5 64:2:330:5 64:1:366:5 64:1:391:5 64:2:446:5 62:2:481:5 62:2:516:5 64:2:551:5 62:4:616:5 67:4:664:5 64:2:88:6 64:2:130:6 64:4:172:6 64:2:261:6 64:2:303:6 64:4:345:6 64:2:434:6 67:2:476:6 60:2:518:6 62:2:561:6 64:8:633:6 65:2:88:7 65:2:126:7 65:2:163:7 65:2:200:7 65:2:268:7 64:2:306:7 64:2:343:7 64:1:381:7 64:1:407:7 67:2:464:7 67:2:502:7 65:2:539:7 62:2:576:7 60:8:644:7">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Jingle Bells</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Jingle Bells – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="60 90" data-melody="55:2:111:0 64:2:150:0 62:2:190:0 60:2:230:0 55:6:299:0 55:1:366:0 55:1:394:0 55:2:451:0 64:2:490:0 62:2:530:0 60:2:570:0 57:8:639:0 57:2:88:1 65:2:131:1 64:2:174:1 62:2:216:1 59:6:289:1 64:2:361:1 67:2:432:1 65:2:474:1 62:2:517:1 59:2:560:1 60:8:632:1 55:2:88:2 64:2:128:2 62:2:168:2 60:2:209:2 55:6:279:2 55:2:346:2 55:2:415:2 64:2:455:2 62:2:496:2 60:2:536:2 57:6:606:2 57:2:673:2 57:2:88:3 65:2:127:3 64:2:166:3 62:2:204:3 67:2:273:3 67:2:312:3 67:3:350:3 67:1:398:3 69:2:455:3 67:2:494:3 65:2:533:3 62:2:572:3 60:8:641:3 64:2:88:4 64:2:130:4 64:4:172:4 64:2:261:4 64:2:303:4 64:4:345:4 64:2:434:4 67:2:476:4 60:2:518:4 62:2:561:4 64:8:633:4 65:2:88:5 65:2:123:5 65:2:158:5 65:2:194:5 65:2:259:5 64:2:295:5 64:2:330:5 64:1:366:5 64:1:391:5 64:2:446:5 62:2:481:5 62:2:516:5 64:2:551:5 62:4:616:5 67:4:664:5 64:2:88:6 64:2:130:6 64:4:172:6 64:2:261:6 64:2:303:6 64:4:345:6 64:2:434:6 67:2:476:6 60:2:518:6 62:2:561:6 64:8:633:6 65:2:88:7 65:2:126:7 65:2:163:7 65:2:200:7 65:2:268:7 64:2:306:7 64:2:343:7 64:1:381:7 64:1:407:7 67:2:464:7 67:2:502:7 65:2:539:7 62:2:576:7 60:8:644:7">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-jingle-bells-noten.svg" aria-label="Jingle Bells groß anzeigen"><img src="assets/gitarre/einstieg-jingle-bells-noten.svg" loading="lazy" alt="Jingle Bells – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Stille Nacht, heilige Nacht</strong><span>G–A–G–E–G–A–G–E</span><span>5–6–5–3–5–6–5–3</span></summary>
-        <div class="score-scroll" role="region" aria-label="Stille Nacht, heilige Nacht – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="55:3:111:0 57:1:179:0 55:2:218:0 52:6:303:0 55:3:426:0 57:1:494:0 55:2:533:0 52:6:619:0 62:2:88:1 62:1:189:1 59:3:261:1 60:2:415:1 60:1:516:1 55:3:588:1 57:2:88:2 57:1:125:2 60:1:152:2 59:1:178:2 57:1:205:2 55:1:261:2 57:1:287:2 55:1:313:2 52:3:340:2 57:2:415:2 57:1:452:2 60:1:479:2 59:1:505:2 57:1:532:2 55:1:588:2 57:1:614:2 55:1:640:2 52:3:667:2 62:2:88:3 62:1:182:3 65:1:249:3 62:1:315:3 59:1:382:3 60:3:478:3 64:3:595:3 60:1:88:4 55:1:158:4 52:1:227:4 55:1:296:4 53:1:366:4 50:1:436:4 48:6:535:4">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Stille Nacht, heilige Nacht</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Stille Nacht, heilige Nacht – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-meter="6/8" data-tempo="60 90" data-melody="55:3:111:0 57:1:179:0 55:2:218:0 52:6:303:0 55:3:426:0 57:1:494:0 55:2:533:0 52:6:619:0 62:2:88:1 62:1:189:1 59:3:261:1 60:2:415:1 60:1:516:1 55:3:588:1 57:2:88:2 57:1:125:2 60:1:152:2 59:1:178:2 57:1:205:2 55:1:261:2 57:1:287:2 55:1:313:2 52:3:340:2 57:2:415:2 57:1:452:2 60:1:479:2 59:1:505:2 57:1:532:2 55:1:588:2 57:1:614:2 55:1:640:2 52:3:667:2 62:2:88:3 62:1:182:3 65:1:249:3 62:1:315:3 59:1:382:3 60:3:478:3 64:3:595:3 60:1:88:4 55:1:158:4 52:1:227:4 55:1:296:4 53:1:366:4 50:1:436:4 48:6:535:4">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-stille-nacht-noten.svg" aria-label="Stille Nacht, heilige Nacht groß anzeigen"><img src="assets/gitarre/einstieg-stille-nacht-noten.svg" loading="lazy" alt="Stille Nacht, heilige Nacht – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Ihr Kinderlein, kommet</strong><span>G–G–E–G–G–E–G</span><span>5–5–3–5–5–3–5</span></summary>
-        <div class="score-scroll" role="region" aria-label="Ihr Kinderlein, kommet – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="67:2:111:0 67:4:167:0 64:2:217:0 67:2:252:0 67:4:317:0 64:2:367:0 67:2:403:0 65:4:468:0 62:2:518:0 65:2:553:0 64:6:618:0 67:2:678:0 67:4:88:1 64:2:146:1 67:2:188:1 67:4:259:1 64:2:317:1 67:2:359:1 65:4:430:1 62:2:488:1 65:2:530:1 64:6:601:1 64:2:671:1 62:4:88:2 62:2:146:2 62:2:188:2 65:4:259:2 65:2:317:2 65:2:359:2 64:4:430:2 64:2:488:2 64:2:530:2 69:6:601:2 69:2:671:2 67:4:88:3 67:2:152:3 67:2:197:3 72:4:272:3 67:2:335:3 64:2:380:3 65:4:455:3 62:2:519:3 59:2:564:3 60:6:639:3">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Ihr Kinderlein, kommet</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Ihr Kinderlein, kommet – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="70 90" data-melody="67:2:111:0 67:4:167:0 64:2:217:0 67:2:252:0 67:4:317:0 64:2:367:0 67:2:403:0 65:4:468:0 62:2:518:0 65:2:553:0 64:6:618:0 67:2:678:0 67:4:88:1 64:2:146:1 67:2:188:1 67:4:259:1 64:2:317:1 67:2:359:1 65:4:430:1 62:2:488:1 65:2:530:1 64:6:601:1 64:2:671:1 62:4:88:2 62:2:146:2 62:2:188:2 65:4:259:2 65:2:317:2 65:2:359:2 64:4:430:2 64:2:488:2 64:2:530:2 69:6:601:2 69:2:671:2 67:4:88:3 67:2:152:3 67:2:197:3 72:4:272:3 67:2:335:3 64:2:380:3 65:4:455:3 62:2:519:3 59:2:564:3 60:6:639:3">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-ihr-kinderlein-noten.svg" aria-label="Ihr Kinderlein, kommet groß anzeigen"><img src="assets/gitarre/einstieg-ihr-kinderlein-noten.svg" loading="lazy" alt="Ihr Kinderlein, kommet – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>O Tannenbaum</strong><span>G–C–C–C–D–E–E–E</span><span>5–1–1–1–2–3–3–3</span></summary>
-        <div class="score-scroll" role="region" aria-label="O Tannenbaum – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="55:2:111:0 60:2:166:0 60:2:201:0 60:1:236:0 62:1:260:0 64:2:315:0 64:2:350:0 64:1:384:0 64:1:409:0 62:1:463:0 64:1:488:0 65:2:512:0 59:2:547:0 62:1:612:0 60:3:636:0 67:2:678:0 67:1:88:1 64:1:116:1 69:3:145:1 67:1:194:1 67:1:252:1 65:1:280:1 65:3:308:1 65:1:357:1 65:1:415:1 62:1:443:1 67:3:471:1 65:1:520:1 65:1:578:1 64:1:606:1 64:3:635:1 55:1:684:1 60:2:88:2 60:2:130:2 60:1:173:2 62:1:203:2 64:2:263:2 64:2:305:2 64:1:348:2 64:1:378:2 62:1:438:2 64:1:468:2 65:2:498:2 59:2:541:2 62:2:613:2 60:4:654:2">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>O Tannenbaum</strong></summary>
+        <div class="score-scroll" role="region" aria-label="O Tannenbaum – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-meter="3/4" data-pickup="1" data-tempo="60 90" data-melody="55:2:111:0 60:2:166:0 60:2:201:0 60:1:236:0 62:1:260:0 64:2:315:0 64:2:350:0 64:1:384:0 64:1:409:0 62:1:463:0 64:1:488:0 65:2:512:0 59:2:547:0 62:1:612:0 60:3:636:0 67:2:678:0 67:1:88:1 64:1:116:1 69:3:145:1 67:1:194:1 67:1:252:1 65:1:280:1 65:3:308:1 65:1:357:1 65:1:415:1 62:1:443:1 67:3:471:1 65:1:520:1 65:1:578:1 64:1:606:1 64:3:635:1 55:1:684:1 60:2:88:2 60:2:130:2 60:1:173:2 62:1:203:2 64:2:263:2 64:2:305:2 64:1:348:2 64:1:378:2 62:1:438:2 64:1:468:2 65:2:498:2 59:2:541:2 62:2:613:2 60:4:654:2">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-tannenbaum-noten.svg" aria-label="O Tannenbaum groß anzeigen"><img src="assets/gitarre/einstieg-tannenbaum-noten.svg" loading="lazy" alt="O Tannenbaum – Vollständige Melodie in C-Dur"></a></div>
       </details>
       <details class="song-example">
-        <summary class="song-columns"><strong>Joy to the World</strong><span>C–B–A–G–F–E–D–C</span><span>8–7–6–5–4–3–2–1</span></summary>
-        <div class="score-scroll" role="region" aria-label="Joy to the World – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-melody="60:4:111:0 59:3:174:0 57:1:228:0 55:6:289:0 53:2:365:0 52:4:439:0 50:4:501:0 48:6:593:0 55:2:668:0 57:3:88:1 57:1:133:1 59:3:160:1 59:1:205:1 60:6:261:1 60:2:322:1 60:2:388:1 59:2:425:1 57:2:462:1 55:2:499:1 55:3:566:1 53:1:611:1 52:2:638:1 60:2:675:1 60:2:88:2 59:2:122:2 57:2:157:2 55:2:192:2 55:3:256:2 53:1:298:2 52:2:323:2 52:2:357:2 52:1:422:2 52:1:447:2 52:2:472:2 52:2:507:2 52:1:542:2 53:1:567:2 55:6:622:2 52:2:679:2 50:1:88:3 50:1:108:3 50:2:128:3 50:2:157:3 50:1:186:3 52:1:206:3 53:6:256:3 50:2:301:3 48:2:357:3 60:4:384:3 57:2:423:3 55:3:480:3 53:1:514:3 52:2:534:3 53:2:561:3 52:2:619:3 50:2:646:3 48:4:673:3">▶ Abspielen</button>
+        <summary class="song-columns song-title-only"><strong>Joy to the World</strong></summary>
+        <div class="score-scroll" role="region" aria-label="Joy to the World – Noten und Tabulatur"><div class="song-tools"><button type="button" class="button" data-tempo="60 90" data-melody="60:4:111:0 59:3:174:0 57:1:228:0 55:6:289:0 53:2:365:0 52:4:439:0 50:4:501:0 48:6:593:0 55:2:668:0 57:3:88:1 57:1:133:1 59:3:160:1 59:1:205:1 60:6:261:1 60:2:322:1 60:2:388:1 59:2:425:1 57:2:462:1 55:2:499:1 55:3:566:1 53:1:611:1 52:2:638:1 60:2:675:1 60:2:88:2 59:2:122:2 57:2:157:2 55:2:192:2 55:3:256:2 53:1:298:2 52:2:323:2 52:2:357:2 52:1:422:2 52:1:447:2 52:2:472:2 52:2:507:2 52:1:542:2 53:1:567:2 55:6:622:2 52:2:679:2 50:1:88:3 50:1:108:3 50:2:128:3 50:2:157:3 50:1:186:3 52:1:206:3 53:6:256:3 50:2:301:3 48:2:357:3 60:4:384:3 57:2:423:3 55:3:480:3 53:1:514:3 52:2:534:3 53:2:561:3 52:2:619:3 50:2:646:3 48:4:673:3">▶ Abspielen</button>
         <button type="button" class="button" data-melody-degrees aria-pressed="false">Tonstufen einblenden</button>
         <button type="button" class="button" data-melody-tab aria-pressed="false">Tabulatur einblenden</button>
         <span role="status"></span></div><a class="score-image-wrap" href="assets/gitarre/einstieg-joy-noten.svg" aria-label="Joy to the World groß anzeigen"><img src="assets/gitarre/einstieg-joy-noten.svg" loading="lazy" alt="Joy to the World – Vollständige Melodie in C-Dur"></a></div>
       </details>
-      <div class="lesson-paper practice-note"><h3>Übung 3.1 · Nach Gehör weiterspielen</h3><p>Spiele den Anfang im Rhythmus des Liedes. Singe den nächsten Ton, suche ihn auf dem Griffbrett und spiele die Zeile so zu Ende. Höre dir anschließend das ganze Lied an und vergleiche deine Version mit den Noten. Probiere sie danach in G-Dur. Die Tonstufen bleiben gleich. „Alle meine Entchen“ beginnt jetzt mit G–A–B–C–D–D.</p>
+      <div class="lesson-paper practice-note"><h3>Übung 3.1 · Nach Gehör weiterspielen</h3><p>Spiele den Anfang im Rhythmus des Liedes. Beginne bei 80 BPM und spiele die vollständige Melodie schließlich bei 90 BPM. Halte die längeren Töne bis zum nächsten Einsatz. Singe den nächsten Ton, suche ihn auf dem Griffbrett und spiele die Zeile so zu Ende. Höre dir anschließend das ganze Lied an und vergleiche deine Version mit den Noten. Probiere sie danach in G-Dur. Die Tonstufen bleiben gleich. „Alle meine Entchen“ beginnt jetzt mit G–A–B–C–D–D.</p>
       <p>Beim Melodiespiel folgst du deiner Singstimme. Im nächsten Kapitel singst du die Melodie weiter und spielst dazu die Grundtöne der Begleitakkorde. Dafür lernst du den <strong>Harmoniefingersatz</strong>.</p><p class="score-example-label">Beispiel in C-Dur und G-Dur</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · C-Dur"><button type="button" class="button" data-step-play="entchen-c" data-events="[[[48],2,120],[[50],2,196],[[52],2,271],[[53],2,346],[[55],4,434],[[55],4,585]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · C-Dur"><button type="button" class="button" data-step-play="entchen-c" data-tempo="80 90" data-tonic="48" data-events="[[[48],2,120],[[50],2,196],[[52],2,271],[[53],2,346],[[55],4,434],[[55],4,585]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-entchen-c.svg" width="760" height="255" loading="lazy" alt="Alle meine Entchen · C-Dur · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · G-Dur"><button type="button" class="button" data-step-play="entchen-g" data-events="[[[43],2,150],[[45],2,222],[[47],2,294],[[48],2,365],[[50],4,449],[[50],4,592]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Alle meine Entchen · G-Dur"><button type="button" class="button" data-step-play="entchen-g" data-tempo="80 90" data-tonic="43" data-events="[[[43],2,150],[[45],2,222],[[47],2,294],[[48],2,365],[[50],4,449],[[50],4,592]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-entchen-g.svg" width="760" height="255" loading="lazy" alt="Alle meine Entchen · G-Dur · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       </section></section>
       <section id="kapitel-3" class="course-content-chapter pentatonic-chapter"><header class="chapter-heading"><p class="eyebrow">Kapitel 03</p><h2>Powerchords · begleiten mit Grundton und Quinte</h2></header>
       <section id="lektion-7" class="course-content-chapter"><p class="eyebrow">Lektion 01</p><h2>Lieder: Akkordgrundtöne in der Dur-Tonleiter.</h2>
-      <div class="lesson-paper"><p>Jetzt wechselst du zum <strong>Harmoniefingersatz</strong>. Spiele die Töne der Dur-Tonleiter zunächst alle mit dem Zeigefinger. Bewege die Hand dafür von Ton zu Ton mit. Wähle dann ein Lied aus der Tabelle und spiele bei jedem Akkordwechsel nur den neuen Grundton. Bei „La Bamba“ greifst du so C–F–G–G. In der nächsten Lektion kommt die Quinte dazu.</p>
+      <div class="lesson-paper"><p>Jetzt wechselst du zum <strong>Harmoniefingersatz</strong>. Spiele die Töne der Dur-Tonleiter zunächst alle mit dem Zeigefinger. Bewege die Hand dafür von Ton zu Ton mit. Wähle dann ein Lied aus der Tabelle und spiele bei jedem Akkordwechsel nur den neuen Grundton. Bei „La Bamba“ greifst du so C–F–G–G. Übe die Wechsel zunächst ohne Aufnahme bei 60 BPM. Tippe mit dem Fuß die Viertel und halte den Grundton bis zum nächsten Wechsel. Arbeite dich bis 80 BPM vor. In der nächsten Lektion kommt die Quinte dazu.</p>
       <p>Die Tabelle nennt zu jedem Lied eine Tonart und die Grundtöne einer vereinfachten Akkordfolge. Die römischen Zahlen zeigen zusätzlich die Stufenfolge. Finde die Tonart beim Hören zuerst selbst und gleiche sie danach mit der Tabelle ab.</p>
       <p>Akkordstufen werden oft mit römischen Zahlen geschrieben. Sie entsprechen den arabischen Zahlen der Tonleiter: <strong>I = 1, ii = 2, iii = 3, IV = 4, V = 5, vi = 6, vii° = 7.</strong> Fürs Erste kannst du Groß- und Kleinschreibung sowie das Zeichen ° ignorieren und nur die Zahl lesen. Später wird die Schreibweise wichtig: Sie zeigt, ob der Akkord auf der Stufe Dur, Moll oder vermindert ist. In einer Dur-Tonleiter lautet die Folge: <strong>I Dur, ii Moll, iii Moll, IV Dur, V Dur, vi Moll, vii° vermindert.</strong> Das sind die Akkordarten, die wir beim Bilden der Akkorde aus der Dur-Tonleiter kennengelernt haben.</p></div>
       <div class="lesson-paper practice-note" data-practice="roots"><h3>So übst du:</h3><strong class="practice-letter">a</strong><p>Höre ein Lied oder eine einfache Akkordbegleitung.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beispiel · Powerchords"><button type="button" class="button" data-step-play="quinten" data-events="[[[48,55],2,120],[[55,62],2,274],[[57,64],2,428],[[53,60],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beispiel · Powerchords"><button type="button" class="button" data-step-play="quinten" data-tempo="60 80" data-tonic="48" data-events="[[[48,55],2,120],[[55,62],2,274],[[57,64],2,428],[[53,60],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-quinten.svg" width="760" height="255" loading="lazy" alt="Beispiel · Powerchords · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="roots"><strong class="practice-letter">b</strong><p>Verfolge den Akkordwechsel und bestimme die Stufe.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beispiel · Grundtöne"><button type="button" class="button" data-step-play="grundtoene" data-events="[[[48],2,120],[[55],2,274],[[57],2,428],[[53],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beispiel · Grundtöne"><button type="button" class="button" data-step-play="grundtoene" data-tempo="60 80" data-tonic="48" data-events="[[[48],2,120],[[55],2,274],[[57],2,428],[[53],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-grundtoene.svg" width="760" height="255" loading="lazy" alt="Beispiel · Grundtöne · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="roots"><strong class="practice-letter">c</strong><p>Spiele zu jedem Akkord nur dessen Grundton als einzelne Note. Nutze dafür das Griffmuster der Dur-Tonleiter, verschiebe es zum Grundton der gefundenen Tonart und folge den Akkordwechseln.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beispiel · Grundtöne"><button type="button" class="button" data-step-play="grundtoene" data-events="[[[48],2,120],[[55],2,274],[[57],2,428],[[53],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beispiel · Grundtöne"><button type="button" class="button" data-step-play="grundtoene" data-tempo="60 80" data-tonic="48" data-events="[[[48],2,120],[[55],2,274],[[57],2,428],[[53],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-grundtoene.svg" width="760" height="255" loading="lazy" alt="Beispiel · Grundtöne · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="roots"><strong class="practice-letter">d</strong><p>Singe die Folge mit und achte darauf, wie sich die Stufen innerhalb der gefundenen Tonart bewegen.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beispiel · Grundtöne"><button type="button" class="button" data-step-play="grundtoene" data-events="[[[48],2,120],[[55],2,274],[[57],2,428],[[53],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beispiel · Grundtöne"><button type="button" class="button" data-step-play="grundtoene" data-tempo="60 80" data-tonic="48" data-events="[[[48],2,120],[[55],2,274],[[57],2,428],[[53],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-grundtoene.svg" width="760" height="255" loading="lazy" alt="Beispiel · Grundtöne · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note"><p>Finde beim Hören zuerst selbst die Tonart und die Grundtöne der Akkorde. Vergleiche deine Vermutung anschließend mit der Tabelle. Die Angaben nennen eine vereinfachte Akkordfolge, die Tonart und die dazugehörigen Grundtöne der Aufnahme. Je nach Aufnahme oder Arrangement können einzelne Akkorde abweichen. Spiele die Grundtöne mit dem Griffmuster der Dur-Tonleiter in der gefundenen Tonart.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beispiel · Grundtöne"><button type="button" class="button" data-step-play="grundtoene" data-events="[[[48],2,120],[[55],2,274],[[57],2,428],[[53],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beispiel · Grundtöne"><button type="button" class="button" data-step-play="grundtoene" data-tempo="60 80" data-tonic="48" data-events="[[[48],2,120],[[55],2,274],[[57],2,428],[[53],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-grundtoene.svg" width="760" height="255" loading="lazy" alt="Beispiel · Grundtöne · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <aside class="song-research-note"><strong>Baustelle · Recherche</strong><p>Hier müssen noch Lieder recherchiert und die Akkordfolgen geprüft werden. Die Lieder sollen rhythmisch zunächst einfach bleiben: spielbar mit Vierteln und Achteln, möglichst mit ganzen Takten oder halben Takten pro Akkord. Komplexe Rhythmen kommen später.</p></aside>
@@ -885,35 +1014,36 @@ div.song-columns{background:var(--green);font-weight:600}
       </section>
       <section id="lektion-10" class="course-content-chapter"><p class="eyebrow">Lektion 02</p><h2>Der Grundton und seine Quinte.</h2>
       <div class="lesson-paper"><p>Du kannst ein Lied begleiten, indem du zunächst nur den Grundton spielst. Für einen volleren Klang kannst du den Grundton zusammen mit seiner <strong>Quinte</strong> spielen. Dieser Zweiklang heißt in der Gitarrenwelt <strong>Powerchord</strong>.</p>
+      <p>Beginne mit beiden Fingern wieder bei <strong>60 BPM</strong>. Schlage die Saiten gemeinsam an, einmal pro Viertel. Steigere dich bis 80 BPM. Erhöhe erst um 5 BPM, wenn du dreimal hintereinander sauber und im Takt spielst, die Finger flüssig wechseln und Hand und Schulter locker bleiben.</p>
       <p>Ein Powerchord enthält keine Terz. Darum musst du nicht entscheiden, ob der Akkord Dur oder Moll ist. Für den Einstieg gibt es drei grundlegende Griffbilder, die sich am Grundton auf unterschiedlichen Saiten orientieren.</p>
       <p>Auch die Powerchordform gehört zum <strong>Harmoniefingersatz</strong>. Wie bei den einzelnen Grundtönen der Dur-Tonleiter greift der Zeigefinger den Grundton. Jetzt greift der Ringfinger gleichzeitig die Quinte. Verschiebe beide Finger zusammen zum nächsten Akkord.</p><p>Hier liegt der Grundton C auf der tiefen E-Saite im 8. Bund. Seine Quinte G liegt auf der A-Saite im 10. Bund. Zusammen erklingen sie als C5.</p></div>
       <figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"></div><span class="score-image-wrap"><img id="powerchord-position-one-image" src="assets/gitarre/powerchord-c5-dur-position1-fingers.svg" width="1000" height="460" loading="lazy" alt="C5-Powerchord: Grundton C auf der tiefen E-Saite im 8. Bund mit dem Zeigefinger und Quinte G auf der A-Saite im 10. Bund mit dem Ringfinger."></span><div class="chord-tools"><div class="powerchord-view-controls"><button id="powerchord-view-mode" class="button" type="button" aria-pressed="false">Gesamtansicht</button><span>Wähle danach eine Stufe: In der Gesamtansicht pulsieren ihre beiden Töne in der Tonleitergrafik.</span></div>
-      <div class="powerchord-position-controls" role="group" aria-label="Powerchord-Stufe wählen"><button class="button powerchord-position-button" type="button" data-powerchord="c5" aria-pressed="true">1 · C5</button> <button class="button powerchord-position-button" type="button" data-powerchord="d5" aria-pressed="false">2 · D5</button> <button class="button powerchord-position-button" type="button" data-powerchord="e5" aria-pressed="false">3 · E5</button> <button class="button powerchord-position-button" type="button" data-powerchord="f5" aria-pressed="false">4 · F5</button> <button class="button powerchord-position-button" type="button" data-powerchord="g5" aria-pressed="false">5 · G5</button> <button class="button powerchord-position-button" type="button" data-powerchord="a5" aria-pressed="false">6 · A5</button> <button class="button powerchord-position-button" type="button" data-powerchord="b5d" aria-pressed="false">7 · B5°</button> <button class="button powerchord-position-button" type="button" data-powerchord="c5High" aria-pressed="false">8 · C5 (Oktave)</button></div></div><figcaption id="powerchord-position-one-caption">C5 · Grundton C und Quinte G. Z = Zeigefinger, R = Ringfinger.</figcaption></figure>
+      <div class="powerchord-position-controls" role="group" aria-label="Powerchord-Stufe wählen"><button class="button powerchord-position-button" type="button" data-powerchord="c5" aria-pressed="true">1 · C5</button> <button class="button powerchord-position-button" type="button" data-powerchord="d5" aria-pressed="false">2 · D5</button> <button class="button powerchord-position-button" type="button" data-powerchord="e5" aria-pressed="false">3 · E5</button> <button class="button powerchord-position-button" type="button" data-powerchord="f5" aria-pressed="false">4 · F5</button> <button class="button powerchord-position-button" type="button" data-powerchord="g5" aria-pressed="false">5 · G5</button> <button class="button powerchord-position-button" type="button" data-powerchord="a5" aria-pressed="false">6 · A5</button> <button class="button powerchord-position-button" type="button" data-powerchord="b5d" aria-pressed="false">7 · B5°</button> <button class="button powerchord-position-button" type="button" data-powerchord="c5High" aria-pressed="false">8 · C5 (Oktave)</button></div></div></figure>
       <p id="powerchord-position-status" class="figure-hint" aria-live="polite">1. Stufe · C5</p>
-      <p class="figure-hint">Die C-Dur-Tonleiter als Powerchord-Folge: ein Powerchord pro Viertelschlag. Die Gitarrennotation im Violinschlüssel klingt eine Oktave tiefer.</p>
+
       <div class="powerchord-score-player" data-powerchord-score-player>
-        <figure class="notation score-figure degree-diagram"><div class="degree-controls score-tools" role="group" aria-label="Ansicht der Grafik"><button class="button" type="button" data-powerchord-score-play>▶ Abspielen</button>
-        <span data-powerchord-score-status role="status">60 BPM · 4 Schläge Einzähler</span></div><span class="score-image-wrap"><img src="assets/gitarre/powerchords-c-dur-score.svg" width="760" height="360" loading="lazy" alt="C-Dur-Powerchordfolge in Standardnotation und Tabulatur. Die Akkorde C5, D5, E5, F5, G5 und A5 stehen als Grundton und reine Quinte; auf Stufe 7 folgt als Ausnahme B–F mit verminderter Quinte."><svg class="powerchord-score-highlight" viewBox="0 0 760 360" aria-hidden="true"></svg></span><figcaption>Standardnotation und Tabulatur · Je ein Viertelschlag pro Griff. Die Tabulaturzahlen stehen senkrecht unter dem passenden Doppelgriff.</figcaption></figure>
+        <figure class="notation score-figure degree-diagram"><div class="degree-controls score-tools" role="group" aria-label="Ansicht der Grafik"><button class="button" type="button" data-powerchord-score-play data-tempo="60 80">▶ Abspielen</button>
+        <span data-powerchord-score-status role="status">4 Schläge Einzähler</span></div><span class="score-image-wrap"><img src="assets/gitarre/powerchords-c-dur-score.svg" width="760" height="360" loading="lazy" alt="C-Dur-Powerchordfolge in Standardnotation und Tabulatur. Die Akkorde C5, D5, E5, F5, G5 und A5 stehen als Grundton und reine Quinte; auf Stufe 7 folgt als Ausnahme B–F mit verminderter Quinte."><svg class="powerchord-score-highlight" viewBox="0 0 760 360" aria-hidden="true"></svg></span></figure>
       </div>
       <div class="lesson-paper"><p>Die 7. Stufe ist eine Ausnahme: In C-Dur liegen zwischen B und F keine reine Quinte, sondern eine <strong>verminderte Quinte</strong>. Deshalb spielst du hier B–F statt eines gewöhnlichen Powerchords. Wenn dich der Aufbau interessiert, findest du eine ausführlichere Erklärung in <a class="powerchord-reference" href="kurs-gitarre-07-akkorde-2.html#lektion-2">Akkorde 2 · Lektion 02</a>. Für jetzt reicht es, dir den besonderen Klang und den Griff zu merken.</p></div>
       <div class="lesson-paper practice-note" data-practice="fifths"><h3>Übung 2.1 · Grundton allein und mit Quinte</h3><strong class="practice-letter">a</strong><p>Spiele C allein auf der tiefen E-Saite im 8. Bund.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Grundton · C"><button type="button" class="button" data-step-play="grundton" data-events="[[[48],2,120],[[48],2,274],[[48],2,428],[[48],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Grundton · C"><button type="button" class="button" data-step-play="grundton" data-tempo="60 80" data-tonic="48" data-events="[[[48],2,120],[[48],2,274],[[48],2,428],[[48],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-grundton.svg" width="760" height="255" loading="lazy" alt="Grundton · C · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="fifths"><strong class="practice-letter">b</strong><p>Spiele danach C und G zusammen als C5.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Powerchord · C5"><button type="button" class="button" data-step-play="quinte" data-events="[[[48,55],2,120],[[48,55],2,274],[[48,55],2,428],[[48,55],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Powerchord · C5"><button type="button" class="button" data-step-play="quinte" data-tempo="60 80" data-tonic="48" data-events="[[[48,55],2,120],[[48,55],2,274],[[48,55],2,428],[[48,55],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-quinte.svg" width="760" height="255" loading="lazy" alt="Powerchord · C5 · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="fifths"><strong class="practice-letter">c</strong><p>Wechsle langsam zwischen dem einzelnen Grundton und dem Powerchord. Achte darauf, dass beide Töne gleichmäßig erklingen.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C und C5"><button type="button" class="button" data-step-play="wechsel" data-events="[[[48],2,120],[[48,55],2,274],[[48],2,428],[[48,55],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C und C5"><button type="button" class="button" data-step-play="wechsel" data-tempo="60 80" data-tonic="48" data-events="[[[48],2,120],[[48,55],2,274],[[48],2,428],[[48,55],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-wechsel.svg" width="760" height="255" loading="lazy" alt="C und C5 · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-      <div class="lesson-paper practice-note"><h3>Übung 2.2 · Ein Lied mit Powerchords begleiten</h3><p>Nimm dasselbe Lied, das du in der <a href="#lektion-7">Liedliste</a> ausgewählt hast. Spiele bei jedem Akkordwechsel statt nur des Grundtons den passenden Powerchord. Halte dich zunächst an den einfachen Rhythmus des Liedes. Beim Akkord auf der 7. Stufe verwendest du den Sondergriff B–F.</p>
+      <div class="lesson-paper practice-note"><h3>Übung 2.2 · Ein Lied mit Powerchords begleiten</h3><p>Nimm dasselbe Lied, das du in der <a href="#lektion-7">Liedliste</a> ausgewählt hast. Spiele bei jedem Akkordwechsel statt nur des Grundtons den passenden Powerchord. Übe die Folge mit einem Anschlag pro Viertel von 80 bis 100 BPM. Wechsle den Griff nur dort, wo der Akkord wechselt. Übertrage das dann auf den Rhythmus des Liedes. Beim Akkord auf der 7. Stufe verwendest du den Sondergriff B–F.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beispiel · Powerchords"><button type="button" class="button" data-step-play="quinten" data-events="[[[48,55],2,120],[[55,62],2,274],[[57,64],2,428],[[53,60],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beispiel · Powerchords"><button type="button" class="button" data-step-play="quinten" data-tempo="80 100" data-tonic="48" data-events="[[[48,55],2,120],[[55,62],2,274],[[57,64],2,428],[[53,60],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-quinten.svg" width="760" height="255" loading="lazy" alt="Beispiel · Powerchords · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       </section>
@@ -923,30 +1053,30 @@ div.song-columns{background:var(--green);font-weight:600}
       </div>
       <div class="lesson-paper practice-note"><p>Wähle eine Stufe. In der Grafik leuchten nun Grundton, Quinte und Oktave gemeinsam auf.</p><p class="score-example-label">Beispiel für die erweiterte Powerchordform</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beispiel · Mit Oktave"><button type="button" class="button" data-step-play="oktaven" data-events="[[[48,55,60],2,120],[[55,62,67],2,274],[[57,64,69],2,428],[[53,60,65],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beispiel · Mit Oktave"><button type="button" class="button" data-step-play="oktaven" data-tempo="80 100" data-tonic="48" data-events="[[[48,55,60],2,120],[[55,62,67],2,274],[[57,64,69],2,428],[[53,60,65],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oktaven.svg" width="760" height="255" loading="lazy" alt="Beispiel · Mit Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-      <figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"></div><span class="score-image-wrap"><img id="powerchord-octave-image" src="assets/gitarre/powerchords-c-dur-oktave-v3-gesamt-c5.svg" width="1000" height="460" loading="lazy" alt="C-Dur-Tonleiter auf dem Griffbrett. C5 wird als Grundton, Quinte und Oktave hervorgehoben."></span><div class="chord-tools"><div class="powerchord-position-controls" role="group" aria-label="Powerchord mit Oktave wählen"><button class="button powerchord-octave-button" type="button" data-powerchord-octave="c5" aria-pressed="true">1 · C5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="d5" aria-pressed="false">2 · D5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="e5" aria-pressed="false">3 · E5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="f5" aria-pressed="false">4 · F5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="g5" aria-pressed="false">5 · G5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="a5" aria-pressed="false">6 · A5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="b5d" aria-pressed="false">7 · B5°</button></div></div><figcaption id="powerchord-octave-caption">C5 · 1–5–8: Grundton C, Quinte G und Oktave C. Z = Zeigefinger, R = Ringfinger, K = kleiner Finger.</figcaption></figure>
+      <figure class="notation degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"></div><span class="score-image-wrap"><img id="powerchord-octave-image" src="assets/gitarre/powerchords-c-dur-oktave-v3-gesamt-c5.svg" width="1000" height="460" loading="lazy" alt="C-Dur-Tonleiter auf dem Griffbrett. C5 wird als Grundton, Quinte und Oktave hervorgehoben."></span><div class="chord-tools"><div class="powerchord-position-controls" role="group" aria-label="Powerchord mit Oktave wählen"><button class="button powerchord-octave-button" type="button" data-powerchord-octave="c5" aria-pressed="true">1 · C5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="d5" aria-pressed="false">2 · D5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="e5" aria-pressed="false">3 · E5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="f5" aria-pressed="false">4 · F5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="g5" aria-pressed="false">5 · G5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="a5" aria-pressed="false">6 · A5</button> <button class="button powerchord-octave-button" type="button" data-powerchord-octave="b5d" aria-pressed="false">7 · B5°</button></div></div></figure>
       <p id="powerchord-octave-status" class="figure-hint" aria-live="polite">1. Stufe · C5 · E-Saite Bund 8, A-Saite Bund 10, D-Saite Bund 10.</p>
-      <figure class="notation score-figure degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"></div><span class="score-image-wrap"><img src="assets/gitarre/powerchords-c-dur-oktave-score.svg" width="760" height="360" loading="lazy" alt="C-Dur-Powerchordfolge mit Grundton, Quinte und Oktave in Standardnotation und Gitarrentabulatur. Die siebte Stufe B–F–B ist als verminderte Quinte gekennzeichnet."></span><figcaption>Standardnotation und Tabulatur · Jede Stufe als 1–5–8. Auf Stufe 7 ist die Quinte vermindert.</figcaption></figure>
-      <div class="lesson-paper practice-note" data-practice="octave-chords"><h3>Übung 3.1 · Den Klang vergleichen</h3><strong class="practice-letter">a</strong><p>Spiele einen Powerchord zuerst als 1–5 und danach als 1–5–8.</p>
+      <figure class="notation score-figure degree-diagram"><div class="degree-controls" role="group" aria-label="Ansicht der Grafik"></div><span class="score-image-wrap"><img src="assets/gitarre/powerchords-c-dur-oktave-score.svg" width="760" height="360" loading="lazy" alt="C-Dur-Powerchordfolge mit Grundton, Quinte und Oktave in Standardnotation und Gitarrentabulatur. Die siebte Stufe B–F–B ist als verminderte Quinte gekennzeichnet."></span></figure>
+      <div class="lesson-paper practice-note" data-practice="octave-chords"><h3>Übung 3.1 · Den Klang vergleichen</h3><strong class="practice-letter">a</strong><p>Spiele einen Powerchord zuerst als 1–5 und danach als 1–5–8. Übe den zusätzlichen Griff zunächst in Ruhe. Beginne dann wieder bei 80 BPM und steigere dich bis 100 BPM.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C5 · mit und ohne Oktave"><button type="button" class="button" data-step-play="vergleich" data-events="[[[48,55],2,120],[[48,55,60],2,274],[[48,55],2,428],[[48,55,60],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C5 · mit und ohne Oktave"><button type="button" class="button" data-step-play="vergleich" data-tempo="80 100" data-tonic="48" data-events="[[[48,55],2,120],[[48,55,60],2,274],[[48,55],2,428],[[48,55,60],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-vergleich.svg" width="760" height="255" loading="lazy" alt="C5 · mit und ohne Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="octave-chords"><strong class="practice-letter">b</strong><p>Vergleiche, wie die Oktave den Klang voller macht, ohne eine neue Tonstufe hinzuzufügen.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="C5 · mit und ohne Oktave"><button type="button" class="button" data-step-play="vergleich" data-events="[[[48,55],2,120],[[48,55,60],2,274],[[48,55],2,428],[[48,55,60],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="C5 · mit und ohne Oktave"><button type="button" class="button" data-step-play="vergleich" data-tempo="80 100" data-tonic="48" data-events="[[[48,55],2,120],[[48,55,60],2,274],[[48,55],2,428],[[48,55,60],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-vergleich.svg" width="760" height="255" loading="lazy" alt="C5 · mit und ohne Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       <div class="lesson-paper practice-note" data-practice="octave-chords"><strong class="practice-letter">c</strong><p>Wähle die Stufen 1 bis 6 und spiele jeden Griff langsam. Bei Stufe 7 merkst du dir den Sondergriff B–F–B.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Stufen 1 bis 7 und 8"><button type="button" class="button" data-step-play="stufen" data-events="[[[48,55,60],2,120],[[50,57,62],2,196],[[52,59,64],2,271],[[53,60,65],2,346],[[55,62,67],2,434],[[57,64,69],2,510],[[59,65,71],2,585],[[60,67,72],2,660]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Stufen 1 bis 7 und 8"><button type="button" class="button" data-step-play="stufen" data-tempo="80 100" data-tonic="48" data-events="[[[48,55,60],2,120],[[50,57,62],2,196],[[52,59,64],2,271],[[53,60,65],2,346],[[55,62,67],2,434],[[57,64,69],2,510],[[59,65,71],2,585],[[60,67,72],2,660]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-stufen.svg" width="760" height="255" loading="lazy" alt="Stufen 1 bis 7 und 8 · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
-      <div class="lesson-paper practice-note"><h3>Übung 3.2 · Deinen Song mit der größeren Form begleiten</h3><p>Spiele noch einmal dasselbe Lied aus der <a href="#lektion-7">ersten Lektion dieses Kapitels</a>. Begleite jeden Akkordwechsel diesmal mit dem passenden erweiterten Powerchord 1–5–8. Spiele zunächst langsam und achte darauf, dass alle drei Töne gleichmäßig erklingen. Auf der 7. Stufe verwendest du den Sondergriff B–F–B.</p>
+      <div class="lesson-paper practice-note"><h3>Übung 3.2 · Deinen Song mit der größeren Form begleiten</h3><p>Spiele noch einmal dasselbe Lied aus der <a href="#lektion-7">ersten Lektion dieses Kapitels</a>. Begleite jeden Akkordwechsel diesmal mit dem passenden erweiterten Powerchord 1–5–8. Übe die Folge zunächst bei 100 BPM. Spiele einen Anschlag pro Viertel und achte auf den gleichmäßigen Klang aller drei Töne. Gehe über 105, 110 und 115 bis <strong>120 BPM</strong>. Bei 120 BPM spielst du zwei Viertel pro Sekunde. Begleite so dein ganzes Lied. Wird ein Wechsel unsauber, übe ihn langsamer und setze ihn wieder ins Lied ein. Auf der 7. Stufe verwendest du den Sondergriff B–F–B.</p>
         <figure class="notation degree-diagram melody-step-score">
-          <div class="degree-controls" role="group" aria-label="Beispiel · Mit Oktave"><button type="button" class="button" data-step-play="oktaven" data-events="[[[48,55,60],2,120],[[55,62,67],2,274],[[57,64,69],2,428],[[53,60,65],2,582]]">▶ Abspielen</button></div>
+          <div class="degree-controls" role="group" aria-label="Beispiel · Mit Oktave"><button type="button" class="button" data-step-play="oktaven" data-tempo="100 120" data-tonic="48" data-events="[[[48,55,60],2,120],[[55,62,67],2,274],[[57,64,69],2,428],[[53,60,65],2,582]]">▶ Abspielen</button></div>
           <span class="score-image-wrap"><span class="step-staff"><img src="assets/gitarre/uebung-oktaven.svg" width="760" height="255" loading="lazy" alt="Beispiel · Mit Oktave · Noten und Tabulatur"></span></span><span role="status"></span>
         </figure></div>
       </section></section>
@@ -971,7 +1101,6 @@ div.song-columns{background:var(--green);font-weight:600}
  let selectedPowerchord='c5';
  let overallPowerchordView=false;
  const powerchordImage=document.getElementById('powerchord-position-one-image');
- const powerchordCaption=document.getElementById('powerchord-position-one-caption');
  const powerchordStatus=document.getElementById('powerchord-position-status');
  const powerchordModeButton=document.getElementById('powerchord-view-mode');
  function renderPowerchord(){
@@ -981,9 +1110,7 @@ div.song-columns{background:var(--green);font-weight:600}
    powerchordImage.alt=overallPowerchordView
      ?`Gesamtansicht der C-Dur-Tonleiter auf dem Gitarrenhals. Die beiden Töne des ${chord.label} pulsieren.`
      :chord.alt;
-   powerchordCaption.textContent=overallPowerchordView
-     ?`C-Dur-Tonleiter · ${chord.label} hervorgehoben. Die beiden Akkordtöne pulsieren.`
-     :chord.caption;
+
    powerchordStatus.textContent=overallPowerchordView
      ?`Gesamtansicht · ${chord.status} Die beiden Töne sind hervorgehoben.`
      :chord.status;
@@ -1015,7 +1142,6 @@ div.song-columns{background:var(--green);font-weight:600}
    b5d:{src:'assets/gitarre/powerchords-c-dur-oktave-v3-gesamt-b5d.svg',label:'B5°',notes:'D-Saite Bund 9, G-Saite Bund 10, B-Saite Bund 12.'}
  };
  const octaveImage=document.getElementById('powerchord-octave-image');
- const octaveCaption=document.getElementById('powerchord-octave-caption');
  const octaveStatus=document.getElementById('powerchord-octave-status');
  document.querySelectorAll('.powerchord-octave-button').forEach(button=>{
    button.addEventListener('click',()=>{
@@ -1024,7 +1150,6 @@ div.song-columns{background:var(--green);font-weight:600}
      document.querySelectorAll('.powerchord-octave-button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
      octaveImage.src=chord.src;
      octaveImage.alt=`C-Dur-Tonleiter auf dem Griffbrett. ${chord.label} wird als Grundton, Quinte und Oktave hervorgehoben.`;
-     octaveCaption.textContent=`${chord.label} · 1–5–8: Grundton, Quinte und Oktave. Z = Zeigefinger, R = Ringfinger, K = kleiner Finger.`;
      octaveStatus.textContent=`${button.textContent.trim()} · ${chord.label} · ${chord.notes}`;
    });
  });
